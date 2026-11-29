@@ -839,18 +839,20 @@ const farm=(()=>{
 })();
 
 /* ===== 12월 6일: 가챠 기계 (12/3 열쇠로 열기) ===== */
-/* 아이템 7개 (마지막이 히든). 이름/아이콘은 여울이가 정해주면 여기만 바꾸면 됨 */
+/* 아이템 9개 (마지막이 히든). 이름/아이콘은 여울이가 정해주면 여기만 바꾸면 됨 */
 const GACHA_ITEMS=[
-  {name:'아이템 1',icon:'🎁',color:'#ff8fae'},
-  {name:'아이템 2',icon:'🎁',color:'#ffb347'},
-  {name:'아이템 3',icon:'🎁',color:'#ffd84d'},
-  {name:'아이템 4',icon:'🎁',color:'#7fd09a'},
-  {name:'아이템 5',icon:'🎁',color:'#6fb6ff'},
-  {name:'아이템 6',icon:'🎁',color:'#c39bff'},
-  {name:'히든 아이템',icon:'🌟',color:'#2b1a12',hidden:true}
+  {name:'여울이가 버린 코딱지',icon:'🟢',color:'#7fd09a'},
+  {name:'지유의 무테안경',icon:'👓',color:'#6fb6ff'},
+  {name:'하랑이가 떨군 블러셔',icon:'💄',color:'#ff8fae'},
+  {name:'예원이가 먹다남긴 빅맥',icon:'🍔',color:'#ffb347'},
+  {name:'삼월이가 싼 오줌',icon:'💦',color:'#ffd84d'},
+  {name:'한 번도 안 빤 여울이의 이불',icon:'🛏️',color:'#c39bff'},
+  {name:'지유가 튀긴 침',icon:'💧',color:'#9fe3e8'},
+  {name:'예원이의 오타쿠 후드티',icon:'🧥',color:'#f08a5d'},
+  {name:'하랑이 배 의사 소견서',icon:'📋',color:'#2b1a12',hidden:true}
 ];
 const GACHA_PULLS=5;        /* 뽑기 횟수 */
-const GACHA_HIDDEN_W=0.5;   /* 히든 아이템 뽑힐 가중치 (일반 아이템 = 1) */
+const GACHA_HIDDEN_W=1;     /* 히든 아이템 뽑힐 가중치 (일반 아이템 = 1, 지금은 전부 같은 확률 = 진짜 랜덤) */
 const GACHA_SCRIPT=null;    /* 순서를 정해두고 싶으면 예: [0,3,6,1,4] (아이템 번호, 0부터) */
 const gacha=(()=>{
   const K='adv-gacha',HOLE={x:252,y:300},KHOME={x:318,y:52};
@@ -861,7 +863,7 @@ const gacha=(()=>{
   const left=()=>GACHA_PULLS-st.got.length;
   function machine(){
     let s=11;const r=()=>(s=s*16807%2147483647)/2147483647;
-    const caps=Array.from({length:26},(_,i)=>{const a=r()*Math.PI*2,d=Math.sqrt(r())*96,x=180+Math.cos(a)*d,y=150+Math.abs(Math.sin(a))*d*.9+r()*10,c=GACHA_ITEMS[i%7].color==='#2b1a12'?'#ff6b6b':GACHA_ITEMS[i%7].color,rot=(r()*360).toFixed(0);
+    const caps=Array.from({length:26},(_,i)=>{const a=r()*Math.PI*2,d=Math.sqrt(r())*96,x=180+Math.cos(a)*d,y=150+Math.abs(Math.sin(a))*d*.9+r()*10,c=GACHA_ITEMS[i%GACHA_ITEMS.length].color==='#2b1a12'?'#ff6b6b':GACHA_ITEMS[i%GACHA_ITEMS.length].color,rot=(r()*360).toFixed(0);
       return `<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) rotate(${rot})"><path d="M-17 0a17 17 0 0 1 34 0z" fill="${c}"/><path d="M-17 0a17 17 0 0 0 34 0z" fill="#fff"/><circle r="17" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="2"/></g>`}).join('');
     return `<svg viewBox="0 0 360 430"><defs><clipPath id="gdc"><circle cx="180" cy="130" r="112"/></clipPath><radialGradient id="gglass" cx=".35" cy=".3"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#bfe6ff" stop-opacity=".25"/></radialGradient></defs>
     <rect x="150" y="6" width="60" height="22" rx="8" fill="#d63b2f"/>
