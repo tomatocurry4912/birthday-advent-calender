@@ -208,6 +208,49 @@ mark.todo{background:var(--todo);color:#2b1a12;padding:1px 4px;border-radius:4px
 @keyframes tgtp{50%{transform:scale(1.1)}}
 .farmsvg .cbody{transform-box:fill-box;transform-origin:70% 50%;transition:transform .25s}
 .farmsvg .cbody.tilt{transform:rotate(-30deg)}
+.gline{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:2px 0 8px}
+.gchip{display:inline-flex;align-items:center;gap:5px;background:#fff;border:2px solid #ead7b6;border-radius:999px;padding:4px 10px 4px 6px;font:400 14px/1 Jua,sans-serif;color:#7a6650}
+.gchip i{width:12px;height:12px;border-radius:50%}
+.gchip.got{border-color:#d63b2f;color:#2b1a12;background:#fff3dc}
+.gchip.hid{background:#2b1a12;color:#f4bd4f;border-color:#2b1a12}
+.gstage{position:relative;max-width:min(300px,78vw);margin:0 auto}
+#gM svg{display:block;width:100%;height:auto}
+.gkey{position:absolute;left:0;top:0;width:30%;touch-action:none;cursor:grab;filter:drop-shadow(0 4px 4px rgba(0,0,0,.25));animation:gkb 1.2s ease-in-out infinite}
+.gkey svg{display:block;width:100%;transform:rotate(-30deg)}
+.gkey.held{animation:none}
+@keyframes gkb{50%{margin-top:-6px}}
+#gKeyIn.turn .gturn{animation:gturn .5s .1s ease-in-out forwards}
+@keyframes gturn{to{transform:rotate(90deg)}}
+#gLights .glt{opacity:.35}
+#gLights.on .glt{animation:glt .6s steps(2) infinite}
+@keyframes glt{50%{opacity:1;fill:#fff}}
+.ghandle{transform-box:fill-box;transform-origin:50% 50%;cursor:pointer}
+.ghandle.spin{animation:gspin 1s ease-in-out}
+@keyframes gspin{to{transform:rotate(360deg)}}
+.gcaps.shake{animation:gshake .12s linear 8}
+@keyframes gshake{25%{transform:translate(-3px,1px)}75%{transform:translate(3px,-1px)}}
+.gcap{position:absolute;left:39%;top:80%;width:22%;aspect-ratio:1;cursor:pointer}
+.gcap i{position:absolute;left:0;right:0;height:50%;border:3px solid rgba(0,0,0,.15)}
+.gcap .t{top:0;border-radius:999px 999px 0 0;border-bottom:0;transition:transform .45s,opacity .45s}
+.gcap .b{bottom:0;background:#fff;border-radius:0 0 999px 999px;border-top:0}
+.gcap.drop{animation:gdrop .8s cubic-bezier(.3,1.5,.5,1)}
+@keyframes gdrop{0%{transform:translateY(-40px) scale(.5);opacity:0}100%{transform:none;opacity:1}}
+.gcap:not(.open){animation:gdrop .8s cubic-bezier(.3,1.5,.5,1),gwob 1s .8s ease-in-out infinite}
+@keyframes gwob{25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+.gcap.open{animation:none}
+.gcap.open .t{transform:translateY(-70%) rotate(-35deg);opacity:0}
+.gcard{position:absolute;left:8%;right:8%;top:10%;background:#fff;border:4px solid #f4bd4f;border-radius:20px;padding:18px 16px 16px;text-align:center;box-shadow:0 8px 0 rgba(0,0,0,.15);animation:sprout .5s cubic-bezier(.3,1.6,.5,1)}
+.gcard em{display:block;font-style:normal;font-size:64px;line-height:1.1}
+.gcard strong{display:block;font:400 24px/1.3 Jua,sans-serif;color:#2b1a12;margin:6px 0 4px}
+.gcard.hid{background:linear-gradient(160deg,#2b1a12,#4b2f8f);border-color:#ffe08a}
+.gcard.hid strong{color:#ffe08a}
+.gcard .gh{display:block;font:400 16px/1 Jua,sans-serif;color:#ff8fae;margin-bottom:8px}
+.sheet .gmsg{font:400 19px/1.4 Jua,sans-serif;text-align:center;margin:8px 0 4px;color:#2b1a12}
+.gbag{margin-top:12px}
+.gbag h3{font:400 17px/1 Jua,sans-serif;color:#7a6650;margin:0 0 8px;text-align:center}
+.gbag div{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.gitem{background:#fff;border:2px solid #ead7b6;border-radius:14px;padding:8px 4px;text-align:center;font:400 14px/1.2 Jua,sans-serif;color:#2b1a12}
+.gitem em{display:block;font-style:normal;font-size:28px}
 .prev{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--gold);color:var(--brown);text-align:center;font-size:14px;padding:6px 16px}
 </style>
 
@@ -285,7 +328,7 @@ const DOORS = [
 {d:3,t:'roulette',title:'운명의 룰렛'},
 {d:4,t:'animal',title:'나와 닮은 동물 찾기'},
 {d:5,t:'farm',title:'네잎클로버 농장'},
-{d:6,t:'photo',title:'우리 사진 하나',img:null,caption:'이때 기억나?',body:['<mark class="todo">이 사진에 얽힌 이야기 한두 줄</mark>']},
+{d:6,t:'gacha',title:'하유림 가챠'},
 {d:7,t:'fortune',title:'오늘의 먹운세',list:['오늘은 국물 요리가 운을 부른다. 특히 뼈해장국.','점심에 고민되면 무조건 첫 번째로 떠오른 메뉴. 그게 운명.','야식 금지운... 은 아니고 야식 대길.','디저트를 먹으면 좋은 소식이 온다. 안 와도 디저트는 맛있다.','오늘 누가 밥 사준다고 하면 거절하지 말 것. 그게 나일 수도.','편의점 신상을 고르면 대박 아니면 쪽박. 도전해봐.']},
 {d:8,t:'gift',title:'바나나맛 위로',item:'바나나맛 우유',shop:'편의점',price:1700,img:null,note:'노란 거 마시고 기분도 노랗게.'},
 {d:9,t:'letter',title:'너의 좋은 점 3가지',body:['1. <mark class="todo">좋은 점 하나</mark>','2. <mark class="todo">좋은 점 둘</mark>','3. 맛있는 거 먹을 때 진짜 행복해 보임. 그거 보는 재미가 있음.']},
@@ -360,6 +403,7 @@ const imgSlot=label=>`<div class="imgslot"><svg width="40" height="40" viewBox="
 function body(x){
   const ps=a=>(a||[]).map(p=>`<p>${p}</p>`).join('');
   switch(x.t){
+  case 'gacha':return `<div class="gline" id="gLine"></div><div class="gstage"><div id="gM"></div><div id="gKey" class="gkey" hidden></div><div id="gCap" class="gcap" hidden></div><div id="gCard" class="gcard" hidden></div></div><p class="gmsg" id="gMsg"></p><button class="btn" id="gBtn" hidden></button><div id="gBag" class="gbag"></div><button class="btn" id="gReset" hidden style="background:#8a6a4a">(미리보기용) 가챠 초기화</button>`
   case 'farm':return `<div class="fstage" id="fStage"><div id="fScene" class="fscene"></div><div id="fCam" class="fcam" hidden><video id="fVid" playsinline autoplay muted></video><i></i></div><div class="fmsg" id="fMsg"></div><div class="ftalk" id="fTalk" hidden><b>여울 세잎클로버</b><p></p></div></div><button class="btn" id="fBtn" hidden></button><button class="btn" id="fReset" hidden style="background:#8a6a4a">(미리보기용) 농장 초기화</button>`;
   case 'animal':return `<p>질문 5개에 솔직하게 답하면 너랑 닮은 동물을 알려줌. 과학적임(아마).</p><div id="aBox"></div>`;
   case 'roulette':return `<p>기회는 딱 3번. 룰렛을 눌러서 돌려!</p><div class="rch" id="rChances"></div><div class="wheel"><div class="pin"></div><div id="rWheel" class="rw"></div></div><div class="rres" id="rResult"></div><button class="btn" id="rBtn">룰렛 돌리기</button><button class="btn" id="rReset" hidden style="background:#8a6a4a">(미리보기용) 룰렛 초기화</button>`;
@@ -794,6 +838,115 @@ const farm=(()=>{
   return{start,stop};
 })();
 
+/* ===== 12월 6일: 가챠 기계 (12/3 열쇠로 열기) ===== */
+/* 아이템 7개 (마지막이 히든). 이름/아이콘은 여울이가 정해주면 여기만 바꾸면 됨 */
+const GACHA_ITEMS=[
+  {name:'아이템 1',icon:'🎁',color:'#ff8fae'},
+  {name:'아이템 2',icon:'🎁',color:'#ffb347'},
+  {name:'아이템 3',icon:'🎁',color:'#ffd84d'},
+  {name:'아이템 4',icon:'🎁',color:'#7fd09a'},
+  {name:'아이템 5',icon:'🎁',color:'#6fb6ff'},
+  {name:'아이템 6',icon:'🎁',color:'#c39bff'},
+  {name:'히든 아이템',icon:'🌟',color:'#2b1a12',hidden:true}
+];
+const GACHA_PULLS=5;        /* 뽑기 횟수 */
+const GACHA_HIDDEN_W=0.5;   /* 히든 아이템 뽑힐 가중치 (일반 아이템 = 1) */
+const GACHA_SCRIPT=null;    /* 순서를 정해두고 싶으면 예: [0,3,6,1,4] (아이템 번호, 0부터) */
+const gacha=(()=>{
+  const K='adv-gacha',HOLE={x:252,y:300},KHOME={x:318,y:52};
+  let st,timers=[],k=1;
+  const later=(f,ms)=>timers.push(setTimeout(f,ms));
+  const load=()=>{try{const v=JSON.parse(store.get(K));if(v&&Array.isArray(v.got))return v}catch(e){}return{in:0,got:[]}};
+  const save=()=>store.set(K,JSON.stringify(st));
+  const left=()=>GACHA_PULLS-st.got.length;
+  function machine(){
+    let s=11;const r=()=>(s=s*16807%2147483647)/2147483647;
+    const caps=Array.from({length:26},(_,i)=>{const a=r()*Math.PI*2,d=Math.sqrt(r())*96,x=180+Math.cos(a)*d,y=150+Math.abs(Math.sin(a))*d*.9+r()*10,c=GACHA_ITEMS[i%7].color==='#2b1a12'?'#ff6b6b':GACHA_ITEMS[i%7].color,rot=(r()*360).toFixed(0);
+      return `<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) rotate(${rot})"><path d="M-17 0a17 17 0 0 1 34 0z" fill="${c}"/><path d="M-17 0a17 17 0 0 0 34 0z" fill="#fff"/><circle r="17" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="2"/></g>`}).join('');
+    return `<svg viewBox="0 0 360 430"><defs><clipPath id="gdc"><circle cx="180" cy="130" r="112"/></clipPath><radialGradient id="gglass" cx=".35" cy=".3"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#bfe6ff" stop-opacity=".25"/></radialGradient></defs>
+    <rect x="150" y="6" width="60" height="22" rx="8" fill="#d63b2f"/>
+    <g id="gCaps" class="gcaps"><circle cx="180" cy="130" r="112" fill="#fff8ea"/><g clip-path="url(#gdc)">${caps}</g></g>
+    <circle cx="180" cy="130" r="112" fill="url(#gglass)" stroke="#d63b2f" stroke-width="8"/>
+    <path d="M128 70q20-26 52-30" stroke="#fff" stroke-width="8" stroke-linecap="round" fill="none" opacity=".7"/>
+    <path d="M46 238h268l-8 176q0 10-10 10H64q-10 0-10-10z" fill="#d63b2f"/><rect x="40" y="226" width="280" height="24" rx="10" fill="#a9261f"/>
+    <g id="gLights">${[70,110,150,190,230,270].map((x,i)=>`<circle cx="${x+10}" cy="238" r="6" fill="#ffe08a" class="glt" style="animation-delay:${i*.12}s"/>`).join('')}</g>
+    <rect x="88" y="262" width="184" height="22" rx="11" fill="#fff3dc"/><text id="gCount" x="180" y="278" text-anchor="middle" font-family="Jua,sans-serif" font-size="15" fill="#a9261f">하유림 가챠</text>
+    <g id="gHandle" class="ghandle"><circle cx="108" cy="330" r="30" fill="#fff3dc" stroke="#a9261f" stroke-width="4"/><rect x="80" y="323" width="56" height="14" rx="7" fill="#f4bd4f" stroke="#a9261f" stroke-width="3"/></g>
+    <g id="gHole"><circle cx="${HOLE.x}" cy="${HOLE.y+30}" r="26" fill="#f4bd4f" stroke="#a9261f" stroke-width="4"/><circle cx="${HOLE.x}" cy="${HOLE.y+24}" r="6" fill="#2b1a12"/><path d="M${HOLE.x-3} ${HOLE.y+26}h6l3 14h-12z" fill="#2b1a12"/></g>
+    <g id="gKeyIn" opacity="0"><g transform="translate(${HOLE.x} ${HOLE.y+30})"><g class="gturn"><rect x="-4" y="-40" width="8" height="28" rx="3" fill="#d89a22"/><circle cy="-50" r="16" fill="#f4bd4f" stroke="#a9261f" stroke-width="2.5"/><circle cy="-50" r="6" fill="#fff3dc"/></g></g></g>
+    <rect x="140" y="368" width="80" height="44" rx="10" fill="#2b1a12"/><rect x="146" y="374" width="68" height="16" rx="6" fill="#4a2a1a"/>
+    </svg>`;
+  }
+  const KEYSVG=`<svg viewBox="0 0 200 90"><defs><linearGradient id="gkg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#d89a22"/></linearGradient></defs><circle cx="44" cy="45" r="32" fill="url(#gkg)"/><circle cx="44" cy="45" r="14" fill="#fff3dc"/><rect x="70" y="37" width="112" height="16" rx="5" fill="url(#gkg)"/><rect x="148" y="50" width="12" height="22" rx="3" fill="url(#gkg)"/><rect x="168" y="50" width="12" height="16" rx="3" fill="url(#gkg)"/></svg>`;
+  function msg(t,btn,fn){$('gMsg').innerHTML=t;const b=$('gBtn');b.hidden=!btn;if(btn){b.textContent=btn;b.onclick=()=>{b.onclick=null;fn()}}}
+  function lineup(){
+    $('gLine').innerHTML=GACHA_ITEMS.map((it,i)=>{const got=st.got.includes(i);return `<span class="gchip${got?' got':''}${it.hidden?' hid':''}"><i style="background:${it.hidden?'#2b1a12':it.color}"></i>${it.hidden&&!got?'???':it.name}</span>`}).join('');
+    $('gBag').innerHTML=st.got.length?`<h3>내가 뽑은 아이템 (${st.got.length}/${GACHA_PULLS})</h3><div>${st.got.map(i=>`<span class="gitem"><em>${GACHA_ITEMS[i].icon}</em>${GACHA_ITEMS[i].name}</span>`).join('')}</div>`:'';
+    const c=$('gCount');if(c)c.textContent=st.in?`남은 횟수 ${left()}번`:'하유림 가챠';
+  }
+  /* 화면 좌표 <-> 기계 좌표 */
+  const scale=()=>$('gM').getBoundingClientRect().width/360;
+  function keyStep(){
+    const key=$('gKey');key.hidden=false;key.innerHTML=KEYSVG;let pos={...KHOME},grab=null;
+    const place=a=>{k=scale();key.style.transition=a?'transform .3s ease-out':'none';key.style.transform=`translate(${pos.x*k}px,${pos.y*k}px) translate(-50%,-50%)`};place();
+    show(1);msg('황금 열쇠를 끌어다가 열쇠 구멍에 꽂아줘!');
+    const near=()=>Math.hypot(pos.x-HOLE.x,pos.y-HOLE.y)<60;
+    key.onpointerdown=e=>{e.preventDefault();try{key.setPointerCapture(e.pointerId)}catch(_){}k=scale();const b=$('gM').getBoundingClientRect();grab={x:(e.clientX-b.left)/k-pos.x,y:(e.clientY-b.top)/k-pos.y};key.classList.add('held')};
+    key.onpointermove=e=>{if(!grab)return;e.preventDefault();const b=$('gM').getBoundingClientRect();pos={x:Math.max(20,Math.min(340,(e.clientX-b.left)/k-grab.x)),y:Math.max(20,Math.min(410,(e.clientY-b.top)/k-grab.y))};place()};
+    key.onpointerup=key.onpointercancel=()=>{if(!grab)return;grab=null;key.classList.remove('held');
+      if(!near()){pos={...KHOME};place(1);return}
+      key.onpointerdown=key.onpointermove=key.onpointerup=null;key.hidden=true;
+      const kin=$('gKeyIn');kin.setAttribute('opacity',1);kin.classList.add('turn');msg('철컥!');buzzLite();
+      later(()=>{$('gLights').classList.add('on');st.in=1;save();lineup()},700);later(ready,1300)};
+  }
+  function show(){}
+  function buzzLite(){try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}}
+  function ready(){
+    $('gKeyIn').setAttribute('opacity',1);$('gLights').classList.add('on');lineup();
+    if(left()<=0)return done();
+    msg(`손잡이를 눌러서 돌려줘! (남은 횟수 ${left()}번)`,'돌리기',pull);
+    $('gHandle').onclick=()=>{$('gHandle').onclick=null;$('gBtn').onclick=null;pull()};
+  }
+  function pick(){
+    const n=st.got.length;
+    if(GACHA_SCRIPT&&GACHA_SCRIPT[n]!=null&&!st.got.includes(GACHA_SCRIPT[n]))return GACHA_SCRIPT[n];
+    const pool=GACHA_ITEMS.map((it,i)=>({i,w:it.hidden?GACHA_HIDDEN_W:1})).filter(o=>!st.got.includes(o.i));
+    let t=Math.random()*pool.reduce((a,o)=>a+o.w,0);for(const o of pool){if((t-=o.w)<=0)return o.i}return pool[pool.length-1].i;
+  }
+  function pull(){
+    $('gHandle').onclick=null;$('gBtn').hidden=true;msg('드르륵 드르륵…');
+    const idx=pick();st.got.push(idx);save();
+    $('gHandle').classList.remove('spin');void $('gHandle').getBBox();$('gHandle').classList.add('spin');$('gCaps').classList.add('shake');
+    later(()=>{$('gCaps').classList.remove('shake');$('gHandle').classList.remove('spin');
+      const it=GACHA_ITEMS[idx],cap=$('gCap');cap.hidden=false;cap.className='gcap drop'+(it.hidden?' hid':'');
+      cap.innerHTML=`<i class="t" style="background:${it.hidden?'linear-gradient(135deg,#2b1a12,#6b4bd8)':it.color}"></i><i class="b"></i>`;
+      msg('캡슐이 나왔다! 눌러서 열어봐');
+      cap.onclick=()=>{cap.onclick=null;cap.classList.add('open');later(()=>reveal(idx),450)}},1100);
+  }
+  function reveal(idx){
+    const it=GACHA_ITEMS[idx],c=$('gCard');lineup();
+    c.className='gcard'+(it.hidden?' hid':'');c.hidden=false;
+    c.innerHTML=`${it.hidden?'<b class="gh">히든 아이템 등장!</b>':''}<em>${it.icon}</em><strong>${it.name}</strong><button class="btn" id="gOk">${left()>0?'다음 뽑기':'확인'}</button>`;
+    msg(it.hidden?'헉 히든 아이템이다!!':`<b>${it.name}</b> 획득!`);
+    $('gOk').onclick=()=>{c.hidden=true;$('gCap').hidden=true;ready()};
+  }
+  function done(){
+    $('gHandle').onclick=null;$('gBtn').hidden=true;$('gCount').textContent='끝!';
+    msg(`${GACHA_PULLS}번 다 뽑았어!<br>뽑은 아이템은 내일 쓸 거야. 잘 갖고 있어.`);
+  }
+  function start(){
+    stop();st=load();$('gM').innerHTML=machine();$('gKey').hidden=true;$('gCap').hidden=true;$('gCard').hidden=true;lineup();
+    const hasKey=store.get('adv-key')==='1';
+    if(st.in)ready();
+    else if(hasKey)keyStep();
+    else msg('이 가챠는 황금 열쇠가 있어야 돌릴 수 있어.<br>12월 3일 룰렛에서 받은 열쇠 어디 있어?');
+    if(preview){const r=$('gReset');r.hidden=false;r.onclick=()=>{st={in:0,got:[]};save();start()};
+      if(!hasKey&&!st.in){const b=$('gBtn');b.hidden=false;b.textContent='(미리보기용) 열쇠 받기';b.onclick=()=>{store.set('adv-key','1');start()}}}
+  }
+  function stop(){timers.forEach(clearTimeout);timers=[]}
+  return{start,stop};
+})();
+
 function openDoor(d){
   const x=DOORS.find(o=>o.d===d);
   $('sheetBody').innerHTML=`<div class="date">12월 ${d}일${x.final?' · 마지막 문':''}</div><h2>${x.title}</h2>${body(x)}`;
@@ -803,11 +956,12 @@ function openDoor(d){
   if(x.t==='roulette')roulette.start();
   if(x.t==='animal')animal.start();
   if(x.t==='farm')farm.start();
+  if(x.t==='gacha')gacha.start();
   if(x.t==='quiz')$('sheetBody').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;b.classList.add(i===x.a?'right':'wrong');$('ans').textContent=i===x.a?x.right:x.wrong});
   if(x.t==='fortune')$('draw').onclick=()=>{$('fort').textContent=x.list[Math.floor(Math.random()*x.list.length)]};
   if(x.t==='list'){const k='adv-list-'+d,saved=(store.get(k)||'').split(',');$('sheetBody').querySelectorAll('input').forEach(c=>{c.checked=saved.includes(c.dataset.i);c.onchange=()=>store.set(k,[...$('sheetBody').querySelectorAll('input:checked')].map(e=>e.dataset.i).join(','))})}
 }
-function closeSheet(){song.stop();roulette.stop();animal.stop();farm.stop();$('sheet').classList.remove('on');$('veil').classList.remove('on');render()}
+function closeSheet(){song.stop();roulette.stop();animal.stop();farm.stop();gacha.stop();$('sheet').classList.remove('on');$('veil').classList.remove('on');render()}
 $('x').onclick=closeSheet;$('veil').onclick=closeSheet;
 
 $('box').addEventListener('click',e=>{
