@@ -255,6 +255,8 @@ mark.todo{background:var(--todo);color:#2b1a12;padding:1px 4px;border-radius:4px
 .kart canvas{display:block;width:100%;flex:none;touch-action:none}
 .kx{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;font-size:18px}
 .ksay{position:absolute;left:0;right:0;top:30%;text-align:center;font:400 30px/1.2 Jua,sans-serif;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.5);opacity:0;pointer-events:none;padding:0 16px}
+.ksub{position:absolute;left:0;right:0;top:calc(30% + 44px);text-align:center;font:400 18px/1.3 Jua,sans-serif;color:#ffe08a;text-shadow:0 2px 0 rgba(0,0,0,.6);opacity:0;transition:opacity .25s;pointer-events:none;padding:0 16px}
+.ksub.on{opacity:1}
 .ksay.on{animation:ksay 1.4s ease-out}
 @keyframes ksay{0%{opacity:0;transform:scale(.6)}15%{opacity:1;transform:scale(1.1)}25%{transform:none}80%{opacity:1}100%{opacity:0}}
 .kpad{position:absolute;left:0;right:0;bottom:0;height:150px;padding:0 10px calc(10px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:1fr 1fr 12px 1fr 1fr;grid-template-rows:1fr 1fr;gap:8px;box-sizing:border-box;pointer-events:none}
@@ -267,6 +269,11 @@ mark.todo{background:var(--todo);color:#2b1a12;padding:1px 4px;border-radius:4px
 .kc{display:block;width:100%;height:110px;border:3px solid #fff;border-radius:20px;margin:0 0 14px;text-align:left;padding:14px 16px;color:#fff;font-family:Jua,sans-serif;text-shadow:0 2px 0 rgba(0,0,0,.45);box-shadow:0 6px 0 rgba(0,0,0,.3)}
 .kc b{display:block;font-weight:400;font-size:24px}.kc span{display:block;font-size:15px;margin-top:6px;opacity:.95}
 .kc:active{transform:translateY(3px)}
+.gbag div:has(.kfx){grid-template-columns:1fr}
+.gitem.kfx{display:grid;grid-template-columns:40px 1fr;text-align:left;align-items:center;padding:8px 10px;column-gap:6px}
+.gitem.kfx em{grid-row:1/3}
+.gitem.kfx b{font-weight:400}
+.gitem.kfx small{font:400 13px/1.35 'Gowun Dodum',sans-serif;color:#7a6650}
 .kend ol{list-style:none;padding:0;margin:10px 0 4px;text-align:left}
 .kend li{display:flex;justify-content:space-between;font:400 17px/1 Jua,sans-serif;padding:8px 12px;border-radius:10px;counter-increment:k}
 .kend li::before{content:counter(k)"등";width:44px;color:#a9261f}
@@ -978,15 +985,15 @@ const gacha=(()=>{
 /* ===== 12월 7일: 하유림 카트 (6일 가챠 아이템 사용) ===== */
 /* 아이템 효과: GACHA_ITEMS 순서와 같음. fx = boost(가속) / shield(무적) / hit1(앞 카트 1대) / hitAll(앞 카트 전부) / trap(뒤에 함정) / mega(전원 스핀+가속) */
 const KART_FX=[
-  {fx:'hit1',t:1.6,say:'코딱지 발사!'},
-  {fx:'shield',t:4,say:'앞이 선명하다! 무적'},
-  {fx:'boost',t:1.6,say:'블러셔 부스터!'},
-  {fx:'boost',t:3,say:'빅맥 파워!!'},
-  {fx:'trap',say:'뒤에 오줌 투척…'},
-  {fx:'hit1',t:2.6,say:'이불 덮어씌우기!'},
-  {fx:'hitAll',t:1.3,say:'침 난사!'},
-  {fx:'shield',t:5,say:'후드 뒤집어쓰기! 무적'},
-  {fx:'mega',say:'의사 소견: 전원 배탈'}
+  {fx:'hit1',t:1.6,say:'코딱지 발사!',desc:'바로 앞 카트 1대를 맞혀서 빙글 (1.6초)'},
+  {fx:'shield',t:4,say:'앞이 선명하다!',desc:'4초 무적: 박아도 안 느려지고 모래 위도 쌩쌩'},
+  {fx:'boost',t:1.6,say:'블러셔 부스터!',desc:'1.6초 부스터'},
+  {fx:'boost',t:3,say:'빅맥 파워!!',desc:'3초 왕부스터'},
+  {fx:'trap',say:'뒤에 오줌 투척…',desc:'뒤에 오줌 웅덩이를 깔아서 밟은 카트는 미끄러짐'},
+  {fx:'hit1',t:2.6,say:'이불 덮어씌우기!',desc:'바로 앞 카트 1대를 이불로 덮어서 오래 멈춤 (2.6초)'},
+  {fx:'hitAll',t:1.3,say:'침 난사!',desc:'내 앞에 있는 카트 전부 맞히기 (1.3초)'},
+  {fx:'shield',t:5,say:'후드 뒤집어쓰기!',desc:'5초 무적'},
+  {fx:'mega',say:'의사 소견: 전원 배탈',desc:'히든! 다른 카트 전부 배탈로 멈추고 나는 2초 부스터'}
 ];
 const KART_RIVALS=[{name:'지유',color:'#6fb6ff',sp:.93},{name:'하랑',color:'#ff8fae',sp:.9},{name:'예원',color:'#f08a5d',sp:.95}];
 const KART_LAPS=3;
@@ -1026,7 +1033,7 @@ const kart=(()=>{
   function init(){
     if(inited)return;inited=true;
     ov=document.createElement('div');ov.className='kart';ov.hidden=true;
-    ov.innerHTML=`<canvas id="kc"></canvas><button class="kx" id="kX">✕</button><div class="ksay" id="kSay"></div>
+    ov.innerHTML=`<canvas id="kc"></canvas><button class="kx" id="kX">✕</button><div class="ksay" id="kSay"></div><div class="ksub" id="kSub"></div>
       <div class="kpad" id="kPad"><button class="kb kl" data-b="l">◀</button><button class="kb kr" data-b="r">▶</button><button class="kb kd" data-b="d">드리프트</button><button class="kb ki" data-b="i">아이템</button></div>
       <div class="ksel" id="kSel"></div><div class="kend" id="kEnd" hidden></div>`;
     document.body.appendChild(ov);cv=$('kc');ctx=cv.getContext('2d');$('kX').onclick=close;
@@ -1048,22 +1055,25 @@ const kart=(()=>{
   function race(){
     $('kSel').hidden=true;$('kEnd').hidden=true;$('kPad').hidden=false;
     const c=KART_COURSES[course],segs=build(c),L=segs.length*SEG;
-    G={c,segs,L,pos:0,x:0,v:0,t:-3.5,lap:1,dist:0,in:{},drift:0,dch:0,ddir:0,boost:0,shield:0,spin:0,slow:0,item:-1,roll:0,inv:inv(),done:0,bump:0,
+    G={c,segs,L,pos:0,x:0,v:0,t:-3.5,lap:1,dist:0,in:{},drift:0,dch:0,ddir:0,boost:0,shield:0,spin:0,slow:0,item:-1,roll:0,inv:inv(),fly:[],done:0,bump:0,
       rivals:KART_RIVALS.map((o,k)=>({...o,dist:PZ+SEG*(3+k*3),x:[-.5,.5,0][k],v:0,spin:0,ph:k*2,fin:0}))};
     G.dist=PZ;G.pos=0;
   }
   const findSeg=z=>G.segs[Math.floor(z/SEG)%G.segs.length];
   let sayT=0;function say(t){const e=$('kSay');e.textContent=t;e.classList.remove('on');void e.offsetWidth;e.classList.add('on');clearTimeout(sayT);sayT=setTimeout(()=>e.classList.remove('on'),1400)}
+  let subT=0;function sub(t){const e=$('kSub');e.textContent=t;e.classList.add('on');clearTimeout(subT);subT=setTimeout(()=>e.classList.remove('on'),1800)}
+  function hit(r,t,e,i){r.spin=Math.max(r.spin,t);r.hitE=e;sub(`${r.name} 맞았다! ${e}`)}
   function useItem(){
     if(!G||G.t<0||G.done||G.item<0||G.roll>0)return;const i=G.item;G.item=-1;
-    const f=KART_FX[i]||{fx:'boost',t:2,say:'부스터!'};say(f.say);
-    const ahead=G.rivals.filter(r=>r.dist>G.dist&&!r.fin).sort((a,b)=>a.dist-b.dist);
-    if(f.fx==='boost')G.boost=f.t;
-    else if(f.fx==='shield')G.shield=f.t;
-    else if(f.fx==='hit1'){const r=ahead[0];if(r)setTimeout(()=>{r.spin=f.t;r.hitE=GACHA_ITEMS[i].icon},500)}
-    else if(f.fx==='hitAll')ahead.forEach(r=>setTimeout(()=>{r.spin=f.t;r.hitE=GACHA_ITEMS[i].icon},500));
-    else if(f.fx==='trap'){const s=findSeg(G.pos+PZ-SEG*3+G.L);s.sprites.push({trap:1,e:GACHA_ITEMS[i].icon,x:G.x,alive:1})}
-    else if(f.fx==='mega'){G.rivals.forEach(r=>{r.spin=2.4;r.hitE='🤢'});G.boost=2}
+    const f=KART_FX[i]||{fx:'boost',t:2,say:'부스터!'},e=GACHA_ITEMS[i].icon;say(f.say);G.lastFx={i,t:G.t};
+    const live=G.rivals.filter(r=>!r.fin),ahead=live.filter(r=>r.dist>G.dist).sort((a,b)=>a.dist-b.dist);
+    const near=ahead[0]||live.slice().sort((a,b)=>Math.abs(a.dist-G.dist)-Math.abs(b.dist-G.dist))[0];
+    if(f.fx==='boost'){G.boost=f.t;sub(`${f.t}초 부스터!`)}
+    else if(f.fx==='shield'){G.shield=f.t;sub(`${f.t}초 무적!`)}
+    else if(f.fx==='hit1'){if(near){G.fly.push({e,t:0});setTimeout(()=>G&&hit(near,f.t,e),450)}}
+    else if(f.fx==='hitAll'){const tg=ahead.length?ahead:live;tg.forEach(()=>G.fly.push({e,t:-Math.random()*.2}));setTimeout(()=>{if(G){tg.forEach(r=>{r.spin=Math.max(r.spin,f.t);r.hitE=e});sub(tg.map(r=>r.name).join(', ')+' 맞았다! '+e)}},450)}
+    else if(f.fx==='trap'){const s=findSeg(G.pos+PZ-SEG*3+G.L);s.sprites.push({trap:1,e,x:G.x,alive:1});sub('뒤에 웅덩이 설치 완료')}
+    else if(f.fx==='mega'){live.forEach(r=>{r.spin=2.4;r.hitE='🤢'});G.boost=2;sub('다들 배 잡고 멈춤 🤢')}
   }
   /* ---------- 업데이트 ---------- */
   function step(dt){
@@ -1093,7 +1103,7 @@ const kart=(()=>{
       const gap=r.dist-g.dist,band=gap>SEG*40?-.08:gap<-SEG*25?.1:0,tv=r.fin?MAXV*.4:r.spin?MAXV*.15:MAXV*(r.sp+band+Math.sin(g.t*.6+r.ph)*.02);
       r.v+=(tv-r.v)*Math.min(1,dt*1.2);r.dist+=r.v*dt;
       const rs=findSeg(r.dist);r.x+=(Math.sin(g.t*.5+r.ph)*.55-r.x)*dt*.8-rs.curve*.004;r.x=Math.max(-.8,Math.min(.8,r.x));
-      rs.sprites.forEach(p=>{if(p.trap&&p.alive&&Math.abs(p.x-r.x)<.35){p.alive=0;r.spin=1.6;r.hitE=p.e}});
+      [rs,findSeg(r.dist+SEG)].forEach(q=>q.sprites.forEach(p=>{if(p.trap&&p.alive&&Math.abs(p.x-r.x)<.7){p.alive=0;r.spin=1.6;r.hitE=p.e;sub(`${r.name} 웅덩이 밟고 미끄러짐! ${p.e}`)}}));
       if(!r.fin&&r.dist>=KART_LAPS*g.L+PZ)r.fin=g.t;
       /* 부딪힘 */
       if(Math.abs(r.dist-g.dist)<SEG*.8&&Math.abs(r.x-g.x)<.45&&!g.shield){if(g.v>r.v){g.v=r.v*.85;g.x+=g.x<r.x?-.15:.15}}
@@ -1122,6 +1132,7 @@ const kart=(()=>{
   function pre(key,w,h,fn){if(IMG[key])return IMG[key];const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'));return IMG[key]=c}
   function emo(e,x,y,size){if(size<2)return;const c=pre('e'+e,128,128,x=>{x.font='108px sans-serif';x.textAlign='center';x.textBaseline='bottom';x.fillText(e,64,124)});ctx.drawImage(c,x-size/2,y-size,size,size)}
   function label(t,x,y,h,me){const c=pre('l'+t+me,120,44,x=>{x.font='30px Jua,sans-serif';x.textAlign='center';x.textBaseline='middle';x.lineWidth=6;x.strokeStyle='rgba(0,0,0,.55)';x.strokeText(t,60,23);x.fillStyle=me?'#ffe08a':'#fff';x.fillText(t,60,23)});const w=h*120/44;ctx.drawImage(c,x-w/2,y-h/2,w,h)}
+  function wrap(t,x,y,mw,lh){let line='';for(const ch of t){if(ctx.measureText(line+ch).width>mw){ctx.strokeText(line,x,y);ctx.fillText(line,x,y);line=ch;y+=lh}else line+=ch}if(line){ctx.strokeText(line,x,y);ctx.fillText(line,x,y)}}
   function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
   function boxPic(x,y,w,t){if(w<2)return;const c=pre('box',128,128,x=>{const g=x.createLinearGradient(8,8,120,120);g.addColorStop(0,'#ff8fae');g.addColorStop(.5,'#ffe08a');g.addColorStop(1,'#6fb6ff');x.globalAlpha=.92;x.fillStyle=g;x.beginPath();x.roundRect?x.roundRect(8,8,112,112,20):x.rect(8,8,112,112);x.fill();x.globalAlpha=1;x.lineWidth=7;x.strokeStyle='#fff';x.stroke();x.fillStyle='#fff';x.font='80px Jua,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('?',64,68)});
     ctx.save();ctx.translate(x,y-w*.6);ctx.rotate(Math.sin(t*3)*.15);ctx.drawImage(c,-w/2,-w/2,w,w);ctx.restore()}
@@ -1178,7 +1189,11 @@ const kart=(()=>{
     const lap=`${g.lap}/${KART_LAPS} 바퀴`,tm=Math.max(0,g.done||g.t).toFixed(1)+'초';
     ctx.textAlign='right';ctx.strokeText(lap,W-14,top+50);ctx.fillText(lap,W-14,top+50);ctx.strokeText(tm,W-14,top+74);ctx.fillText(tm,W-14,top+74);
     const rk=rank();ctx.font='60px Jua,sans-serif';ctx.lineWidth=7;ctx.strokeText(rk+'등',W-14,top+136);ctx.fillStyle=rk===1?'#ffe08a':'#fff';ctx.fillText(rk+'등',W-14,top+136);
-    if(g.item>=0&&g.roll<=0){ctx.font='12px Jua,sans-serif';ctx.textAlign='left';ctx.fillStyle='#fff';ctx.strokeStyle='rgba(0,0,0,.6)';ctx.lineWidth=3;const nm=GACHA_ITEMS[g.item].name;ctx.strokeText(nm,12,top+88);ctx.fillText(nm,12,top+88)}
+    if(g.item>=0&&g.roll<=0){const it=GACHA_ITEMS[g.item],f=KART_FX[g.item]||{};ctx.textAlign='left';ctx.lineWidth=4;ctx.strokeStyle='rgba(0,0,0,.65)';
+      ctx.font='15px Jua,sans-serif';ctx.fillStyle='#ffe08a';ctx.strokeText(it.name,12,top+96);ctx.fillText(it.name,12,top+96);
+      ctx.font='13px Jua,sans-serif';ctx.fillStyle='#fff';wrap(f.desc||'',12,top+116,W*.55,17);
+      ctx.font='13px Jua,sans-serif';ctx.fillStyle='#ffe08a';const tip='▶ 아이템 버튼을 눌러!';ctx.strokeText(tip,12,top+154);ctx.fillText(tip,12,top+154)}
+    g.fly=g.fly.filter(o=>{o.t+=1/60;if(o.t<0)return true;const k=Math.min(1,o.t/.45);emo(o.e,W/2+(Math.random()-.5)*6,(H-200)-(H*.42)*k,60*(1-k*.75));return k<1});
     if(g.t<0){const n=Math.ceil(-g.t);if(n<=3){ctx.textAlign='center';ctx.font='110px Jua,sans-serif';ctx.lineWidth=9;ctx.strokeStyle='rgba(0,0,0,.5)';ctx.strokeText(n,W/2,H*.4);ctx.fillStyle='#fff';ctx.fillText(n,W/2,H*.4)}}
     else if(g.t<.9){ctx.textAlign='center';ctx.font='80px Jua,sans-serif';ctx.lineWidth=8;ctx.strokeStyle='rgba(0,0,0,.5)';ctx.strokeText('출발!',W/2,H*.4);ctx.fillStyle='#ffe08a';ctx.fillText('출발!',W/2,H*.4)}
   }
@@ -1195,12 +1210,13 @@ const kart=(()=>{
   function close(){if(!ov)return;ov.hidden=true;cancelAnimationFrame(raf);G=null;document.documentElement.style.overflow=''}
   function start(){
     const it=inv(),from=(()=>{try{return((JSON.parse(store.get('adv-gacha'))||{}).got||[]).length>=5}catch(e){return false}})();
-    $('kInv').innerHTML=it.map(i=>`<span class="gitem"><em>${GACHA_ITEMS[i].icon}</em>${GACHA_ITEMS[i].name}</span>`).join('');
+    $('kInv').innerHTML=it.map(i=>`<span class="gitem kfx"><em>${GACHA_ITEMS[i].icon}</em><b>${GACHA_ITEMS[i].name}</b><small>${(KART_FX[i]||{}).desc||''}</small></span>`).join('');
     $('kNote').innerHTML=from?'트랙 위 ? 박스를 먹으면 어제 뽑은 아이템 중 하나가 나와!':'가챠를 다 안 돌려서 모자란 아이템은 랜덤으로 채웠어!';
     $('kGo').onclick=play;
   }
-  return{start,stop:close};
+  return{start,stop:close,_g:()=>G,_give:i=>{if(G){G.item=i;G.roll=0}},_use:()=>useItem()};
 })();
+if(preview)window.kart=kart; /* 미리보기에서만 테스트용 */
 
 function openDoor(d){
   const x=DOORS.find(o=>o.d===d);
