@@ -426,7 +426,9 @@ body.gaming>*:not(.kart){display:none!important}
 .ftbar{height:10px;background:#ead7b6;border-radius:999px;overflow:hidden}.ftbar i{display:block;height:100%;background:#d63b2f;transition:width .3s}
 .sheet .ftn{font:400 22px/1 Jua,sans-serif;color:#d63b2f;margin:14px 0 4px}.ftn span{font-size:15px;color:#a08a76}
 .ftq{font:400 22px/1.35 Jua,sans-serif;margin:0 0 12px;word-break:keep-all}
-.ftopts{display:flex;flex-direction:column;gap:8px}
+.sheet .ftsub{margin:0 0 4px;font-size:14px;color:#7a6650}
+.ftopts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ftopts .ftopt{text-align:center;min-height:96px;font-size:19px;display:flex;align-items:center;justify-content:center;word-break:keep-all}
 .ftopt{border:2px solid #ead7b6;background:#fff;border-radius:14px;padding:14px;text-align:left;font:400 17px/1.3 Jua,sans-serif;color:#2b1a12;cursor:pointer}
 .ftopt.pick{background:#ffe08a;border-color:#f4bd4f}
 .ftres{text-align:center;padding:10px 0;animation:appear .6s cubic-bezier(.3,1.6,.5,1)}
@@ -1583,7 +1585,19 @@ const kuji=(()=>{
 
 /* ===== 12월 12일: 우정테스트 ===== */
 /* 질문 10개: q 질문, o 선택지, a 정답 번호(0부터). 여울이가 정해주면 채우기 */
-const FT_Q=Array.from({length:10},()=>({q:'',o:['','','',''],a:0}));
+/* 밸런스게임: 여울이가 고른 쪽을 맞히기. a = 여울이 답 (0 = 왼쪽, 1 = 오른쪽) — 정답 아직 미정 */
+const FT_Q=[
+  {q:'부먹 vs 찍먹',o:['부먹','찍먹'],a:0},
+  {q:'꼬들 vs 퍼진 면',o:['꼬들','퍼진 면'],a:0},
+  {q:'짜장면 vs 짬뽕',o:['짜장면','짬뽕'],a:0},
+  {q:'10살 손여울 vs 손여울 10명',o:['10살 손여울','손여울 10명'],a:0},
+  {q:'바다 vs 숲',o:['바다','숲'],a:0},
+  {q:'엉덩이는 한 짝? 두 짝?',o:['한 짝','두 짝'],a:0},
+  {q:'여름 vs 겨울',o:['여름','겨울'],a:0},
+  {q:'손여울 vs 여울손',o:['손여울','여울손'],a:0},
+  {q:'손여울 vs 발여울',o:['손여울','발여울'],a:0},
+  {q:'사랑 vs 우정',o:['사랑','우정'],a:0}
+];
 const FT_PRIZE='';   /* 다 맞히면 주는 상품 (비어 있으면 '상품 준비 중') */
 const ftest=(()=>{
   const K='adv-ftest';let st,i=0,right=0,on=false;
@@ -1599,7 +1613,7 @@ const ftest=(()=>{
   function begin(){st={st:'playing',ans:[]};save();i=0;right=0;on=true;arm();q()}
   function q(){
     const x=FT_Q[i],qt=x.q||`질문 ${i+1} (준비 중)`;
-    view(`<div class="ftbar"><i style="width:${i*10}%"></i></div><p class="ftn">Q${i+1} <span>/ 10</span></p><h3 class="ftq">${qt}</h3>
+    view(`<div class="ftbar"><i style="width:${i*10}%"></i></div><p class="ftn">Q${i+1} <span>/ 10</span></p><p class="ftsub">여울이는 뭘 골랐을까?</p><h3 class="ftq">${qt}</h3>
       <div class="ftopts">${x.o.map((o,k)=>`<button class="ftopt" data-k="${k}">${o||'선택지 '+(k+1)}</button>`).join('')}</div><div class="ftwarn sm">⚠️ 나가면 탈락!</div>`);
     $('ftBox').querySelectorAll('.ftopt').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;b.classList.add('pick');st.ans.push(k);if(k===x.a)right++;save();
       setTimeout(()=>{i++;if(i<FT_Q.length)q();else end()},250)});
