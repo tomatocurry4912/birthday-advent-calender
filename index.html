@@ -322,6 +322,27 @@ body.gaming>*:not(.kart){display:none!important}
 .gddone li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-size:15px}
 .gddone li.sum{border-top:1px dashed #ead7b6;margin-top:6px;padding-top:9px;font-family:Jua,sans-serif;color:#d63b2f}
 .sheet .gdend{font:400 22px/1.4 Jua,sans-serif;color:#2b1a12}
+.rpmission{background:#2b1a12;color:#fff3dc;border-radius:16px;padding:14px 16px;text-align:center;margin-bottom:14px}
+.rpmission b{display:inline-block;background:#d63b2f;color:#fff;font:400 13px/1 Jua,sans-serif;padding:5px 10px;border-radius:999px;letter-spacing:1px}
+.sheet .rpmission p{font:400 23px/1.3 Jua,sans-serif;margin:8px 0 4px;color:#fff3dc}
+.rpmission mark{background:none;color:#ffe08a}
+.rpmission small{font-size:13px;opacity:.85}
+.rpstep{display:flex;align-items:center;gap:8px;font:400 18px/1 Jua,sans-serif;margin:14px 0 2px}
+.rpstep span{width:26px;height:26px;border-radius:50%;background:#d63b2f;color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px}
+.rprec.on{background:#2b1a12;animation:rpp 1s ease-in-out infinite}
+@keyframes rpp{50%{background:#d63b2f}}
+.sheet .rptime{text-align:center;color:#d63b2f;font:400 16px/1 Jua,sans-serif;margin:8px 0 0;min-height:0}
+#rpAudio{width:100%;margin-top:10px}
+.sheet .rpmsg{text-align:center;font-size:15px;color:#7a6650;margin:8px 0 0}
+.sheet .rpalt{font-size:13px;color:#a08a76;text-align:center;margin:6px 0 0}
+.rpcode{display:flex;gap:8px;align-items:stretch;margin-top:8px}
+.rpcode input{flex:1;min-width:0;border:2px solid #ead7b6;border-radius:14px;padding:0 14px;font:400 18px/1 Jua,sans-serif;background:#fff;color:#2b1a12}
+.rpcode input.bad{border-color:#d63b2f;animation:shake .35s}
+.rpcode .btn{width:auto;padding:0 20px;margin:0}
+.rpdone{text-align:center;padding:10px 0}
+.rpdone.pop{animation:appear .6s cubic-bezier(.3,1.6,.5,1)}
+.rpstamp{display:inline-block;border:5px solid #d63b2f;color:#d63b2f;font:400 34px/1 Jua,sans-serif;padding:10px 18px;border-radius:12px;transform:rotate(-8deg);margin:10px 0 14px;letter-spacing:2px}
+.rpdone b{display:block;font:400 26px/1 Jua,sans-serif;margin-bottom:8px}
 .prev{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--gold);color:var(--brown);text-align:center;font-size:14px;padding:6px 16px}
 </style>
 
@@ -403,7 +424,7 @@ const DOORS = [
 {d:7,t:'kart',title:'하유림 카트'},
 {d:8,t:'theater',title:'하유림 인생극장'},
 {d:9,t:'goods',title:'하유림 굿즈 쇼핑몰'},
-{d:10,t:'coupon',title:'메뉴 결정권',item:'메뉴 고를 때 군말 없이 따라가기',fine:'"아무거나"라고 하면 쿠폰 소멸. 정확한 메뉴명 필수.',color:'green'},
+{d:10,t:'rap',title:'감사 랩 승인 문'},
 {d:11,t:'letter',title:'너를 음식으로 표현하면',body:['붕어빵. 겉은 바삭하게 툴툴대는데 속은 따뜻하고 달달함.','<mark class="todo">(바꾸고 싶으면 다른 음식으로)</mark>','아무튼 추울 때 생각나는 사람이라는 뜻.']},
 {d:12,t:'gift',title:'편의점 정식',item:'컵라면 + 삼각김밥',shop:'편의점',price:3000,img:null,note:'밤 11시에 먹는 이 조합이 국룰.'},
 {d:13,t:'photo',title:'우리 사진 둘',img:null,caption:'이 표정 뭐냐 ㅋㅋ',body:['<mark class="todo">사진 설명</mark>']},
@@ -437,7 +458,9 @@ let opened=new Set((store.get('adv-opened')||'').split(',').filter(Boolean).map(
 
 /* 한국 시간 기준 오늘 날짜 */
 function kst(){const k=new Date(Date.now()+offset+9*3600e3);return{y:k.getUTCFullYear(),m:k.getUTCMonth()+1,d:k.getUTCDate()}}
-function isOpen(d){if(preview)return true;const t=kst();return t.y>YEAR||(t.y===YEAR&&t.m===12&&t.d>=d)}
+const RAP_CODE='여울승인';  /* 여울이가 랩 듣고 카톡으로 알려줄 승인 코드 (바꿔도 됨) */
+const RAP_GATE=11;          /* 승인 받아야 열리는 날 */
+function isOpen(d){if(preview)return true;const t=kst();return (t.y>YEAR||(t.y===YEAR&&t.m===12&&t.d>=d))&&!(d===RAP_GATE&&store.get('adv-rap-ok')!=='1')}
 function daysUntil(d){const t=kst();const a=Date.UTC(t.y,t.m-1,t.d),b=Date.UTC(YEAR,11,d);return Math.round((b-a)/864e5)}
 
 /* 폰 시계를 바꿔도 안 열리게, 가능하면 서버 시간을 씀 */
@@ -478,6 +501,12 @@ function body(x){
   case 'kart':return `<p>지유, 하랑, 예원이랑 카트 레이스! 코스를 고르고 3바퀴를 달려. 액셀은 자동이야.</p><p style="font-size:15px;color:#7a6650">◀ ▶ 로 운전, 커브에서 <b>드리프트</b>를 꾹 누르고 있다가 떼면 부스터. 아이템은 <b>아이템</b> 버튼.</p><p id="kNote" style="font-size:15px;color:#7a6650"></p><div class="gbag"><div id="kInv"></div></div><button class="btn" id="kGo">레이스 시작</button>`
   case 'theater':return `<div class="th" id="thStage"><div class="thsign">하유림 인생극장</div><div class="thscreen"><video id="thVid" playsinline controls preload="metadata"></video><div class="thsoon" id="thSoon" hidden>상영 준비 중…</div></div><i class="cl"></i><i class="cr"></i><button class="thplay" id="thPlay" hidden>▶ 상영 시작</button></div>`
   case 'goods':return `<div id="gdShop"><div class="gdbar"><b>YURIM GOODS</b><span>공식 온라인 스토어</span></div><div class="gdbanner">🎄 오픈 기념 전 상품 무료배송 (가짜)</div><div class="gdlist" id="gdList"></div><div class="gdfoot"><p id="gdCart"></p><button class="btn" id="gdBuy">주문하기</button></div></div><div id="gdDone" class="gddone" hidden></div>`
+  case 'rap':return `<div id="rpMain"><div class="rpmission"><b>MISSION</b><p>여울이한테 <mark>감사 랩</mark>을 보내라!</p><small>여울이가 듣고 승인해야 내일(12월 ${RAP_GATE}일) 칸이 열려.</small></div>
+    <div class="rpstep"><span>1</span>랩 녹음해서 보내기</div><button class="btn rprec" id="rpRec">🎤 녹음 시작</button><p class="rptime" id="rpTime"></p><audio id="rpAudio" controls playsinline hidden></audio><button class="btn" id="rpSend" hidden style="background:#3a6fd8">여울이한테 보내기</button><p class="rpmsg" id="rpMsg"></p>
+    <p class="rpalt">녹음이 안 되면 카톡 음성메시지로 직접 보내도 돼.</p>
+    <div class="rpstep"><span>2</span>여울이한테 받은 승인 코드 입력</div><div class="rpcode"><input id="rpCode" placeholder="승인 코드" autocomplete="off"><button class="btn" id="rpOk">확인</button></div><p class="rpmsg" id="rpCodeMsg"></p></div>
+    <div id="rpDone" class="rpdone" hidden><div class="rpstamp">APPROVED</div><b>승인 완료!</b><p>여울이가 감사 랩을 승인했어.<br>내일(12월 ${RAP_GATE}일) 칸이 열려!</p></div>
+    <button class="btn" id="rpReset" hidden style="background:#8a6a4a">(미리보기용) 승인 초기화</button>`
   case 'farm':return `<div class="fstage" id="fStage"><div id="fScene" class="fscene"></div><div id="fCam" class="fcam" hidden><video id="fVid" playsinline autoplay muted></video><i></i></div><div class="fmsg" id="fMsg"></div><div class="ftalk" id="fTalk" hidden><b>여울 세잎클로버</b><p></p></div></div><button class="btn" id="fBtn" hidden></button><button class="btn" id="fReset" hidden style="background:#8a6a4a">(미리보기용) 농장 초기화</button>`;
   case 'animal':return `<p>질문 5개에 솔직하게 답하면 너랑 닮은 동물을 알려줌. 과학적임(아마).</p><div id="aBox"></div>`;
   case 'roulette':return `<p>기회는 딱 3번. 룰렛을 눌러서 돌려!</p><div class="rch" id="rChances"></div><div class="wheel"><div class="pin"></div><div id="rWheel" class="rw"></div></div><div class="rres" id="rResult"></div><button class="btn" id="rBtn">룰렛 돌리기</button><button class="btn" id="rReset" hidden style="background:#8a6a4a">(미리보기용) 룰렛 초기화</button>`;
@@ -1321,6 +1350,48 @@ const goods=(()=>{
   return{start,stop(){}};
 })();
 
+/* ===== 12월 10일: 감사 랩 승인 문 ===== */
+const rap=(()=>{
+  const K='adv-rap-ok';let rec=null,chunks=[],blob=null,stream=null,t0=0,tick=0;
+  const ok=()=>store.get(K)==='1';
+  const mm=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+  function ui(){
+    if(ok()){$('rpMain').hidden=true;$('rpDone').hidden=false;return}
+    $('rpMain').hidden=false;$('rpDone').hidden=true;
+  }
+  async function toggle(){
+    const b=$('rpRec');
+    if(rec&&rec.state==='recording'){rec.stop();return}
+    try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){$('rpMsg').textContent='마이크를 못 켰어. 카톡 음성메시지로 직접 보내도 돼!';return}
+    const type=['audio/mp4','audio/webm','audio/ogg'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t))||'';
+    chunks=[];rec=new MediaRecorder(stream,type?{mimeType:type}:{});
+    rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+    rec.onstop=()=>{clearInterval(tick);stream.getTracks().forEach(t=>t.stop());blob=new Blob(chunks,{type:rec.mimeType||type||'audio/mp4'});
+      const a=$('rpAudio');a.src=URL.createObjectURL(blob);a.hidden=false;b.classList.remove('on');b.innerHTML='🎤 다시 녹음';$('rpTime').textContent='';
+      $('rpSend').hidden=false;$('rpMsg').textContent='들어보고 괜찮으면 여울이한테 보내!'};
+    rec.start();t0=Date.now();b.classList.add('on');b.innerHTML='■ 녹음 끝내기';$('rpAudio').hidden=true;$('rpSend').hidden=true;$('rpMsg').textContent='';
+    tick=setInterval(()=>{$('rpTime').textContent='녹음 중 '+mm((Date.now()-t0)/1000)},250);
+  }
+  async function send(){
+    if(!blob)return;const ext=(blob.type.includes('webm')?'webm':blob.type.includes('ogg')?'ogg':'m4a'),f=new File([blob],`유림이의_감사랩.${ext}`,{type:blob.type});
+    try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'유림이의 감사 랩'});$('rpMsg').textContent='보냈으면 여울이가 승인 코드를 알려줄 거야!';return}}catch(e){if(e&&e.name==='AbortError')return}
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=f.name;document.body.appendChild(a);a.click();a.remove();
+    $('rpMsg').textContent='파일로 저장했어. 카톡으로 여울이한테 보내줘!';
+  }
+  function check(){
+    const v=$('rpCode').value.replace(/\s/g,'');
+    if(v&&v===RAP_CODE.replace(/\s/g,'')){store.set(K,'1');ui();$('rpDone').classList.add('pop');render()}
+    else{const i=$('rpCode');i.classList.remove('bad');void i.offsetWidth;i.classList.add('bad');$('rpCodeMsg').textContent='땡! 여울이한테 코드 다시 물어봐'}
+  }
+  function start(){
+    stop();ui();$('rpRec').onclick=toggle;$('rpSend').onclick=send;$('rpOk').onclick=check;$('rpCode').onkeydown=e=>{if(e.key==='Enter')check()};
+    $('rpAudio').hidden=true;$('rpSend').hidden=true;$('rpRec').innerHTML='🎤 녹음 시작';$('rpTime').textContent='';$('rpMsg').textContent='';
+    if(preview){$('rpReset').hidden=false;$('rpReset').onclick=()=>{try{localStorage.removeItem(K)}catch(e){}start();render()}}
+  }
+  function stop(){clearInterval(tick);if(rec&&rec.state==='recording'){rec.onstop=null;try{rec.stop()}catch(e){}}if(stream)stream.getTracks().forEach(t=>t.stop());rec=null;stream=null}
+  return{start,stop,ok};
+})();
+
 function openDoor(d){
   const x=DOORS.find(o=>o.d===d);
   $('sheetBody').innerHTML=`<div class="date">12월 ${d}일${x.final?' · 마지막 문':''}</div><h2>${x.title}</h2>${body(x)}`;
@@ -1334,18 +1405,19 @@ function openDoor(d){
   if(x.t==='kart')kart.start();
   if(x.t==='theater')theater.start();
   if(x.t==='goods')goods.start();
+  if(x.t==='rap')rap.start();
   if(x.t==='quiz')$('sheetBody').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;b.classList.add(i===x.a?'right':'wrong');$('ans').textContent=i===x.a?x.right:x.wrong});
   if(x.t==='fortune')$('draw').onclick=()=>{$('fort').textContent=x.list[Math.floor(Math.random()*x.list.length)]};
   if(x.t==='list'){const k='adv-list-'+d,saved=(store.get(k)||'').split(',');$('sheetBody').querySelectorAll('input').forEach(c=>{c.checked=saved.includes(c.dataset.i);c.onchange=()=>store.set(k,[...$('sheetBody').querySelectorAll('input:checked')].map(e=>e.dataset.i).join(','))})}
 }
-function closeSheet(){song.stop();roulette.stop();animal.stop();farm.stop();gacha.stop();kart.stop();theater.stop();$('sheet').classList.remove('on');$('veil').classList.remove('on');render()}
+function closeSheet(){song.stop();roulette.stop();animal.stop();farm.stop();gacha.stop();kart.stop();theater.stop();rap.stop();$('sheet').classList.remove('on');$('veil').classList.remove('on');render()}
 $('x').onclick=closeSheet;$('veil').onclick=closeSheet;
 
 $('box').addEventListener('click',e=>{
   const b=e.target.closest('.door');if(!b||!ready)return;const d=+b.dataset.d;
   if(isOpen(d)){openDoor(d);return}
   b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');
-  const n=daysUntil(d);toast(LOCKED_LINES[Math.floor(Math.random()*LOCKED_LINES.length)].replace('{d}',d).replace('{n}',n));
+  const n=daysUntil(d);if(d===RAP_GATE&&n<=0){toast('10일 감사 랩을 여울이한테 승인받아야 열려!');return}toast(LOCKED_LINES[Math.floor(Math.random()*LOCKED_LINES.length)].replace('{d}',d).replace('{n}',n));
 });
 
 /* 비밀 미리보기: 트리 꼭대기 별 7번 */
