@@ -1430,7 +1430,7 @@ const KUJI_PRIZES=[
   {k:'D',name:'여울이가 그려준 그림',icon:'🎨',n:3,color:'#6fb6ff'},
   {k:'E',name:'여울이의 뽀뽀쪽',icon:'💋',n:1,color:'#c39bff'}
 ];
-const KUJI_DRAWS=1; /* 뽑을 수 있는 장수 */
+const KUJI_DRAWS=3; /* 뽑을 수 있는 장수 */
 const kuji=(()=>{
   const K='adv-kuji';let st;
   const load=()=>{try{const v=JSON.parse(store.get(K));if(v&&Array.isArray(v.deck))return v}catch(e){}
@@ -1445,7 +1445,7 @@ const kuji=(()=>{
     $('kjTickets').innerHTML=st.deck.map((pi,t)=>{const o=st.open.includes(t),p=KUJI_PRIZES[pi];
       return `<button class="kjt${o?' open':''}" data-t="${t}" ${o||left()<=0?'disabled':''} style="--c:${p.color}">${o?`<b>${p.k}</b>`:'<s>?</s>'}</button>`}).join('');
     $('kjTickets').querySelectorAll('.kjt:not(.open)').forEach(b=>b.onclick=()=>pull(+b.dataset.t,b));
-    $('kjLeft').innerHTML=left()>0?`뽑을 수 있는 쿠지 <b>${left()}장</b>. 마음에 드는 걸 하나 골라!`:'쿠지를 다 뽑았어!';
+    $('kjLeft').innerHTML=left()>0?`뽑을 수 있는 쿠지 <b>${left()}장</b>. 마음에 드는 걸 골라!`:'쿠지를 다 뽑았어!';
   }
   function pull(t,b){
     if(left()<=0||st.open.includes(t))return;st.open.push(t);save();
