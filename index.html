@@ -463,9 +463,11 @@ body.gaming>*:not(.kart):not(.mus){display:none!important}
 .muview{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 20%,rgba(255,240,200,.35),transparent 60%),#14110f;padding:calc(70px + env(safe-area-inset-top,0px)) 16px 20px;overflow:auto;animation:appear .35s ease-out}
 .muview.main{background:radial-gradient(ellipse at 50% 20%,rgba(255,224,138,.55),transparent 65%),#1d150a}
 .muart svg{display:block;width:100%;height:auto;filter:drop-shadow(0 0 6px rgba(255,240,200,.35))}
-.muview .msplq{margin:16px auto 14px;max-width:280px;background:#e8dcc2;color:#2b1a12;border-radius:6px;padding:12px;text-align:center;box-shadow:inset 0 0 0 3px #b79e72}
+.muview .msplq{margin:16px auto 14px;max-width:320px;background:#e8dcc2;color:#2b1a12;border-radius:6px;padding:12px;text-align:center;box-shadow:inset 0 0 0 3px #b79e72}
 .muview.main .msplq{background:linear-gradient(#ffe08a,#f4bd4f);box-shadow:inset 0 0 0 3px #b8892a}
 .muview .msplq small{font:400 11px/1 Jua,sans-serif;color:#7a6650}.muview .msplq b{display:block;font:400 24px/1.2 Jua,sans-serif;margin-top:4px}.muview .msplq span{font-size:13px}.muview .msplq p{margin:6px 0 0;font-size:14px;color:#5a4a3a}
+.mudl{display:grid;grid-template-columns:auto 1fr;gap:5px 10px;margin:10px 0 0;text-align:left;font-size:14px}.mudl dt{font:400 13px/1.4 Jua,sans-serif;color:#7a6650}.mudl dd{margin:0;color:#2b1a12;line-height:1.4}
+.musay{margin-top:10px;padding-top:9px;border-top:2px dashed rgba(90,70,50,.35);text-align:left}.musay small{font:400 12px/1 Jua,sans-serif;color:#7a6650}.muview .musay p{margin:4px 0 0;font-size:14px;line-height:1.5;color:#2b1a12}
 .prev{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--gold);color:var(--brown);text-align:center;font-size:14px;padding:6px 16px}
 </style>
 
@@ -550,7 +552,7 @@ const DOORS = [
 {d:10,t:'rap',title:'감사 랩 승인 문'},
 {d:11,t:'kuji',title:'하유림 쿠지'},
 {d:12,t:'ftest',title:'우정테스트'},
-{d:13,t:'museum',title:'하유림 공룡 박물관'},
+{d:13,t:'museum',title:'지유라식파크'},
 {d:14,t:'quiz',title:'먹보 퀴즈 2',q:'내가 제일 좋아하는 음식은?',opts:['<mark class="todo">정답</mark>','<mark class="todo">오답 1</mark>','<mark class="todo">오답 2</mark>','너 (윽)'],a:0,right:'오 나를 좀 아는데?',wrong:'우리 우정 재점검 들어갑니다.'},
 {d:15,t:'coupon',title:'야식 메이트 소환권',item:'새벽 1시까지 야식 같이 먹어주기',fine:'전화로 소환 가능. 단, 메뉴 공유는 50:50.',color:'red'},
 {d:16,t:'list',title:'12월 먹킷리스트',items:['붕어빵 사 먹기 (5일 쿠폰 쓰기)','어묵 국물 원샷','귤 한 박스 까기','크리스마스 케이크 한 조각','호떡 or 군고구마','<mark class="todo">너랑 같이 가고 싶은 맛집</mark>']},
@@ -1668,18 +1670,17 @@ const ftest=(()=>{
   return{start,stop};
 })();
 
-/* ===== 12월 13일: 하유림 공룡 박물관 ===== */
+/* ===== 12월 13일: 지유라식파크 (공룡 박물관) ===== */
 /* 전시물: who 이름표, name 전시물 이름, kind 그림 종류, desc 설명(비어 있으면 '설명 준비 중'). 마지막이 메인 전시(하유림 티라노) */
 const MUSEUM=[
-  {kind:'brachio',who:'지유',name:'지유사우루스',desc:''},
-  {kind:'trike',who:'하랑',name:'하랑케라톱스',desc:''},
-  {kind:'stego',who:'예원',name:'예원고사우루스',desc:''},
-  {kind:'ptera',who:'여울',name:'여울노돈',desc:''},
+  {kind:'stego',who:'예원',name:'예워노사우르스',info:{'시대':'신석기 시대','발견 장소':'다선중','크기':'140미터','무게':'140톤','식성':'톤쇼우개미친야르','특징':'마끄도나르도니혼진'},say:'투덜거리고 정없어 보이지만 누구보다 마음이 따뜻하고 배려가 깊은 공룡입니다.'},
+  {kind:'ptera',who:'하랑',name:'하랑노돈',info:{'시대':'청동기 시대','발견 장소':'다선중','크기':'170미터','무게':'340톤','식성':'연어초밥미새야르','특징':'연어오이쉬예'},say:'띠껍고 싸가지 없고 나르시시스트지만 친구 공룡에 대한 정이 깊고 여립니다 잘 챙겨주세요.'},
   {kind:'egg',who:'',name:'공룡알',desc:''},
   {kind:'foot',who:'',name:'공룡 발자국',desc:''},
   {kind:'poop',who:'',name:'공룡 똥 화석',desc:''},
-  {kind:'trex',who:'유림',name:'하유림렉스',desc:'',main:true}
+  {kind:'trex',who:'유림',name:'하유림렉스',main:true,info:{'시대':'구석기 시대','발견 장소':'몰초','크기':'210미터','무게':'210톤','식성':'새우초밥개야르','특징':'서울대생'},say:'같이 있으면 개멍청이병신이 되지만 그런 관계라서 유독 정이 가고 그게 내가 계속 만나온, 그리고 계속 만날 이유입니다.'}
 ];
+const MUSEUM_NAME='지유라식파크';
 const MUSEUM_ISSUER='손여울';
 const museum=(()=>{
   const K='adv-museum';
@@ -1716,7 +1717,7 @@ const museum=(()=>{
   const enter=()=>store.get(K)==='1';
   /* ---------- 박물관 지도 (월드 좌표) ---------- */
   const WW=900,WH=1560;
-  const SPOT={trex:{x:450,y:290,w:380,h:262,big:1},brachio:{x:210,y:720,w:230,h:158},trike:{x:690,y:720,w:230,h:158},stego:{x:210,y:1000,w:230,h:158},ptera:{x:690,y:1000,w:230,h:158},
+  const SPOT={trex:{x:450,y:290,w:380,h:262,big:1},brachio:{x:210,y:720,w:230,h:158},trike:{x:690,y:720,w:230,h:158},stego:{x:210,y:860,w:230,h:158},ptera:{x:690,y:860,w:230,h:158},
     egg:{x:150,y:1330,w:130,h:110},poop:{x:750,y:1330,w:130,h:110},foot:{x:450,y:1150,w:140,h:110}};
   const WALLS=[[0,0,WW,40],[0,0,40,WH],[WW-40,0,40,WH],[0,WH-40,360,40],[540,WH-40,360,40],[40,540,300,26],[560,540,300,26]];
   let ov,cv,ctx,bg,W,H,S,raf=0,last=0,P,joy={x:0,y:0},keys={},near=-1,ready=false,imgs={};
@@ -1736,7 +1737,7 @@ const museum=(()=>{
     g.fillStyle='#2b1a12';g.font='22px Jua,sans-serif';g.textAlign='center';g.fillStyle='#ffe08a';g.fillText('입구',450,WH-12);
     /* 메인 홀 조명 */
     const sp=g.createRadialGradient(450,300,20,450,300,330);sp.addColorStop(0,'rgba(255,236,170,.65)');sp.addColorStop(1,'rgba(255,236,170,0)');g.fillStyle=sp;g.fillRect(40,40,WW-80,500);
-    g.fillStyle='#4a3a2e';g.font='26px Jua,sans-serif';g.fillText('하유림 공룡 박물관',450,WH-130);
+    g.fillStyle='#4a3a2e';g.font='26px Jua,sans-serif';g.fillText(MUSEUM_NAME,450,WH-130);
     /* 전시물 */
     MUSEUM.forEach(x=>{const s=SPOT[x.kind];if(!s)return;
       g.fillStyle='rgba(0,0,0,.18)';g.beginPath();g.ellipse(s.x,s.y+s.h/2+8,s.w*.55,18,0,0,7);g.fill();
@@ -1774,7 +1775,7 @@ const museum=(()=>{
   }
   function info(){const el=$('muInfo');if(near<0){el.hidden=true;return}const x=MUSEUM[near];el.hidden=false;
     el.className='muinfo'+(x.main?' main':'');el.innerHTML=`<small>${x.main?'메인 전시':'전시물'}</small><b>${x.name}</b>${x.who?`<span>${x.who}</span>`:''}<button id="muLook">자세히 보기</button>`;
-    $('muLook').onclick=()=>{const v=$('muView');v.hidden=false;v.className='muview'+(x.main?' main':'');v.innerHTML=`<div class="muart">${art(x.kind,x.who)}</div><div class="msplq"><small>${x.main?'메인 전시':'전시물'}</small><b>${x.name}</b>${x.who?`<span>(${x.who})</span>`:''}<p>${x.desc||'설명 준비 중'}</p></div><button class="btn" id="muBack">돌아가기</button>`;$('muBack').onclick=()=>{v.hidden=true}}}
+    $('muLook').onclick=()=>{const v=$('muView');v.hidden=false;v.className='muview'+(x.main?' main':'');v.innerHTML=`<div class="muart">${art(x.kind,x.who)}</div><div class="msplq"><small>${x.main?'메인 전시':'전시물'}</small><b>${x.name}</b>${x.who?`<span>(${x.who})</span>`:''}${x.info?`<dl class="mudl"><dt>학명</dt><dd>${x.name}</dd>${Object.entries(x.info).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>${x.say?`<div class="musay"><small>발굴자 한마디</small><p>${x.say}</p></div>`:''}`:`<p>${x.desc||'설명 준비 중'}</p>`}</div><button class="btn" id="muBack">돌아가기</button>`;$('muBack').onclick=()=>{v.hidden=true}}}
   function draw(){
     const camx=Math.max(0,Math.min(WW-W/S,P.x-W/S/2)),camy=Math.max(-20,Math.min(WH-H/S+20,P.y-H/S*.55));
     ctx.fillStyle='#2b211a';ctx.fillRect(0,0,W,H);
@@ -1797,7 +1798,7 @@ const museum=(()=>{
   function ticket(){
     const t=$('msTicket');t.hidden=false;$('msIn').hidden=true;
     t.innerHTML=`<p class="msgive">${MUSEUM_ISSUER} 큐레이터가 입장권을 줬어! 눌러서 입장해.</p>
-      <button class="mstk" id="msTk"><div class="mstk-l"><small>ADMISSION TICKET</small><b>하유림 공룡 박물관</b><span>입장권 1매 · 12월 13일</span><em>발행: ${MUSEUM_ISSUER}</em></div><div class="mstk-r"><b>ADMIT<br>ONE</b><span>No.1213</span></div></button>`;
+      <button class="mstk" id="msTk"><div class="mstk-l"><small>ADMISSION TICKET</small><b>${MUSEUM_NAME}</b><span>입장권 1매 · 12월 13일</span><em>발행: ${MUSEUM_ISSUER}</em></div><div class="mstk-r"><b>ADMIT<br>ONE</b><span>No.1213</span></div></button>`;
     $('msTk').onclick=()=>{$('msTk').classList.add('tear');store.set(K,'1');setTimeout(()=>{t.hidden=true;inside();open()},900)};
   }
   function inside(){const b=$('msIn');b.hidden=false;$('msGo').onclick=open}
