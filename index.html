@@ -345,14 +345,30 @@ body.gaming>*:not(.kart){display:none!important}
 .rpdone.pop{animation:appear .6s cubic-bezier(.3,1.6,.5,1)}
 .rpstamp{display:inline-block;border:5px solid #d63b2f;color:#d63b2f;font:400 34px/1 Jua,sans-serif;padding:10px 18px;border-radius:12px;transform:rotate(-8deg);margin:10px 0 14px;letter-spacing:2px}
 .rpdone b{display:block;font:400 26px/1 Jua,sans-serif;margin-bottom:8px}
-.kjhead{background:#d63b2f;color:#fff;border-radius:16px;padding:12px 14px;text-align:center;margin-bottom:10px;box-shadow:0 4px 0 #a9261f}
-.kjhead b{display:block;font:400 26px/1 Jua,sans-serif;color:#ffe08a;letter-spacing:1px}.kjhead span{font-size:13px}
-.kjboard{display:flex;flex-direction:column;gap:6px}
-.kjp{display:grid;grid-template-columns:48px 30px 1fr auto;align-items:center;gap:6px;background:#fff;border:2px solid var(--c);border-left:10px solid var(--c);border-radius:12px;padding:7px 10px}
-.kjp b{font:400 18px/1 Jua,sans-serif}.kjp em{font-style:normal;font-size:22px}.kjp span{font-size:14px;line-height:1.25}.kjp i{font:400 12px/1 Jua,sans-serif;font-style:normal;color:#7a6650;white-space:nowrap}
+.kjposter{background:#ffe600;border-radius:16px;padding:10px;box-shadow:inset 0 0 0 3px #f0b400}
+.kjhead{background:linear-gradient(#ff7aa8,#e0457f);color:#fff;border-radius:12px;padding:8px 12px 10px;text-align:center;margin-bottom:10px;box-shadow:0 3px 0 #b8336a}
+.kjhead small{display:block;font-size:11px;opacity:.95}
+.kjhead b{display:block;font:400 28px/1.1 Jua,sans-serif;color:#fff;text-shadow:0 2px 0 #b8336a;letter-spacing:1px}
+.kjhead span{display:block;font-size:12px;margin-top:2px}
+.kjboard{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kjp{position:relative;display:flex;flex-direction:column;gap:6px;background:#fff8c2;border-radius:12px;padding:7px;box-shadow:inset 0 0 0 2px #f0b400}
+.kjimg{aspect-ratio:4/3;border-radius:8px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:inset 0 0 0 2px var(--c)}
+.kjimg img{width:100%;height:100%;object-fit:cover}.kjimg em{font-style:normal;font-size:40px}
+.kjinfo{display:flex;flex-direction:column;gap:3px}
+.kjtag{display:flex;align-items:baseline;gap:1px;color:#d63b2f}
+.kjtag b{font:400 30px/1 Jua,sans-serif;color:#d63b2f;-webkit-text-stroke:1px #fff}.kjtag small{font:400 15px/1 Jua,sans-serif}
+.kjinfo span{font:400 14px/1.25 Jua,sans-serif;color:#2b1a12}
+.kjstub{display:flex;flex-wrap:wrap;gap:3px}
+.kjstub i{width:22px;height:26px;border-radius:4px 4px 2px 2px;background:#fff;border:1.5px dashed #b9a24a;font:400 11px/24px Jua,sans-serif;font-style:normal;text-align:center;color:#b9a24a}
+.kjstub i.on{background:#1d1d24;border:0;color:#fff;line-height:26px;transform:rotate(-4deg)}
+.kjinfo u{text-decoration:none;font:400 11px/1 Jua,sans-serif;color:#7a6650}
+.kjp:last-child:nth-child(odd){grid-column:1/3;flex-direction:row}.kjp:last-child:nth-child(odd) .kjimg{width:42%;flex:none}
+.kjp.end .kjimg,.kjp.end .kjinfo span{opacity:.55}
+.kjend{position:absolute;top:8px;right:8px;background:#e8272f;color:#fff;font:400 22px/1 Jua,sans-serif;padding:7px 9px;border-radius:4px;transform:rotate(12deg);box-shadow:0 2px 0 #9b141a;animation:kjst .35s cubic-bezier(.3,1.6,.5,1)}
+@keyframes kjst{from{transform:rotate(12deg) scale(2.2);opacity:0}}
 .sheet .kjleft{text-align:center;font-size:15px;margin:14px 0 8px}
 .kjtickets{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.kjt{aspect-ratio:3/4;border:0;border-radius:10px;background:repeating-linear-gradient(45deg,#fff3dc 0 8px,#f3dfbd 8px 16px);box-shadow:0 4px 0 #d9c19a,inset 0 0 0 3px #d63b2f;font:400 26px/1 Jua,sans-serif;color:#d63b2f;position:relative;overflow:hidden;cursor:pointer}
+.kjt{aspect-ratio:3/4;border:0;border-radius:6px;background:linear-gradient(#ff7aa8 0 22%,#fff 22% 24%,repeating-linear-gradient(45deg,#ffe600 0 8px,#ffd400 8px 16px) 24%);box-shadow:0 4px 0 #c9a800;font:400 26px/1 Jua,sans-serif;color:#d63b2f;position:relative;overflow:hidden;cursor:pointer}
 .kjt s{text-decoration:none}
 .kjt:disabled:not(.open){opacity:.5;cursor:default}
 .kjt.open{background:var(--c);box-shadow:0 4px 0 rgba(0,0,0,.15);color:#2b1a12}
@@ -536,7 +552,7 @@ function body(x){
     <a class="btn rpadmin" id="rpAdmin" hidden target="_blank" rel="noopener">(여울이용) 승인하러 가기</a></div>
     <div id="rpDone" class="rpdone" hidden><div class="rpstamp">APPROVED</div><b>승인 완료!</b><p>여울이가 감사 랩을 승인했어.<br>내일(12월 ${RAP_GATE}일) 칸이 열려!</p></div>
     <button class="btn" id="rpReset" hidden style="background:#8a6a4a">(미리보기용) 승인 초기화</button>`
-  case 'kuji':return `<div class="kjhead"><b>하유림 쿠지</b><span>꽝 없음! 전부 진짜 상품</span></div><div class="kjboard" id="kjBoard"></div><p class="kjleft" id="kjLeft"></p><div class="kjtickets" id="kjTickets"></div><div class="kjmine" id="kjMine"></div><div class="kjcard" id="kjCard" hidden></div><button class="btn" id="kjReset" hidden style="background:#8a6a4a">(미리보기용) 쿠지 초기화</button>`
+  case 'kuji':return `<div class="kjposter"><div class="kjhead"><small>각 등급 상품이 다 나가면 끝 스티커를 붙여요</small><b>하유림 쿠지</b><span>꽝 없음! 전부 진짜 상품 · 쿠지권 회수 붙이기 표</span></div><div class="kjboard" id="kjBoard"></div></div><p class="kjleft" id="kjLeft"></p><div class="kjtickets" id="kjTickets"></div><div class="kjmine" id="kjMine"></div><div class="kjcard" id="kjCard" hidden></div><button class="btn" id="kjReset" hidden style="background:#8a6a4a">(미리보기용) 쿠지 초기화</button>`
   case 'farm':return `<div class="fstage" id="fStage"><div id="fScene" class="fscene"></div><div id="fCam" class="fcam" hidden><video id="fVid" playsinline autoplay muted></video><i></i></div><div class="fmsg" id="fMsg"></div><div class="ftalk" id="fTalk" hidden><b>여울 세잎클로버</b><p></p></div></div><button class="btn" id="fBtn" hidden></button><button class="btn" id="fReset" hidden style="background:#8a6a4a">(미리보기용) 농장 초기화</button>`;
   case 'animal':return `<p>질문 5개에 솔직하게 답하면 너랑 닮은 동물을 알려줌. 과학적임(아마).</p><div id="aBox"></div>`;
   case 'roulette':return `<p>기회는 딱 3번. 룰렛을 눌러서 돌려!</p><div class="rch" id="rChances"></div><div class="wheel"><div class="pin"></div><div id="rWheel" class="rw"></div></div><div class="rres" id="rResult"></div><button class="btn" id="rBtn">룰렛 돌리기</button><button class="btn" id="rReset" hidden style="background:#8a6a4a">(미리보기용) 룰렛 초기화</button>`;
@@ -1424,11 +1440,11 @@ const rap=(()=>{
 
 /* ===== 12월 11일: 하유림 쿠지 (제일복권 스타일) ===== */
 const KUJI_PRIZES=[
-  {k:'A',name:'배민 기프티콘 3만원권',icon:'🛵',n:1,color:'#ffd84d'},
-  {k:'B',name:'올리브영 기프티콘 2만원권',icon:'🛍️',n:1,color:'#ff8fae'},
-  {k:'C',name:'밥 한 끼 쏘기',icon:'🍚',n:2,color:'#7fd09a'},
-  {k:'D',name:'여울이가 그려준 그림',icon:'🎨',n:3,color:'#6fb6ff'},
-  {k:'E',name:'여울이의 뽀뽀쪽',icon:'💋',n:1,color:'#c39bff'}
+  {k:'A',name:'배민 기프티콘 3만원권',icon:'🛵',n:1,color:'#ffd84d',img:''},
+  {k:'B',name:'올리브영 기프티콘 2만원권',icon:'🛍️',n:1,color:'#ff8fae',img:''},
+  {k:'C',name:'밥 한 끼 쏘기',icon:'🍚',n:2,color:'#7fd09a',img:''},
+  {k:'D',name:'여울이가 그려준 그림',icon:'🎨',n:3,color:'#6fb6ff',img:''},
+  {k:'E',name:'여울이의 뽀뽀쪽',icon:'💋',n:1,color:'#c39bff',img:''}  /* img: 상품 사진 파일 (비어 있으면 아이콘) */
 ];
 const KUJI_DRAWS=3; /* 뽑을 수 있는 장수 */
 const kuji=(()=>{
@@ -1440,8 +1456,10 @@ const kuji=(()=>{
   const save=()=>store.set(K,JSON.stringify(st));
   const left=()=>KUJI_DRAWS-st.open.length;
   function board(){
-    $('kjBoard').innerHTML=KUJI_PRIZES.map((p,i)=>{const tot=p.n,gone=st.open.filter(t=>st.deck[t]===i).length;
-      return `<div class="kjp" style="--c:${p.color}"><b>${p.k}상</b><em>${p.icon}</em><span>${p.name}</span><i>남은 수 ${tot-gone}/${tot}</i></div>`}).join('');
+    $('kjBoard').innerHTML=KUJI_PRIZES.map((p,i)=>{const tot=p.n,gone=st.open.filter(t=>st.deck[t]===i).length,end=gone>=tot;
+      const stubs=Array.from({length:tot},(_,j)=>j<gone?`<i class="on">${p.k}</i>`:`<i>${j+1}</i>`).join('');
+      return `<div class="kjp${end?' end':''}" style="--c:${p.color}"><div class="kjimg">${p.img?`<img src="${p.img}" alt="">`:`<em>${p.icon}</em>`}</div>
+        <div class="kjinfo"><div class="kjtag"><b>${p.k}</b><small>상</small></div><span>${p.name}</span><div class="kjstub">${stubs}</div><u>남은 수 ${tot-gone}/${tot}</u></div>${end?'<div class="kjend">끝</div>':''}</div>`}).join('');
     $('kjTickets').innerHTML=st.deck.map((pi,t)=>{const o=st.open.includes(t),p=KUJI_PRIZES[pi];
       return `<button class="kjt${o?' open':''}" data-t="${t}" ${o||left()<=0?'disabled':''} style="--c:${p.color}">${o?`<b>${p.k}</b>`:'<s>?</s>'}</button>`}).join('');
     $('kjTickets').querySelectorAll('.kjt:not(.open)').forEach(b=>b.onclick=()=>pull(+b.dataset.t,b));
