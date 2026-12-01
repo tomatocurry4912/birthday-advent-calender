@@ -296,6 +296,32 @@ body.gaming>*:not(.kart){display:none!important}
 .th.open .thplay{display:none}
 .th:has(.thsoon:not([hidden])) .cl,.th:has(.thsoon:not([hidden])) .cr{transform:translateX(-82%)}
 .th:has(.thsoon:not([hidden])) .cr{transform:translateX(82%)}
+.gdbar{display:flex;align-items:baseline;justify-content:space-between;background:#2b1a12;color:#fff3dc;border-radius:14px 14px 0 0;padding:12px 14px}
+.gdbar b{font:400 20px/1 Jua,sans-serif;letter-spacing:.5px;color:#ffe08a}.gdbar span{font-size:12px;opacity:.8}
+.gdbanner{background:#d63b2f;color:#fff;text-align:center;font:400 14px/1 Jua,sans-serif;padding:8px;border-radius:0 0 14px 14px;margin-bottom:12px}
+.gdlist{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gd{border:2px solid #ead7b6;background:#fff;border-radius:16px;padding:8px 8px 10px;text-align:left;font:inherit;color:#2b1a12;display:flex;flex-direction:column;gap:3px;cursor:pointer}
+.gd.on{border-color:#d63b2f;box-shadow:0 0 0 2px #d63b2f}
+.gd:disabled{cursor:default}
+.gdimg{position:relative;aspect-ratio:1;border-radius:12px;background:#f3dfbd;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:4px}
+.gdimg img{width:100%;height:100%;object-fit:cover}
+.gdimg span{font:400 40px/1 Jua,sans-serif;color:#c9a97a}
+.gdimg em{position:absolute;top:6px;right:6px;background:#d63b2f;color:#fff;font:400 12px/1 Jua,sans-serif;font-style:normal;padding:4px 7px;border-radius:999px}
+.gd b{font:400 16px/1.2 Jua,sans-serif;font-weight:400}
+.gd small{font-size:12px;color:#7a6650;line-height:1.3}
+.gd i{font:400 16px/1 Jua,sans-serif;font-style:normal;color:#d63b2f;margin-top:2px}
+.gd.soon b,.gd.soon i{color:#b9a58a}
+.gdfoot{position:sticky;bottom:0;background:var(--cream);padding:10px 0 4px;margin-top:6px}
+.sheet .gdfoot p{margin:0;text-align:center;font-size:15px;color:#7a6650}
+.gdfoot .btn:disabled{opacity:.45}
+.gddone{text-align:center;animation:appear .6s cubic-bezier(.3,1.6,.5,1)}
+.gdok{width:64px;height:64px;margin:6px auto 8px;border-radius:50%;background:#55b878;color:#fff;font:400 36px/64px Jua,sans-serif}
+.gddone h3{font:400 26px/1 Jua,sans-serif;margin:0 0 6px}
+.sheet .gdno{font-size:13px;color:#7a6650;margin:0 0 12px}
+.gddone ul{list-style:none;padding:12px 14px;margin:0 0 14px;background:#fff;border-radius:14px;text-align:left}
+.gddone li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-size:15px}
+.gddone li.sum{border-top:1px dashed #ead7b6;margin-top:6px;padding-top:9px;font-family:Jua,sans-serif;color:#d63b2f}
+.sheet .gdend{font:400 22px/1.4 Jua,sans-serif;color:#2b1a12}
 .prev{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--gold);color:var(--brown);text-align:center;font-size:14px;padding:6px 16px}
 </style>
 
@@ -376,7 +402,7 @@ const DOORS = [
 {d:6,t:'gacha',title:'하유림 가챠'},
 {d:7,t:'kart',title:'하유림 카트'},
 {d:8,t:'theater',title:'하유림 인생극장'},
-{d:9,t:'letter',title:'너의 좋은 점 3가지',body:['1. <mark class="todo">좋은 점 하나</mark>','2. <mark class="todo">좋은 점 둘</mark>','3. 맛있는 거 먹을 때 진짜 행복해 보임. 그거 보는 재미가 있음.']},
+{d:9,t:'goods',title:'하유림 굿즈 쇼핑몰'},
 {d:10,t:'coupon',title:'메뉴 결정권',item:'메뉴 고를 때 군말 없이 따라가기',fine:'"아무거나"라고 하면 쿠폰 소멸. 정확한 메뉴명 필수.',color:'green'},
 {d:11,t:'letter',title:'너를 음식으로 표현하면',body:['붕어빵. 겉은 바삭하게 툴툴대는데 속은 따뜻하고 달달함.','<mark class="todo">(바꾸고 싶으면 다른 음식으로)</mark>','아무튼 추울 때 생각나는 사람이라는 뜻.']},
 {d:12,t:'gift',title:'편의점 정식',item:'컵라면 + 삼각김밥',shop:'편의점',price:3000,img:null,note:'밤 11시에 먹는 이 조합이 국룰.'},
@@ -451,6 +477,7 @@ function body(x){
   case 'gacha':return `<div class="gline" id="gLine"></div><div class="gstage"><div id="gM"></div><div id="gKey" class="gkey" hidden></div><div id="gCap" class="gcap" hidden></div><div id="gCard" class="gcard" hidden></div></div><p class="gmsg" id="gMsg"></p><button class="btn" id="gBtn" hidden></button><div id="gBag" class="gbag"></div><button class="btn" id="gReset" hidden style="background:#8a6a4a">(미리보기용) 가챠 초기화</button>`
   case 'kart':return `<p>지유, 하랑, 예원이랑 카트 레이스! 코스를 고르고 3바퀴를 달려. 액셀은 자동이야.</p><p style="font-size:15px;color:#7a6650">◀ ▶ 로 운전, 커브에서 <b>드리프트</b>를 꾹 누르고 있다가 떼면 부스터. 아이템은 <b>아이템</b> 버튼.</p><p id="kNote" style="font-size:15px;color:#7a6650"></p><div class="gbag"><div id="kInv"></div></div><button class="btn" id="kGo">레이스 시작</button>`
   case 'theater':return `<div class="th" id="thStage"><div class="thsign">하유림 인생극장</div><div class="thscreen"><video id="thVid" playsinline controls preload="metadata"></video><div class="thsoon" id="thSoon" hidden>상영 준비 중…</div></div><i class="cl"></i><i class="cr"></i><button class="thplay" id="thPlay" hidden>▶ 상영 시작</button></div>`
+  case 'goods':return `<div id="gdShop"><div class="gdbar"><b>YURIM GOODS</b><span>공식 온라인 스토어</span></div><div class="gdbanner">🎄 오픈 기념 전 상품 무료배송 (가짜)</div><div class="gdlist" id="gdList"></div><div class="gdfoot"><p id="gdCart"></p><button class="btn" id="gdBuy">주문하기</button></div></div><div id="gdDone" class="gddone" hidden></div>`
   case 'farm':return `<div class="fstage" id="fStage"><div id="fScene" class="fscene"></div><div id="fCam" class="fcam" hidden><video id="fVid" playsinline autoplay muted></video><i></i></div><div class="fmsg" id="fMsg"></div><div class="ftalk" id="fTalk" hidden><b>여울 세잎클로버</b><p></p></div></div><button class="btn" id="fBtn" hidden></button><button class="btn" id="fReset" hidden style="background:#8a6a4a">(미리보기용) 농장 초기화</button>`;
   case 'animal':return `<p>질문 5개에 솔직하게 답하면 너랑 닮은 동물을 알려줌. 과학적임(아마).</p><div id="aBox"></div>`;
   case 'roulette':return `<p>기회는 딱 3번. 룰렛을 눌러서 돌려!</p><div class="rch" id="rChances"></div><div class="wheel"><div class="pin"></div><div id="rWheel" class="rw"></div></div><div class="rres" id="rResult"></div><button class="btn" id="rBtn">룰렛 돌리기</button><button class="btn" id="rReset" hidden style="background:#8a6a4a">(미리보기용) 룰렛 초기화</button>`;
@@ -1250,6 +1277,50 @@ const theater=(()=>{
   return{start,stop};
 })();
 
+/* ===== 12월 9일: 하유림 굿즈 쇼핑몰 (가짜) ===== */
+/* 굿즈는 여울이가 정하면 채우기: name 이름, price 가격(원), img 사진 파일, desc 한 줄 설명. name이 비어 있으면 '상품 준비 중' */
+const GOODS=[
+  {name:'',price:0,img:'',desc:''},
+  {name:'',price:0,img:'',desc:''},
+  {name:'',price:0,img:'',desc:''},
+  {name:'',price:0,img:'',desc:''},
+  {name:'',price:0,img:'',desc:''},
+  {name:'',price:0,img:'',desc:''}
+];
+const GOODS_END='잘하면 내년에 진짜로 줄 지도..?ㅎㅎ';
+const goods=(()=>{
+  const K='adv-goods';let cart=new Set();
+  const won=n=>n.toLocaleString('ko-KR')+'원';
+  const ready=g=>!!g.name;
+  function shop(){
+    const list=$('gdList');
+    list.innerHTML=GOODS.map((g,i)=>{const on=cart.has(i),ok=ready(g)||preview;
+      return `<button class="gd${on?' on':''}${ready(g)?'':' soon'}" data-i="${i}" ${ok?'':'disabled'}>
+        <div class="gdimg">${g.img?`<img src="${g.img}" alt="">`:'<span>?</span>'}${on?'<em>담음</em>':''}</div>
+        <b>${ready(g)?g.name:'상품 준비 중'}</b><small>${ready(g)?(g.desc||''):'coming soon'}</small><i>${ready(g)?won(g.price):'-'}</i></button>`}).join('');
+    list.querySelectorAll('.gd').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;cart.has(i)?cart.delete(i):cart.add(i);shop()});
+    const n=cart.size,sum=[...cart].reduce((a,i)=>a+(GOODS[i].price||0),0);
+    $('gdCart').innerHTML=n?`장바구니 <b>${n}개</b> · ${won(sum)}`:'마음에 드는 굿즈를 눌러서 담아줘';
+    const b=$('gdBuy');b.disabled=!n;b.onclick=order;
+  }
+  function order(){
+    const items=[...cart],sum=items.reduce((a,i)=>a+(GOODS[i].price||0),0),no='YR'+String(Date.now()).slice(-8);
+    store.set(K,JSON.stringify(items));
+    $('gdShop').hidden=true;const d=$('gdDone');d.hidden=false;
+    d.innerHTML=`<div class="gdok">✓</div><h3>주문 완료!</h3><p class="gdno">주문번호 ${no}</p>
+      <ul>${items.map(i=>`<li><span>${GOODS[i].name||'상품 준비 중'}</span><span>${won(GOODS[i].price||0)}</span></li>`).join('')}<li class="sum"><span>결제 금액</span><span>${won(sum)}</span></li></ul>
+      <p class="gdend">${GOODS_END}</p>${preview?'<button class="btn" id="gdReset" style="background:#8a6a4a">(미리보기용) 다시 고르기</button>':''}`;
+    if(preview)$('gdReset').onclick=()=>{try{localStorage.removeItem(K)}catch(e){}start()};
+  }
+  function start(){
+    let saved=null;try{saved=JSON.parse(store.get(K))}catch(e){}
+    cart=new Set(Array.isArray(saved)?saved:[]);
+    if(Array.isArray(saved)&&saved.length){order();return}
+    $('gdShop').hidden=false;$('gdDone').hidden=true;shop();
+  }
+  return{start,stop(){}};
+})();
+
 function openDoor(d){
   const x=DOORS.find(o=>o.d===d);
   $('sheetBody').innerHTML=`<div class="date">12월 ${d}일${x.final?' · 마지막 문':''}</div><h2>${x.title}</h2>${body(x)}`;
@@ -1262,6 +1333,7 @@ function openDoor(d){
   if(x.t==='gacha')gacha.start();
   if(x.t==='kart')kart.start();
   if(x.t==='theater')theater.start();
+  if(x.t==='goods')goods.start();
   if(x.t==='quiz')$('sheetBody').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;b.classList.add(i===x.a?'right':'wrong');$('ans').textContent=i===x.a?x.right:x.wrong});
   if(x.t==='fortune')$('draw').onclick=()=>{$('fort').textContent=x.list[Math.floor(Math.random()*x.list.length)]};
   if(x.t==='list'){const k='adv-list-'+d,saved=(store.get(k)||'').split(',');$('sheetBody').querySelectorAll('input').forEach(c=>{c.checked=saved.includes(c.dataset.i);c.onchange=()=>store.set(k,[...$('sheetBody').querySelectorAll('input:checked')].map(e=>e.dataset.i).join(','))})}
