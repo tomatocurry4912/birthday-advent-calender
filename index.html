@@ -251,7 +251,7 @@ mark.todo{background:var(--todo);color:#2b1a12;padding:1px 4px;border-radius:4px
 .gbag div{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
 .gitem{background:#fff;border:2px solid #ead7b6;border-radius:14px;padding:8px 4px;text-align:center;font:400 14px/1.2 Jua,sans-serif;color:#2b1a12}
 .gitem em{display:block;font-style:normal;font-size:28px}
-body.gaming>*:not(.kart){display:none!important}
+body.gaming>*:not(.kart):not(.mus){display:none!important}
 .kart{position:fixed;inset:0;z-index:60;background:#2b1a12;display:flex;flex-direction:column;touch-action:none;user-select:none;-webkit-user-select:none}
 .kart canvas{display:block;width:100%;flex:none;touch-action:none}
 .kx{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;font-size:18px}
@@ -447,18 +447,25 @@ body.gaming>*:not(.kart){display:none!important}
 .mstk-r{width:84px;background:#ffe08a;color:#2b1a12;border-radius:0 14px 14px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;border-left:3px dashed #2f6b45;transition:transform .6s,opacity .6s;-webkit-mask:radial-gradient(circle at 0 0,transparent 10px,#000 10.5px) top/100% 51% no-repeat,radial-gradient(circle at 0 100%,transparent 10px,#000 10.5px) bottom/100% 51% no-repeat}
 .mstk-r b{font:400 18px/1.1 Jua,sans-serif;text-align:center}.mstk-r span{font-size:11px;margin-top:6px}
 .mstk.tear{animation:none}.mstk.tear .mstk-r{transform:translate(30px,40px) rotate(25deg);opacity:0}
-.mshall{background:#14110f;border-radius:18px;overflow:hidden;padding-bottom:10px}
-.msstage{position:relative;min-height:380px;padding:16px 12px 0;background:radial-gradient(ellipse at 50% 0,rgba(255,240,200,.35),transparent 60%),linear-gradient(#2a2420,#14110f 70%);touch-action:pan-y;user-select:none;animation:appear .5s ease-out}
-.msstage.main{background:radial-gradient(ellipse at 50% 0,rgba(255,224,138,.55),transparent 65%),linear-gradient(#3a2c14,#14110f 70%)}
-.msart svg{display:block;width:100%;height:auto;filter:drop-shadow(0 0 6px rgba(255,240,200,.35))}
-.msstage.main .msart svg{transform:scale(1.12);transform-origin:50% 80%}
-.msped{height:18px;margin:-6px 14% 0;background:linear-gradient(#6b5a4a,#3d3128);border-radius:4px}
 .msplq{margin:14px auto 0;max-width:260px;background:#e8dcc2;color:#2b1a12;border-radius:6px;padding:10px 12px;text-align:center;box-shadow:inset 0 0 0 3px #b79e72}
-.msstage.main .msplq{background:linear-gradient(#ffe08a,#f4bd4f);box-shadow:inset 0 0 0 3px #b8892a}
 .msplq small{font:400 11px/1 Jua,sans-serif;letter-spacing:1px;color:#7a6650}.msplq b{display:block;font:400 22px/1.2 Jua,sans-serif;margin-top:4px}.msplq span{font-size:13px}
 .sheet .msplq p{margin:6px 0 0;font-size:13px;color:#5a4a3a}
-.msnav{display:flex;align-items:center;justify-content:space-between;padding:10px 14px 0;color:#e8dcc2;font:400 15px/1 Jua,sans-serif}
-.msnav button{width:52px;height:44px;border:0;border-radius:12px;background:#3d3128;color:#ffe08a;font-size:20px}.msnav button:disabled{opacity:.3}
+.sheet .msin p{text-align:center;font:400 17px/1.4 Jua,sans-serif}
+.mus{position:fixed;inset:0;z-index:60;background:#2b211a;touch-action:none;user-select:none;-webkit-user-select:none}
+.mus canvas{display:block;width:100%;height:100%}
+.mujoy{position:absolute;left:22px;bottom:calc(26px + env(safe-area-inset-bottom,0px));width:128px;height:128px;border-radius:50%;background:rgba(0,0,0,.28);box-shadow:inset 0 0 0 3px rgba(255,255,255,.35);touch-action:none}
+.mujoy i{position:absolute;left:34px;top:34px;width:60px;height:60px;border-radius:50%;background:rgba(255,243,220,.92);box-shadow:0 3px 0 rgba(0,0,0,.3)}
+.muhint{position:absolute;left:0;right:0;bottom:calc(170px + env(safe-area-inset-bottom,0px));text-align:center;font:400 16px/1 Jua,sans-serif;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.6);pointer-events:none}
+.muinfo{position:absolute;right:14px;bottom:calc(30px + env(safe-area-inset-bottom,0px));width:min(52vw,210px);background:#e8dcc2;border-radius:14px;padding:10px 12px;box-shadow:inset 0 0 0 3px #b79e72,0 6px 14px rgba(0,0,0,.35);animation:appear .3s ease-out}
+.muinfo.main{background:linear-gradient(#ffe08a,#f4bd4f);box-shadow:inset 0 0 0 3px #b8892a,0 6px 14px rgba(0,0,0,.35)}
+.muinfo small{font:400 11px/1 Jua,sans-serif;color:#7a6650}.muinfo b{display:block;font:400 19px/1.2 Jua,sans-serif;color:#2b1a12;margin:3px 0 1px}.muinfo span{font-size:12px;color:#5a4a3a}
+.muinfo button{display:block;width:100%;margin-top:8px;border:0;border-radius:10px;background:#2b1a12;color:#ffe08a;font:400 15px/1 Jua,sans-serif;padding:10px}
+.muview{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 20%,rgba(255,240,200,.35),transparent 60%),#14110f;padding:calc(70px + env(safe-area-inset-top,0px)) 16px 20px;overflow:auto;animation:appear .35s ease-out}
+.muview.main{background:radial-gradient(ellipse at 50% 20%,rgba(255,224,138,.55),transparent 65%),#1d150a}
+.muart svg{display:block;width:100%;height:auto;filter:drop-shadow(0 0 6px rgba(255,240,200,.35))}
+.muview .msplq{margin:16px auto 14px;max-width:280px;background:#e8dcc2;color:#2b1a12;border-radius:6px;padding:12px;text-align:center;box-shadow:inset 0 0 0 3px #b79e72}
+.muview.main .msplq{background:linear-gradient(#ffe08a,#f4bd4f);box-shadow:inset 0 0 0 3px #b8892a}
+.muview .msplq small{font:400 11px/1 Jua,sans-serif;color:#7a6650}.muview .msplq b{display:block;font:400 24px/1.2 Jua,sans-serif;margin-top:4px}.muview .msplq span{font-size:13px}.muview .msplq p{margin:6px 0 0;font-size:14px;color:#5a4a3a}
 .prev{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--gold);color:var(--brown);text-align:center;font-size:14px;padding:6px 16px}
 </style>
 
@@ -631,7 +638,7 @@ function body(x){
     <div class="kjbox"><div class="kjpop"><div class="kjlogo sm">하유림<br>쿠지</div><b>하유림 쿠지</b><span>1회 0원</span><em>남은 횟수 <u id="kjLeftN">3</u>번</em></div><div class="kjback"></div><div class="kjin"><div class="kjpile" id="kjPile"></div></div><div class="kjfront"><p><b>✕</b>구입 점포 외에서의 상품 교환은 안 됩니다!</p><small>점포 고유 ID는 <u>하유림</u> 입니다.</small></div></div>
     <button class="btn" id="kjReset" hidden style="background:#8a6a4a">(미리보기용) 쿠지 초기화</button>`
   case 'ftest':return `<div id="ftBox" class="ftbox"></div><button class="btn" id="ftReset" hidden style="background:#8a6a4a">(미리보기용) 테스트 초기화</button>`
-  case 'museum':return `<div id="msTicket" hidden></div><div id="msHall" class="mshall" hidden><div class="msstage" id="msStage"></div><div class="msnav"><button id="msPrev">◀</button><span id="msN"></span><button id="msNext">▶</button></div></div><button class="btn" id="msReset" hidden style="background:#8a6a4a">(미리보기용) 입장 전으로</button>`
+  case 'museum':return `<div id="msTicket" hidden></div><div id="msIn" class="msin" hidden><p>입장권 확인 완료! 박물관 안을 돌아다니면서 전시물을 구경해봐.</p><button class="btn" id="msGo">박물관 들어가기</button></div><button class="btn" id="msReset" hidden style="background:#8a6a4a">(미리보기용) 입장 전으로</button>`
   case 'farm':return `<div class="fstage" id="fStage"><div id="fScene" class="fscene"></div><div id="fCam" class="fcam" hidden><video id="fVid" playsinline autoplay muted></video><i></i></div><div class="fmsg" id="fMsg"></div><div class="ftalk" id="fTalk" hidden><b>여울 세잎클로버</b><p></p></div></div><button class="btn" id="fBtn" hidden></button><button class="btn" id="fReset" hidden style="background:#8a6a4a">(미리보기용) 농장 초기화</button>`;
   case 'animal':return `<p>질문 5개에 솔직하게 답하면 너랑 닮은 동물을 알려줌. 과학적임(아마).</p><div id="aBox"></div>`;
   case 'roulette':return `<p>기회는 딱 3번. 룰렛을 눌러서 돌려!</p><div class="rch" id="rChances"></div><div class="wheel"><div class="pin"></div><div id="rWheel" class="rw"></div></div><div class="rres" id="rResult"></div><button class="btn" id="rBtn">룰렛 돌리기</button><button class="btn" id="rReset" hidden style="background:#8a6a4a">(미리보기용) 룰렛 초기화</button>`;
@@ -1675,7 +1682,7 @@ const MUSEUM=[
 ];
 const MUSEUM_ISSUER='손여울';
 const museum=(()=>{
-  const K='adv-museum';let i=0,sx=null;
+  const K='adv-museum';
   const B='stroke="#f3ead8" fill="none" stroke-linecap="round" stroke-linejoin="round"';
   const ribs=(pts,len)=>pts.map(([x,y],k)=>`<path d="M${x} ${y}q${-4} ${len*.5} ${2} ${len-(k%3)*3}"/>`).join('');
   const tag=(x,y,t)=>t?`<g transform="translate(${x} ${y})"><rect x="-24" y="-13" width="48" height="22" rx="11" fill="#ffe08a"/><text y="3" text-anchor="middle" font-family="Jua,sans-serif" font-size="13" fill="#2b1a12">${t}</text></g>`:'';
@@ -1707,28 +1714,98 @@ const museum=(()=>{
     return '';
   }
   const enter=()=>store.get(K)==='1';
+  /* ---------- 박물관 지도 (월드 좌표) ---------- */
+  const WW=900,WH=1560;
+  const SPOT={trex:{x:450,y:290,w:380,h:262,big:1},brachio:{x:210,y:720,w:230,h:158},trike:{x:690,y:720,w:230,h:158},stego:{x:210,y:1000,w:230,h:158},ptera:{x:690,y:1000,w:230,h:158},
+    egg:{x:150,y:1330,w:130,h:110},poop:{x:750,y:1330,w:130,h:110},foot:{x:450,y:1150,w:140,h:110}};
+  const WALLS=[[0,0,WW,40],[0,0,40,WH],[WW-40,0,40,WH],[0,WH-40,360,40],[540,WH-40,360,40],[40,540,300,26],[560,540,300,26]];
+  let ov,cv,ctx,bg,W,H,S,raf=0,last=0,P,joy={x:0,y:0},keys={},near=-1,ready=false,imgs={};
+  const solids=()=>MUSEUM.map((x,k)=>{const s=SPOT[x.kind];return s?[s.x-s.w/2-6,s.y-s.h/2+ (s.big?40:30),s.w+12,s.h-(s.big?40:30)+16]:null}).filter(Boolean).concat(WALLS);
+  let SOL=[];
+  function loadImgs(){return Promise.all(MUSEUM.map(x=>new Promise(r=>{const i=new Image();i.onload=()=>{imgs[x.kind]=i;r()};i.onerror=r;
+    i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(art(x.kind,x.who).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" '))})))}
+  function buildBg(){
+    const d=Math.min(1.5,devicePixelRatio||1);bg=document.createElement('canvas');bg.width=WW*d;bg.height=WH*d;const g=bg.getContext('2d');g.scale(d,d);
+    /* 바닥: 돌 타일 + 가운데 레드카펫 */
+    for(let y=0;y<WH;y+=60)for(let x=0;x<WW;x+=60){g.fillStyle=((x+y)/60)%2?'#d9cdb4':'#cfc2a6';g.fillRect(x,y,60,60)}
+    g.fillStyle='#e4d9bf';g.fillRect(40,40,WW-80,500);for(let y=40;y<540;y+=30)for(let x=40;x<WW-40;x+=90){g.fillStyle=((x/90+y/30)|0)%2?'#c79a62':'#b88a54';g.fillRect(x,y,90,30)}
+    g.fillStyle='#a8262d';g.fillRect(380,560,140,WH-560);g.fillStyle='#c9353c';g.fillRect(392,560,116,WH-560);
+    /* 벽 */
+    g.fillStyle='#4a3a2e';WALLS.forEach(([x,y,w,h])=>g.fillRect(x,y,w,h));g.fillStyle='#6b5646';WALLS.forEach(([x,y,w,h])=>g.fillRect(x,y,w,Math.min(h,10)));
+    /* 입구 */
+    g.fillStyle='#2b1a12';g.font='22px Jua,sans-serif';g.textAlign='center';g.fillStyle='#ffe08a';g.fillText('입구',450,WH-12);
+    /* 메인 홀 조명 */
+    const sp=g.createRadialGradient(450,300,20,450,300,330);sp.addColorStop(0,'rgba(255,236,170,.65)');sp.addColorStop(1,'rgba(255,236,170,0)');g.fillStyle=sp;g.fillRect(40,40,WW-80,500);
+    g.fillStyle='#4a3a2e';g.font='26px Jua,sans-serif';g.fillText('하유림 공룡 박물관',450,WH-130);
+    /* 전시물 */
+    MUSEUM.forEach(x=>{const s=SPOT[x.kind];if(!s)return;
+      g.fillStyle='rgba(0,0,0,.18)';g.beginPath();g.ellipse(s.x,s.y+s.h/2+8,s.w*.55,18,0,0,7);g.fill();
+      g.fillStyle=s.big?'#3a2c14':'#3d3128';g.fillRect(s.x-s.w/2-6,s.y+s.h/2-30,s.w+12,46);g.fillStyle=s.big?'#f4bd4f':'#6b5a4a';g.fillRect(s.x-s.w/2-6,s.y+s.h/2-30,s.w+12,8);
+      g.fillStyle=s.big?'rgba(20,14,8,.92)':'rgba(30,24,20,.85)';g.fillRect(s.x-s.w/2,s.y-s.h/2,s.w,s.h-24);
+      if(imgs[x.kind])g.drawImage(imgs[x.kind],s.x-s.w/2,s.y-s.h/2,s.w,(s.h-24));
+      /* 줄 차단봉 */
+      g.strokeStyle=s.big?'#f4bd4f':'#a8262d';g.lineWidth=4;g.beginPath();const ry=s.y+s.h/2+30;g.moveTo(s.x-s.w/2,ry);g.quadraticCurveTo(s.x,ry+14,s.x+s.w/2,ry);g.stroke();
+      g.fillStyle='#c9a14a';[s.x-s.w/2,s.x+s.w/2].forEach(px=>{g.beginPath();g.arc(px,ry,6,0,7);g.fill()});
+      /* 명판 */
+      g.fillStyle=s.big?'#f4bd4f':'#e8dcc2';g.fillRect(s.x-60,ry+8,120,26);g.fillStyle='#2b1a12';g.font='15px Jua,sans-serif';g.fillText(x.name,s.x,ry+27)});
+    SOL=solids();
+  }
+  function hit(x,y){const r=15;for(const [a,b,w,h] of SOL){const cx=Math.max(a,Math.min(a+w,x)),cy=Math.max(b,Math.min(b+h,y));if((cx-x)**2+(cy-y)**2<r*r)return true}return x<r||y<r||x>WW-r||y>WH-r}
+  function size(){const d=Math.min(1.5,devicePixelRatio||1);W=ov.clientWidth;H=ov.clientHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);S=Math.max(.8,W/440)}
+  function init(){
+    if(ov)return;ov=document.createElement('div');ov.className='mus';ov.hidden=true;
+    ov.innerHTML=`<canvas></canvas><button class="kx" id="muX">✕</button><div class="mujoy" id="muJoy"><i></i></div><div class="muinfo" id="muInfo" hidden></div><div class="muview" id="muView" hidden></div><p class="muhint" id="muHint">왼쪽 아래 조이스틱으로 돌아다녀봐!</p>`;
+    document.body.appendChild(ov);cv=ov.querySelector('canvas');ctx=cv.getContext('2d');$('muX').onclick=close;
+    const J=$('muJoy'),kn=J.querySelector('i');let id=null,cx=0,cy=0;
+    const mv=e=>{let dx=e.clientX-cx,dy=e.clientY-cy;const l=Math.hypot(dx,dy),m=46;if(l>m){dx=dx/l*m;dy=dy/l*m}kn.style.transform=`translate(${dx}px,${dy}px)`;joy.x=dx/m;joy.y=dy/m};
+    J.addEventListener('pointerdown',e=>{e.preventDefault();id=e.pointerId;J.setPointerCapture(id);const r=J.getBoundingClientRect();cx=r.left+r.width/2;cy=r.top+r.height/2;mv(e);$('muHint').hidden=true});
+    J.addEventListener('pointermove',e=>{if(e.pointerId===id)mv(e)});
+    const up=e=>{if(e.pointerId!==id)return;id=null;joy.x=joy.y=0;kn.style.transform=''};J.addEventListener('pointerup',up);J.addEventListener('pointercancel',up);
+    addEventListener('keydown',e=>{keys[e.key]=1});addEventListener('keyup',e=>{keys[e.key]=0});
+    addEventListener('resize',()=>{if(!ov.hidden)size()});
+  }
+  function step(dt){
+    let vx=joy.x+(keys.ArrowRight?1:0)-(keys.ArrowLeft?1:0),vy=joy.y+(keys.ArrowDown?1:0)-(keys.ArrowUp?1:0);const l=Math.hypot(vx,vy);if(l>1){vx/=l;vy/=l}
+    const sp=240*dt,nx=P.x+vx*sp,ny=P.y+vy*sp;P.moving=l>.1;if(P.moving){P.t+=dt;if(Math.abs(vx)>.2)P.dir=vx<0?-1:1}
+    if(!hit(nx,P.y))P.x=nx;if(!hit(P.x,ny))P.y=ny;
+    /* 가까운 전시물 */
+    let best=-1,bd=1e9;MUSEUM.forEach((x,k)=>{const s=SPOT[x.kind];if(!s)return;const dx=Math.max(Math.abs(P.x-s.x)-s.w/2,0),dy=Math.max(Math.abs(P.y-s.y)-s.h/2,0),d=Math.hypot(dx,dy);if(d<bd){bd=d;best=k}});
+    const nk=bd<(SPOT[MUSEUM[best].kind].big?110:80)?best:-1;if(nk!==near){near=nk;info()}
+  }
+  function info(){const el=$('muInfo');if(near<0){el.hidden=true;return}const x=MUSEUM[near];el.hidden=false;
+    el.className='muinfo'+(x.main?' main':'');el.innerHTML=`<small>${x.main?'메인 전시':'전시물'}</small><b>${x.name}</b>${x.who?`<span>${x.who}</span>`:''}<button id="muLook">자세히 보기</button>`;
+    $('muLook').onclick=()=>{const v=$('muView');v.hidden=false;v.className='muview'+(x.main?' main':'');v.innerHTML=`<div class="muart">${art(x.kind,x.who)}</div><div class="msplq"><small>${x.main?'메인 전시':'전시물'}</small><b>${x.name}</b>${x.who?`<span>(${x.who})</span>`:''}<p>${x.desc||'설명 준비 중'}</p></div><button class="btn" id="muBack">돌아가기</button>`;$('muBack').onclick=()=>{v.hidden=true}}}
+  function draw(){
+    const camx=Math.max(0,Math.min(WW-W/S,P.x-W/S/2)),camy=Math.max(-20,Math.min(WH-H/S+20,P.y-H/S*.55));
+    ctx.fillStyle='#2b211a';ctx.fillRect(0,0,W,H);
+    const d=bg.width/WW;ctx.drawImage(bg,camx*d,camy*d,W/S*d,H/S*d,0,0,W,H);
+    /* 캐릭터: 유림 */
+    const x=(P.x-camx)*S,y=(P.y-camy)*S,u=S,b=P.moving?Math.abs(Math.sin(P.t*10))*3*u:0;
+    ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.ellipse(x,y+14*u,13*u,5*u,0,0,7);ctx.fill();
+    ctx.fillStyle='#ff5fa2';ctx.beginPath();ctx.roundRect?ctx.roundRect(x-11*u,y-8*u-b,22*u,22*u,8*u):ctx.rect(x-11*u,y-8*u-b,22*u,22*u);ctx.fill();
+    ctx.fillStyle='#f0c9a0';ctx.beginPath();ctx.arc(x,y-18*u-b,13*u,0,7);ctx.fill();
+    ctx.fillStyle='#3a2418';ctx.beginPath();ctx.arc(x,y-21*u-b,13.5*u,Math.PI*1.02,Math.PI*1.98);ctx.fill();
+    ctx.fillStyle='#2b1a12';ctx.beginPath();ctx.arc(x+(P.dir*4-3)*u,y-16*u-b,1.8*u,0,7);ctx.arc(x+(P.dir*4+4)*u,y-16*u-b,1.8*u,0,7);ctx.fill();
+    ctx.font=`${Math.round(13*u)}px Jua,sans-serif`;ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='rgba(0,0,0,.5)';ctx.strokeText('유림',x,y-36*u-b);ctx.fillStyle='#ffe08a';ctx.fillText('유림',x,y-36*u-b);
+  }
+  function loop(ts){const dt=Math.min(.05,(ts-(last||ts))/1000);last=ts;if(ready){step(dt);draw()}raf=requestAnimationFrame(loop)}
+  async function open(){
+    init();ov.hidden=false;document.body.classList.add('gaming');size();P={x:450,y:WH-68,t:0,dir:1,moving:false};near=-1;$('muInfo').hidden=true;$('muView').hidden=true;$('muHint').hidden=false;
+    if(!bg){ready=false;ctx.fillStyle='#2b211a';ctx.fillRect(0,0,W,H);await loadImgs();buildBg()}ready=true;last=0;cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
+  }
+  function close(){if(!ov)return;ov.hidden=true;cancelAnimationFrame(raf);document.body.classList.remove('gaming');joy.x=joy.y=0}
   function ticket(){
-    $('msHall').hidden=true;const t=$('msTicket');t.hidden=false;
+    const t=$('msTicket');t.hidden=false;$('msIn').hidden=true;
     t.innerHTML=`<p class="msgive">${MUSEUM_ISSUER} 큐레이터가 입장권을 줬어! 눌러서 입장해.</p>
       <button class="mstk" id="msTk"><div class="mstk-l"><small>ADMISSION TICKET</small><b>하유림 공룡 박물관</b><span>입장권 1매 · 12월 13일</span><em>발행: ${MUSEUM_ISSUER}</em></div><div class="mstk-r"><b>ADMIT<br>ONE</b><span>No.1213</span></div></button>`;
-    $('msTk').onclick=()=>{$('msTk').classList.add('tear');store.set(K,'1');setTimeout(()=>{t.hidden=true;hall()},900)};
+    $('msTk').onclick=()=>{$('msTk').classList.add('tear');store.set(K,'1');setTimeout(()=>{t.hidden=true;inside();open()},900)};
   }
-  function hall(){$('msHall').hidden=false;i=0;show()}
-  function show(){
-    const x=MUSEUM[i];const st=$('msStage');
-    st.className='msstage'+(x.main?' main':'');
-    st.innerHTML=`<div class="msart">${art(x.kind,x.who)}</div><div class="msped"></div>
-      <div class="msplq"><small>${x.main?'메인 전시':'전시물 No.'+(i+1)}</small><b>${x.name}</b>${x.who?`<span>(${x.who})</span>`:''}<p>${x.desc||'설명 준비 중'}</p></div>`;
-    $('msN').textContent=`${i+1} / ${MUSEUM.length}`;$('msPrev').disabled=i===0;$('msNext').disabled=i===MUSEUM.length-1;
-  }
-  const go=d=>{const n=Math.max(0,Math.min(MUSEUM.length-1,i+d));if(n!==i){i=n;show()}};
+  function inside(){const b=$('msIn');b.hidden=false;$('msGo').onclick=open}
   function start(){
-    $('msPrev').onclick=()=>go(-1);$('msNext').onclick=()=>go(1);
-    const st=$('msStage');st.onpointerdown=e=>{sx=e.clientX};st.onpointerup=e=>{if(sx==null)return;const d=e.clientX-sx;sx=null;if(Math.abs(d)>40)go(d<0?1:-1)};
-    enter()?hall():ticket();
+    enter()?inside():ticket();
     if(preview){const r=$('msReset');r.hidden=false;r.onclick=()=>{try{localStorage.removeItem(K)}catch(e){}start()}}
   }
-  return{start,stop(){}};
+  return{start,stop:close};
 })();
 
 function openDoor(d){
@@ -1752,7 +1829,7 @@ function openDoor(d){
   if(x.t==='fortune')$('draw').onclick=()=>{$('fort').textContent=x.list[Math.floor(Math.random()*x.list.length)]};
   if(x.t==='list'){const k='adv-list-'+d,saved=(store.get(k)||'').split(',');$('sheetBody').querySelectorAll('input').forEach(c=>{c.checked=saved.includes(c.dataset.i);c.onchange=()=>store.set(k,[...$('sheetBody').querySelectorAll('input:checked')].map(e=>e.dataset.i).join(','))})}
 }
-function closeSheet(){song.stop();roulette.stop();animal.stop();farm.stop();gacha.stop();kart.stop();theater.stop();rap.stop();ftest.stop();$('sheet').classList.remove('on');$('veil').classList.remove('on');render()}
+function closeSheet(){song.stop();roulette.stop();animal.stop();farm.stop();gacha.stop();kart.stop();theater.stop();rap.stop();ftest.stop();museum.stop();$('sheet').classList.remove('on');$('veil').classList.remove('on');render()}
 $('x').onclick=closeSheet;$('veil').onclick=closeSheet;
 
 $('box').addEventListener('click',e=>{
