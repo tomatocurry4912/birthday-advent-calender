@@ -1585,18 +1585,18 @@ const kuji=(()=>{
 
 /* ===== 12월 12일: 우정테스트 ===== */
 /* 질문 10개: q 질문, o 선택지, a 정답 번호(0부터). 여울이가 정해주면 채우기 */
-/* 밸런스게임: 여울이가 고른 쪽을 맞히기. a = 여울이 답 (0 = 왼쪽, 1 = 오른쪽) — 정답 아직 미정 */
+/* 밸런스게임: 여울이가 고른 쪽을 맞히기. a = 여울이 답 (0 = 왼쪽, 1 = 오른쪽, null = 아무거나 정답) */
 const FT_Q=[
-  {q:'부먹 vs 찍먹',o:['부먹','찍먹'],a:0},
+  {q:'부먹 vs 찍먹',o:['부먹','찍먹'],a:1},
   {q:'꼬들 vs 퍼진 면',o:['꼬들','퍼진 면'],a:0},
   {q:'짜장면 vs 짬뽕',o:['짜장면','짬뽕'],a:0},
-  {q:'10살 손여울 vs 손여울 10명',o:['10살 손여울','손여울 10명'],a:0},
+  {q:'10살 손여울 vs 손여울 10명',o:['10살 손여울','손여울 10명'],a:1},
   {q:'바다 vs 숲',o:['바다','숲'],a:0},
-  {q:'엉덩이는 한 짝? 두 짝?',o:['한 짝','두 짝'],a:0},
-  {q:'여름 vs 겨울',o:['여름','겨울'],a:0},
-  {q:'손여울 vs 여울손',o:['손여울','여울손'],a:0},
+  {q:'엉덩이는 한 짝? 두 짝?',o:['한 짝','두 짝'],a:null},
+  {q:'여름 vs 겨울',o:['여름','겨울'],a:1},
+  {q:'손여울 vs 여울손',o:['손여울','여울손'],a:1},
   {q:'손여울 vs 발여울',o:['손여울','발여울'],a:0},
-  {q:'사랑 vs 우정',o:['사랑','우정'],a:0}
+  {q:'사랑 vs 우정',o:['사랑','우정'],a:1}
 ];
 const FT_PRIZE='원하는 거 하나 들어주기 쿠폰';   /* 다 맞히면 주는 상품 (비어 있으면 '상품 준비 중') */
 const ftest=(()=>{
@@ -1615,7 +1615,7 @@ const ftest=(()=>{
     const x=FT_Q[i],qt=x.q||`질문 ${i+1} (준비 중)`;
     view(`<div class="ftbar"><i style="width:${i*10}%"></i></div><p class="ftn">Q${i+1} <span>/ 10</span></p><p class="ftsub">여울이는 뭘 골랐을까?</p><h3 class="ftq">${qt}</h3>
       <div class="ftopts">${x.o.map((o,k)=>`<button class="ftopt" data-k="${k}">${o||'선택지 '+(k+1)}</button>`).join('')}</div><div class="ftwarn sm">⚠️ 나가면 탈락!</div>`);
-    $('ftBox').querySelectorAll('.ftopt').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;b.classList.add('pick');st.ans.push(k);if(k===x.a)right++;save();
+    $('ftBox').querySelectorAll('.ftopt').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;b.classList.add('pick');st.ans.push(k);if(x.a==null||k===x.a)right++;save();
       setTimeout(()=>{i++;if(i<FT_Q.length)q();else end()},250)});
   }
   function end(){on=false;disarm();const all=right===FT_Q.length;st={st:all?'win':'lose',right,ans:st.ans};save();show()}
