@@ -367,13 +367,24 @@ body.gaming>*:not(.kart){display:none!important}
 .kjend{position:absolute;top:8px;right:8px;background:#e8272f;color:#fff;font:400 22px/1 Jua,sans-serif;padding:7px 9px;border-radius:4px;transform:rotate(12deg);box-shadow:0 2px 0 #9b141a;animation:kjst .35s cubic-bezier(.3,1.6,.5,1)}
 @keyframes kjst{from{transform:rotate(12deg) scale(2.2);opacity:0}}
 .sheet .kjleft{text-align:center;font-size:15px;margin:14px 0 8px}
-.kjtickets{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.kjt{aspect-ratio:3/4;border:0;border-radius:6px;background:linear-gradient(#ff7aa8 0 22%,#fff 22% 24%,repeating-linear-gradient(45deg,#ffe600 0 8px,#ffd400 8px 16px) 24%);box-shadow:0 4px 0 #c9a800;font:400 26px/1 Jua,sans-serif;color:#d63b2f;position:relative;overflow:hidden;cursor:pointer}
-.kjt s{text-decoration:none}
-.kjt:disabled:not(.open){opacity:.5;cursor:default}
-.kjt.open{background:var(--c);box-shadow:0 4px 0 rgba(0,0,0,.15);color:#2b1a12}
-.kjt.peel{animation:kjpeel .7s ease-in forwards}
-@keyframes kjpeel{40%{transform:rotate(-6deg) scale(1.08)}100%{transform:rotateY(90deg) scale(1.1)}}
+.kjbox{position:relative;margin:8px auto 0;max-width:340px;padding-top:70px}
+.kjpop{position:absolute;left:14%;right:14%;top:0;height:96px;background:linear-gradient(160deg,#9be15d,#3fae4f);border-radius:14px 14px 4px 4px;border:3px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.2);text-align:center;padding-top:10px;color:#fff;z-index:0}
+.kjpop b{display:block;font:400 24px/1 Jua,sans-serif;text-shadow:0 2px 0 #2c7a37}
+.kjpop span{display:inline-block;margin-top:6px;background:#ff5d8f;font:400 13px/1 Jua,sans-serif;padding:5px 10px;border-radius:999px}
+.kjin{position:relative;z-index:1;height:170px;background:linear-gradient(#e9d3a6,#f6e7c6);border-radius:6px 6px 0 0;box-shadow:inset 0 14px 18px rgba(80,50,10,.35),inset 0 0 0 4px #fff;overflow:hidden}
+.kjtickets{position:absolute;inset:0}
+.kjt{position:absolute;width:30%;aspect-ratio:1.5;border:0;padding:0;border-radius:3px;transform:translate(-10%,0) rotate(var(--r));background:repeating-linear-gradient(90deg,#bfe3ff 0 6px,#a9d6fb 6px 12px);box-shadow:0 2px 3px rgba(0,0,0,.25),inset 0 0 0 2px #fff;cursor:pointer;transition:transform .15s}
+.kjt span{position:absolute;left:6%;right:6%;top:14%;background:#fff;border-radius:2px;font:400 10px/1.6 Jua,sans-serif;color:#3a6fd8}
+.kjt i{position:absolute;left:8%;right:8%;bottom:16%;border-top:2px dashed rgba(58,111,216,.6)}
+.kjt:nth-child(3n){background:repeating-linear-gradient(90deg,#fff3a6 0 6px,#ffe97a 6px 12px)}
+.kjt:nth-child(3n) span{color:#c08a00}.kjt:nth-child(3n) i{border-color:rgba(192,138,0,.6)}
+.kjt:active{transform:translate(-10%,-6px) rotate(var(--r)) scale(1.05)}
+.kjt:disabled{cursor:default;filter:saturate(.6)}
+.kjt.lift{animation:kjlift .9s ease-in-out forwards}
+@keyframes kjlift{40%{transform:translate(-10%,-90px) rotate(0) scale(1.4)}70%{transform:translate(-10%,-90px) rotate(0) scale(1.5);opacity:1}100%{transform:translate(-10%,-90px) rotateY(90deg) scale(1.5);opacity:0}}
+.kjfront{position:relative;z-index:2;margin-top:-34px;background:#fff;border-radius:0 0 10px 10px;padding:10px 12px 12px;text-align:center;font:400 14px/1.3 Jua,sans-serif;color:#d63b2f;box-shadow:0 6px 0 #e2d3bd,0 0 0 3px #f0e2c8 inset;clip-path:polygon(0 30%,100% 0,100% 100%,0 100%);padding-top:22px}
+.kjfront b{display:inline-block;background:#d63b2f;color:#fff;border-radius:50%;width:20px;height:20px;line-height:20px;margin-right:6px;font-size:12px}
+.kjfront small{display:block;font-size:11px;color:#7a6650;margin-top:3px}
 .kjmine{margin-top:14px}
 .kjmine h3{font:400 17px/1 Jua,sans-serif;color:#7a6650;text-align:center;margin:0 0 8px}
 .kjm{display:flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--c);border-radius:12px;padding:10px 12px;margin-bottom:6px}
@@ -552,7 +563,7 @@ function body(x){
     <a class="btn rpadmin" id="rpAdmin" hidden target="_blank" rel="noopener">(여울이용) 승인하러 가기</a></div>
     <div id="rpDone" class="rpdone" hidden><div class="rpstamp">APPROVED</div><b>승인 완료!</b><p>여울이가 감사 랩을 승인했어.<br>내일(12월 ${RAP_GATE}일) 칸이 열려!</p></div>
     <button class="btn" id="rpReset" hidden style="background:#8a6a4a">(미리보기용) 승인 초기화</button>`
-  case 'kuji':return `<div class="kjposter"><div class="kjhead"><small>각 등급 상품이 다 나가면 끝 스티커를 붙여요</small><b>하유림 쿠지</b><span>꽝 없음! 전부 진짜 상품 · 쿠지권 회수 붙이기 표</span></div><div class="kjboard" id="kjBoard"></div></div><p class="kjleft" id="kjLeft"></p><div class="kjtickets" id="kjTickets"></div><div class="kjmine" id="kjMine"></div><div class="kjcard" id="kjCard" hidden></div><button class="btn" id="kjReset" hidden style="background:#8a6a4a">(미리보기용) 쿠지 초기화</button>`
+  case 'kuji':return `<div class="kjposter"><div class="kjhead"><small>각 등급 상품이 다 나가면 끝 스티커를 붙여요</small><b>하유림 쿠지</b><span>꽝 없음! 전부 진짜 상품 · 쿠지권 회수 붙이기 표</span></div><div class="kjboard" id="kjBoard"></div></div><p class="kjleft" id="kjLeft"></p><div class="kjbox"><div class="kjpop"><b>하유림 쿠지</b><span>1회 0원 · 3번까지!</span></div><div class="kjin"><div class="kjtickets" id="kjTickets"></div></div><div class="kjfront"><b>✕</b>다른 상품으로 교환 안 돼요!<small>하유림 전용</small></div></div><div class="kjmine" id="kjMine"></div><div class="kjcard" id="kjCard" hidden></div><button class="btn" id="kjReset" hidden style="background:#8a6a4a">(미리보기용) 쿠지 초기화</button>`
   case 'farm':return `<div class="fstage" id="fStage"><div id="fScene" class="fscene"></div><div id="fCam" class="fcam" hidden><video id="fVid" playsinline autoplay muted></video><i></i></div><div class="fmsg" id="fMsg"></div><div class="ftalk" id="fTalk" hidden><b>여울 세잎클로버</b><p></p></div></div><button class="btn" id="fBtn" hidden></button><button class="btn" id="fReset" hidden style="background:#8a6a4a">(미리보기용) 농장 초기화</button>`;
   case 'animal':return `<p>질문 5개에 솔직하게 답하면 너랑 닮은 동물을 알려줌. 과학적임(아마).</p><div id="aBox"></div>`;
   case 'roulette':return `<p>기회는 딱 3번. 룰렛을 눌러서 돌려!</p><div class="rch" id="rChances"></div><div class="wheel"><div class="pin"></div><div id="rWheel" class="rw"></div></div><div class="rres" id="rResult"></div><button class="btn" id="rBtn">룰렛 돌리기</button><button class="btn" id="rReset" hidden style="background:#8a6a4a">(미리보기용) 룰렛 초기화</button>`;
@@ -1460,18 +1471,20 @@ const kuji=(()=>{
       const stubs=Array.from({length:tot},(_,j)=>j<gone?`<i class="on">${p.k}</i>`:`<i>${j+1}</i>`).join('');
       return `<div class="kjp${end?' end':''}" style="--c:${p.color}"><div class="kjimg">${p.img?`<img src="${p.img}" alt="">`:`<em>${p.icon}</em>`}</div>
         <div class="kjinfo"><div class="kjtag"><b>${p.k}</b><small>상</small></div><span>${p.name}</span><div class="kjstub">${stubs}</div><u>남은 수 ${tot-gone}/${tot}</u></div>${end?'<div class="kjend">끝</div>':''}</div>`}).join('');
-    $('kjTickets').innerHTML=st.deck.map((pi,t)=>{const o=st.open.includes(t),p=KUJI_PRIZES[pi];
-      return `<button class="kjt${o?' open':''}" data-t="${t}" ${o||left()<=0?'disabled':''} style="--c:${p.color}">${o?`<b>${p.k}</b>`:'<s>?</s>'}</button>`}).join('');
+    /* 상자 안에 쿠지가 아무렇게나 쌓여 있게 (위치는 번호로 고정) */
+    $('kjTickets').innerHTML=st.deck.map((pi,t)=>{if(st.open.includes(t))return'';const r=n=>((Math.sin((t+1)*n)*10000)%1+1)%1;
+      const x=8+r(12.9)*62,y=6+r(78.2)*44,rot=(r(37.7)*70-35).toFixed(0),z=Math.floor(r(5.3)*10);
+      return `<button class="kjt" data-t="${t}" ${left()<=0?'disabled':''} style="left:${x.toFixed(0)}%;top:${y.toFixed(0)}%;--r:${rot}deg;z-index:${z}"><span>하유림 쿠지</span><i></i></button>`}).join('');
     $('kjTickets').querySelectorAll('.kjt:not(.open)').forEach(b=>b.onclick=()=>pull(+b.dataset.t,b));
     $('kjLeft').innerHTML=left()>0?`뽑을 수 있는 쿠지 <b>${left()}장</b>. 마음에 드는 걸 골라!`:'쿠지를 다 뽑았어!';
   }
   function pull(t,b){
     if(left()<=0||st.open.includes(t))return;st.open.push(t);save();
-    b.classList.add('peel');b.onclick=null;
+    b.classList.add('lift');b.onclick=null;b.style.zIndex=50;
     setTimeout(()=>{const p=KUJI_PRIZES[st.deck[t]];board();
       const c=$('kjCard');c.hidden=false;c.style.setProperty('--c',p.color);
       c.innerHTML=`<small>축하해!</small><b>${p.k}상</b><em>${p.icon}</em><strong>${p.name}</strong><p>캡처해서 여울이한테 보내면 받을 수 있어!</p><button class="btn" id="kjOk">확인</button>`;
-      $('kjOk').onclick=()=>{c.hidden=true};mine()},700);
+      $('kjOk').onclick=()=>{c.hidden=true};mine()},900);
   }
   function mine(){const got=st.open.map(t=>KUJI_PRIZES[st.deck[t]]);
     $('kjMine').innerHTML=got.length?`<h3>내가 뽑은 상</h3>${got.map(p=>`<div class="kjm" style="--c:${p.color}"><b>${p.k}상</b><em>${p.icon}</em><span>${p.name}</span></div>`).join('')}`:''}
