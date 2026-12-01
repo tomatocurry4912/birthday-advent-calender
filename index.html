@@ -284,6 +284,18 @@ body.gaming>*:not(.kart){display:none!important}
 .kend b{display:block;font:400 56px/1 Jua,sans-serif;color:#d63b2f}
 .kend p{font:400 19px/1.4 Jua,sans-serif;margin:10px 0 2px}
 .kend .kt{font-size:15px;color:#7a6650}
+.th{position:relative;background:#2b0d10;border-radius:18px;padding:14px 12px 16px;overflow:hidden;box-shadow:inset 0 0 0 4px #7a1f24}
+.thsign{position:relative;z-index:3;width:max-content;margin:0 auto 10px;background:#ffe08a;color:#7a1f24;font:400 22px/1 Jua,sans-serif;padding:8px 16px;border-radius:10px;box-shadow:0 0 0 3px #7a1f24,0 0 16px rgba(255,224,138,.6)}
+.thscreen{position:relative;aspect-ratio:16/9;background:#000;border-radius:8px;overflow:hidden}
+.thscreen video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
+.thsoon{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#ffe08a;font:400 22px/1 Jua,sans-serif;background:#111}
+.th .cl,.th .cr{position:absolute;top:0;bottom:0;width:51%;z-index:2;background:repeating-linear-gradient(90deg,#b3202a 0 14px,#8f1720 14px 28px);transition:transform 1s ease-in-out;box-shadow:0 0 12px rgba(0,0,0,.5);pointer-events:none}
+.th .cl{left:0}.th .cr{right:0}
+.th.open .cl{transform:translateX(-100%)}.th.open .cr{transform:translateX(100%)}
+.thplay{position:absolute;z-index:4;left:50%;top:58%;transform:translate(-50%,-50%);border:0;border-radius:999px;background:#ffe08a;color:#7a1f24;font:400 22px/1 Jua,sans-serif;padding:14px 26px;box-shadow:0 5px 0 #b8892a}
+.th.open .thplay{display:none}
+.th:has(.thsoon:not([hidden])) .cl,.th:has(.thsoon:not([hidden])) .cr{transform:translateX(-82%)}
+.th:has(.thsoon:not([hidden])) .cr{transform:translateX(82%)}
 .prev{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--gold);color:var(--brown);text-align:center;font-size:14px;padding:6px 16px}
 </style>
 
@@ -363,7 +375,7 @@ const DOORS = [
 {d:5,t:'farm',title:'네잎클로버 농장'},
 {d:6,t:'gacha',title:'하유림 가챠'},
 {d:7,t:'kart',title:'하유림 카트'},
-{d:8,t:'gift',title:'바나나맛 위로',item:'바나나맛 우유',shop:'편의점',price:1700,img:null,note:'노란 거 마시고 기분도 노랗게.'},
+{d:8,t:'theater',title:'하유림 인생극장'},
 {d:9,t:'letter',title:'너의 좋은 점 3가지',body:['1. <mark class="todo">좋은 점 하나</mark>','2. <mark class="todo">좋은 점 둘</mark>','3. 맛있는 거 먹을 때 진짜 행복해 보임. 그거 보는 재미가 있음.']},
 {d:10,t:'coupon',title:'메뉴 결정권',item:'메뉴 고를 때 군말 없이 따라가기',fine:'"아무거나"라고 하면 쿠폰 소멸. 정확한 메뉴명 필수.',color:'green'},
 {d:11,t:'letter',title:'너를 음식으로 표현하면',body:['붕어빵. 겉은 바삭하게 툴툴대는데 속은 따뜻하고 달달함.','<mark class="todo">(바꾸고 싶으면 다른 음식으로)</mark>','아무튼 추울 때 생각나는 사람이라는 뜻.']},
@@ -438,6 +450,7 @@ function body(x){
   switch(x.t){
   case 'gacha':return `<div class="gline" id="gLine"></div><div class="gstage"><div id="gM"></div><div id="gKey" class="gkey" hidden></div><div id="gCap" class="gcap" hidden></div><div id="gCard" class="gcard" hidden></div></div><p class="gmsg" id="gMsg"></p><button class="btn" id="gBtn" hidden></button><div id="gBag" class="gbag"></div><button class="btn" id="gReset" hidden style="background:#8a6a4a">(미리보기용) 가챠 초기화</button>`
   case 'kart':return `<p>지유, 하랑, 예원이랑 카트 레이스! 코스를 고르고 3바퀴를 달려. 액셀은 자동이야.</p><p style="font-size:15px;color:#7a6650">◀ ▶ 로 운전, 커브에서 <b>드리프트</b>를 꾹 누르고 있다가 떼면 부스터. 아이템은 <b>아이템</b> 버튼.</p><p id="kNote" style="font-size:15px;color:#7a6650"></p><div class="gbag"><div id="kInv"></div></div><button class="btn" id="kGo">레이스 시작</button>`
+  case 'theater':return `<div class="th" id="thStage"><div class="thsign">하유림 인생극장</div><div class="thscreen"><video id="thVid" playsinline controls preload="metadata"></video><div class="thsoon" id="thSoon" hidden>상영 준비 중…</div></div><i class="cl"></i><i class="cr"></i><button class="thplay" id="thPlay" hidden>▶ 상영 시작</button></div>`
   case 'farm':return `<div class="fstage" id="fStage"><div id="fScene" class="fscene"></div><div id="fCam" class="fcam" hidden><video id="fVid" playsinline autoplay muted></video><i></i></div><div class="fmsg" id="fMsg"></div><div class="ftalk" id="fTalk" hidden><b>여울 세잎클로버</b><p></p></div></div><button class="btn" id="fBtn" hidden></button><button class="btn" id="fReset" hidden style="background:#8a6a4a">(미리보기용) 농장 초기화</button>`;
   case 'animal':return `<p>질문 5개에 솔직하게 답하면 너랑 닮은 동물을 알려줌. 과학적임(아마).</p><div id="aBox"></div>`;
   case 'roulette':return `<p>기회는 딱 3번. 룰렛을 눌러서 돌려!</p><div class="rch" id="rChances"></div><div class="wheel"><div class="pin"></div><div id="rWheel" class="rw"></div></div><div class="rres" id="rResult"></div><button class="btn" id="rBtn">룰렛 돌리기</button><button class="btn" id="rReset" hidden style="background:#8a6a4a">(미리보기용) 룰렛 초기화</button>`;
@@ -1221,6 +1234,22 @@ const kart=(()=>{
 })();
 if(preview)window.kart=kart; /* 미리보기에서만 테스트용 */
 
+/* ===== 12월 8일: 하유림 인생극장 ===== */
+const THEATER_SRC=''; /* 여울이가 만든 영상 파일 이름 (예: 'life.mp4'). 비어 있으면 '준비 중' */
+const THEATER_POSTER=''; /* 영상 첫 화면 그림 (선택) */
+const theater=(()=>{
+  function start(){
+    const st=$('thStage'),v=$('thVid');
+    st.classList.remove('open');
+    if(!THEATER_SRC){$('thPlay').hidden=true;$('thSoon').hidden=false;return}
+    $('thSoon').hidden=true;$('thPlay').hidden=false;
+    v.src=THEATER_SRC;if(THEATER_POSTER)v.poster=THEATER_POSTER;
+    $('thPlay').onclick=()=>{st.classList.add('open');setTimeout(()=>{v.play().catch(()=>{})},900)};
+  }
+  function stop(){const v=$('thVid');if(v){try{v.pause()}catch(e){}}}
+  return{start,stop};
+})();
+
 function openDoor(d){
   const x=DOORS.find(o=>o.d===d);
   $('sheetBody').innerHTML=`<div class="date">12월 ${d}일${x.final?' · 마지막 문':''}</div><h2>${x.title}</h2>${body(x)}`;
@@ -1232,11 +1261,12 @@ function openDoor(d){
   if(x.t==='farm')farm.start();
   if(x.t==='gacha')gacha.start();
   if(x.t==='kart')kart.start();
+  if(x.t==='theater')theater.start();
   if(x.t==='quiz')$('sheetBody').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;b.classList.add(i===x.a?'right':'wrong');$('ans').textContent=i===x.a?x.right:x.wrong});
   if(x.t==='fortune')$('draw').onclick=()=>{$('fort').textContent=x.list[Math.floor(Math.random()*x.list.length)]};
   if(x.t==='list'){const k='adv-list-'+d,saved=(store.get(k)||'').split(',');$('sheetBody').querySelectorAll('input').forEach(c=>{c.checked=saved.includes(c.dataset.i);c.onchange=()=>store.set(k,[...$('sheetBody').querySelectorAll('input:checked')].map(e=>e.dataset.i).join(','))})}
 }
-function closeSheet(){song.stop();roulette.stop();animal.stop();farm.stop();gacha.stop();kart.stop();$('sheet').classList.remove('on');$('veil').classList.remove('on');render()}
+function closeSheet(){song.stop();roulette.stop();animal.stop();farm.stop();gacha.stop();kart.stop();theater.stop();$('sheet').classList.remove('on');$('veil').classList.remove('on');render()}
 $('x').onclick=closeSheet;$('veil').onclick=closeSheet;
 
 $('box').addEventListener('click',e=>{
