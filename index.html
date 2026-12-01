@@ -415,6 +415,27 @@ body.gaming>*:not(.kart){display:none!important}
 @keyframes kjhint{50%{transform:translateX(-8px)}}
 .kjperf{position:absolute;right:10%;top:0;bottom:0;border-left:2px dashed #1f4f9e}
 .kjclose{border:0;border-radius:14px;background:#ffe08a;color:#2b1a12;font:400 20px/1 Jua,sans-serif;padding:14px 40px}
+.ftcard{background:linear-gradient(160deg,#ff8fae,#d63b2f);color:#fff;border-radius:18px;padding:18px 16px;text-align:center;box-shadow:0 5px 0 #a9261f}
+.fttag{display:inline-block;background:#fff;color:#d63b2f;font:400 13px/1 Jua,sans-serif;padding:5px 10px;border-radius:999px}
+.ftcard h3{font:400 28px/1.2 Jua,sans-serif;margin:10px 0 8px}
+.sheet .ftcard p{color:#fff;font-size:16px;margin:0}
+.ftwarn{margin:14px 0 4px;background:#2b1a12;color:#ffe08a;font:400 20px/1.3 Jua,sans-serif;text-align:center;padding:14px 10px;border-radius:14px;border:3px dashed #ffe08a;animation:ftw 1s steps(2) infinite}
+@keyframes ftw{50%{border-color:#d63b2f}}
+.ftwarn.sm{font-size:14px;padding:8px;margin-top:14px;animation:none;border-width:2px}
+.sheet .ftsmall{text-align:center;font-size:13px;color:#7a6650;margin:6px 0 0}
+.ftbar{height:10px;background:#ead7b6;border-radius:999px;overflow:hidden}.ftbar i{display:block;height:100%;background:#d63b2f;transition:width .3s}
+.sheet .ftn{font:400 22px/1 Jua,sans-serif;color:#d63b2f;margin:14px 0 4px}.ftn span{font-size:15px;color:#a08a76}
+.ftq{font:400 22px/1.35 Jua,sans-serif;margin:0 0 12px;word-break:keep-all}
+.ftopts{display:flex;flex-direction:column;gap:8px}
+.ftopt{border:2px solid #ead7b6;background:#fff;border-radius:14px;padding:14px;text-align:left;font:400 17px/1.3 Jua,sans-serif;color:#2b1a12;cursor:pointer}
+.ftopt.pick{background:#ffe08a;border-color:#f4bd4f}
+.ftres{text-align:center;padding:10px 0;animation:appear .6s cubic-bezier(.3,1.6,.5,1)}
+.ftbig{font-size:64px;line-height:1.1}
+.ftres h3{font:400 30px/1.2 Jua,sans-serif;color:#d63b2f;margin:6px 0}
+.ftres.win h3{color:#2f7a52}
+.sheet .ftres p{font-size:17px;margin:0}
+.ftprize{margin-top:14px;background:#fff;border:3px solid #f4bd4f;border-radius:16px;padding:14px}
+.ftprize small{display:block;font:400 14px/1 Jua,sans-serif;color:#a08a76}.ftprize b{display:block;font:400 24px/1.3 Jua,sans-serif;margin-top:4px}
 .prev{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--gold);color:var(--brown);text-align:center;font-size:14px;padding:6px 16px}
 </style>
 
@@ -498,7 +519,7 @@ const DOORS = [
 {d:9,t:'goods',title:'하유림 굿즈 쇼핑몰'},
 {d:10,t:'rap',title:'감사 랩 승인 문'},
 {d:11,t:'kuji',title:'하유림 쿠지'},
-{d:12,t:'gift',title:'편의점 정식',item:'컵라면 + 삼각김밥',shop:'편의점',price:3000,img:null,note:'밤 11시에 먹는 이 조합이 국룰.'},
+{d:12,t:'ftest',title:'우정테스트'},
 {d:13,t:'photo',title:'우리 사진 둘',img:null,caption:'이 표정 뭐냐 ㅋㅋ',body:['<mark class="todo">사진 설명</mark>']},
 {d:14,t:'quiz',title:'먹보 퀴즈 2',q:'내가 제일 좋아하는 음식은?',opts:['<mark class="todo">정답</mark>','<mark class="todo">오답 1</mark>','<mark class="todo">오답 2</mark>','너 (윽)'],a:0,right:'오 나를 좀 아는데?',wrong:'우리 우정 재점검 들어갑니다.'},
 {d:15,t:'coupon',title:'야식 메이트 소환권',item:'새벽 1시까지 야식 같이 먹어주기',fine:'전화로 소환 가능. 단, 메뉴 공유는 50:50.',color:'red'},
@@ -586,6 +607,7 @@ function body(x){
   case 'kuji':return `<div class="kjposter"><div class="kjtop"><div class="kjlogo">하유림<br>쿠지</div><div class="kjttl"><b>하유림 쿠지 -Mission Christmas!-</b><span>쿠지권 회수 붙이기 표</span></div></div><div class="kjyel"><p class="kjnote">각 등급 상품이 없어지면 POP에 <s>끝</s> 스티커를 붙여 주세요.</p><div class="kjboard" id="kjBoard"></div></div></div>
     <div class="kjbox"><div class="kjpop"><div class="kjlogo sm">하유림<br>쿠지</div><b>하유림 쿠지</b><span>1회 0원</span><em>남은 횟수 <u id="kjLeftN">3</u>번</em></div><div class="kjback"></div><div class="kjin"><div class="kjpile" id="kjPile"></div></div><div class="kjfront"><p><b>✕</b>구입 점포 외에서의 상품 교환은 안 됩니다!</p><small>점포 고유 ID는 <u>하유림</u> 입니다.</small></div></div>
     <button class="btn" id="kjReset" hidden style="background:#8a6a4a">(미리보기용) 쿠지 초기화</button>`
+  case 'ftest':return `<div id="ftBox" class="ftbox"></div><button class="btn" id="ftReset" hidden style="background:#8a6a4a">(미리보기용) 테스트 초기화</button>`
   case 'farm':return `<div class="fstage" id="fStage"><div id="fScene" class="fscene"></div><div id="fCam" class="fcam" hidden><video id="fVid" playsinline autoplay muted></video><i></i></div><div class="fmsg" id="fMsg"></div><div class="ftalk" id="fTalk" hidden><b>여울 세잎클로버</b><p></p></div></div><button class="btn" id="fBtn" hidden></button><button class="btn" id="fReset" hidden style="background:#8a6a4a">(미리보기용) 농장 초기화</button>`;
   case 'animal':return `<p>질문 5개에 솔직하게 답하면 너랑 닮은 동물을 알려줌. 과학적임(아마).</p><div id="aBox"></div>`;
   case 'roulette':return `<p>기회는 딱 3번. 룰렛을 눌러서 돌려!</p><div class="rch" id="rChances"></div><div class="wheel"><div class="pin"></div><div id="rWheel" class="rw"></div></div><div class="rres" id="rResult"></div><button class="btn" id="rBtn">룰렛 돌리기</button><button class="btn" id="rReset" hidden style="background:#8a6a4a">(미리보기용) 룰렛 초기화</button>`;
@@ -1559,6 +1581,50 @@ const kuji=(()=>{
   return{start,stop};
 })();
 
+/* ===== 12월 12일: 우정테스트 ===== */
+/* 질문 10개: q 질문, o 선택지, a 정답 번호(0부터). 여울이가 정해주면 채우기 */
+const FT_Q=Array.from({length:10},()=>({q:'',o:['','','',''],a:0}));
+const FT_PRIZE='';   /* 다 맞히면 주는 상품 (비어 있으면 '상품 준비 중') */
+const ftest=(()=>{
+  const K='adv-ftest';let st,i=0,right=0,on=false;
+  const load=()=>{try{return JSON.parse(store.get(K))||{}}catch(e){return{}}};
+  const save=()=>store.set(K,JSON.stringify(st));
+  const view=h=>{$('ftBox').innerHTML=h};
+  function intro(){
+    view(`<div class="ftcard"><b class="fttag">기회는 딱 한 번</b><h3>하유림 × 손여울<br>우정테스트</h3><p>문제는 총 <b>10문제</b>.<br>전부 다 맞히면 상품이 있어!</p></div>
+      <div class="ftwarn">⚠️ 이 화면 나가면 바로 기회 없음! 탈락!</div><p class="ftsmall">다른 앱, 다른 홈페이지, 홈 화면으로 나가거나 이 칸을 닫아도 탈락이야.</p>
+      <button class="btn" id="ftGo">우정테스트 시작</button>`);
+    $('ftGo').onclick=begin;
+  }
+  function begin(){st={st:'playing',ans:[]};save();i=0;right=0;on=true;arm();q()}
+  function q(){
+    const x=FT_Q[i],qt=x.q||`질문 ${i+1} (준비 중)`;
+    view(`<div class="ftbar"><i style="width:${i*10}%"></i></div><p class="ftn">Q${i+1} <span>/ 10</span></p><h3 class="ftq">${qt}</h3>
+      <div class="ftopts">${x.o.map((o,k)=>`<button class="ftopt" data-k="${k}">${o||'선택지 '+(k+1)}</button>`).join('')}</div><div class="ftwarn sm">⚠️ 나가면 탈락!</div>`);
+    $('ftBox').querySelectorAll('.ftopt').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;b.classList.add('pick');st.ans.push(k);if(k===x.a)right++;save();
+      setTimeout(()=>{i++;if(i<FT_Q.length)q();else end()},250)});
+  }
+  function end(){on=false;disarm();const all=right===FT_Q.length;st={st:all?'win':'lose',right,ans:st.ans};save();show()}
+  function out(){if(!on)return;on=false;disarm();st={st:'out',right,ans:st.ans};save()}
+  function show(){
+    if(st.st==='win')view(`<div class="ftres win"><div class="ftbig">💯</div><h3>10문제 전부 정답!</h3><p>역시 찐친 인정.</p><div class="ftprize"><small>상품</small><b>${FT_PRIZE||'상품 준비 중'}</b></div></div>`);
+    else if(st.st==='lose')view(`<div class="ftres"><div class="ftbig">❌</div><h3>탈락!</h3><p>10문제 중 <b>${st.right}문제</b> 맞혔어.<br>기회는 한 번뿐이라 끝!</p></div>`);
+    else view(`<div class="ftres"><div class="ftbig">🚪</div><h3>탈락! 기회 없음</h3><p>테스트 중에 화면 나갔지?<br>나가면 바로 탈락이라고 했다.</p></div>`);
+  }
+  const onHide=()=>{if(document.visibilityState==='hidden')out()};
+  function arm(){document.addEventListener('visibilitychange',onHide);addEventListener('pagehide',out);addEventListener('blur',blurOut)}
+  function disarm(){document.removeEventListener('visibilitychange',onHide);removeEventListener('pagehide',out);removeEventListener('blur',blurOut)}
+  let blurT=0;function blurOut(){clearTimeout(blurT);blurT=setTimeout(()=>{if(!document.hasFocus()&&document.visibilityState==='hidden')out()},300)}
+  function start(){
+    st=load();
+    if(st.st==='playing'){st.st='out';save()}   /* 테스트 도중에 나갔다가 다시 들어옴 */
+    if(st.st)show();else intro();
+    if(preview){const r=$('ftReset');r.hidden=false;r.onclick=()=>{on=false;disarm();try{localStorage.removeItem(K)}catch(e){}start()}}
+  }
+  function stop(){if(on){out();}}   /* 테스트 중에 칸을 닫아도 탈락 */
+  return{start,stop};
+})();
+
 function openDoor(d){
   const x=DOORS.find(o=>o.d===d);
   $('sheetBody').innerHTML=`<div class="date">12월 ${d}일${x.final?' · 마지막 문':''}</div><h2>${x.title}</h2>${body(x)}`;
@@ -1574,11 +1640,12 @@ function openDoor(d){
   if(x.t==='goods')goods.start();
   if(x.t==='rap')rap.start();
   if(x.t==='kuji')kuji.start();
+  if(x.t==='ftest')ftest.start();
   if(x.t==='quiz')$('sheetBody').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;b.classList.add(i===x.a?'right':'wrong');$('ans').textContent=i===x.a?x.right:x.wrong});
   if(x.t==='fortune')$('draw').onclick=()=>{$('fort').textContent=x.list[Math.floor(Math.random()*x.list.length)]};
   if(x.t==='list'){const k='adv-list-'+d,saved=(store.get(k)||'').split(',');$('sheetBody').querySelectorAll('input').forEach(c=>{c.checked=saved.includes(c.dataset.i);c.onchange=()=>store.set(k,[...$('sheetBody').querySelectorAll('input:checked')].map(e=>e.dataset.i).join(','))})}
 }
-function closeSheet(){song.stop();roulette.stop();animal.stop();farm.stop();gacha.stop();kart.stop();theater.stop();rap.stop();$('sheet').classList.remove('on');$('veil').classList.remove('on');render()}
+function closeSheet(){song.stop();roulette.stop();animal.stop();farm.stop();gacha.stop();kart.stop();theater.stop();rap.stop();ftest.stop();$('sheet').classList.remove('on');$('veil').classList.remove('on');render()}
 $('x').onclick=closeSheet;$('veil').onclick=closeSheet;
 
 $('box').addEventListener('click',e=>{
