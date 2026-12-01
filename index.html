@@ -335,10 +335,12 @@ body.gaming>*:not(.kart){display:none!important}
 #rpAudio{width:100%;margin-top:10px}
 .sheet .rpmsg{text-align:center;font-size:15px;color:#7a6650;margin:8px 0 0}
 .sheet .rpalt{font-size:13px;color:#a08a76;text-align:center;margin:6px 0 0}
-.rpcode{display:flex;gap:8px;align-items:stretch;margin-top:8px}
-.rpcode input{flex:1;min-width:0;border:2px solid #ead7b6;border-radius:14px;padding:0 14px;font:400 18px/1 Jua,sans-serif;background:#fff;color:#2b1a12}
-.rpcode input.bad{border-color:#d63b2f;animation:shake .35s}
-.rpcode .btn{width:auto;padding:0 20px;margin:0}
+.rpwait{display:flex;flex-direction:column;align-items:center;gap:4px;background:#fff;border:2px dashed #ead7b6;border-radius:16px;padding:16px;margin-top:8px;text-align:center}
+.rpwait i{width:22px;height:22px;border-radius:50%;border:3px solid #ead7b6;border-top-color:#d63b2f;animation:rpspin 1s linear infinite}
+@keyframes rpspin{to{transform:rotate(360deg)}}
+.rpwait b{font:400 18px/1.2 Jua,sans-serif}
+.rpwait small{font-size:13px;color:#7a6650}
+.rpadmin{display:flex;align-items:center;justify-content:center;text-decoration:none;background:#2b1a12}
 .rpdone{text-align:center;padding:10px 0}
 .rpdone.pop{animation:appear .6s cubic-bezier(.3,1.6,.5,1)}
 .rpstamp{display:inline-block;border:5px solid #d63b2f;color:#d63b2f;font:400 34px/1 Jua,sans-serif;padding:10px 18px;border-radius:12px;transform:rotate(-8deg);margin:10px 0 14px;letter-spacing:2px}
@@ -458,7 +460,9 @@ let opened=new Set((store.get('adv-opened')||'').split(',').filter(Boolean).map(
 
 /* 한국 시간 기준 오늘 날짜 */
 function kst(){const k=new Date(Date.now()+offset+9*3600e3);return{y:k.getUTCFullYear(),m:k.getUTCMonth()+1,d:k.getUTCDate()}}
-const RAP_CODE='여울승인';  /* 여울이가 랩 듣고 카톡으로 알려줄 승인 코드 (바꿔도 됨) */
+/* 승인: 여울이가 GitHub에서 approve.json 의 "rap": false 를 true 로 바꾸면 유림이 폰에서 열림 */
+const RAP_EDIT_URL='https://github.com/tomatocurry4912/birthday-advent-calender/edit/main/approve.json';
+async function checkApprove(){try{const r=await fetch('approve.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return false;const j=await r.json();if(j&&j.rap===true){store.set('adv-rap-ok','1');return true}}catch(e){}return false}
 const RAP_GATE=11;          /* 승인 받아야 열리는 날 */
 function isOpen(d){if(preview)return true;const t=kst();return (t.y>YEAR||(t.y===YEAR&&t.m===12&&t.d>=d))&&!(d===RAP_GATE&&store.get('adv-rap-ok')!=='1')}
 function daysUntil(d){const t=kst();const a=Date.UTC(t.y,t.m-1,t.d),b=Date.UTC(YEAR,11,d);return Math.round((b-a)/864e5)}
@@ -470,6 +474,7 @@ async function syncTime(){
     const h=r.headers.get('date');const s=h?Date.parse(h):NaN;if(!isNaN(s))offset=s-Date.now();
   }catch(e){}
   ready=true;render();
+  if(store.get('adv-rap-ok')!=='1'&&await checkApprove())render();
 }
 
 const lockSvg='<svg class="lock" viewBox="0 0 14 14"><rect x="2" y="6" width="10" height="7" rx="2" fill="currentColor"/><path d="M4.5 6V4.5a2.5 2.5 0 0 1 5 0V6" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>';
@@ -504,7 +509,8 @@ function body(x){
   case 'rap':return `<div id="rpMain"><div class="rpmission"><b>MISSION</b><p>여울이한테 <mark>감사 랩</mark>을 보내라!</p><small>여울이가 듣고 승인해야 내일(12월 ${RAP_GATE}일) 칸이 열려.</small></div>
     <div class="rpstep"><span>1</span>랩 녹음해서 보내기</div><button class="btn rprec" id="rpRec">🎤 녹음 시작</button><p class="rptime" id="rpTime"></p><audio id="rpAudio" controls playsinline hidden></audio><button class="btn" id="rpSend" hidden style="background:#3a6fd8">여울이한테 보내기</button><p class="rpmsg" id="rpMsg"></p>
     <p class="rpalt">녹음이 안 되면 카톡 음성메시지로 직접 보내도 돼.</p>
-    <div class="rpstep"><span>2</span>여울이한테 받은 승인 코드 입력</div><div class="rpcode"><input id="rpCode" placeholder="승인 코드" autocomplete="off"><button class="btn" id="rpOk">확인</button></div><p class="rpmsg" id="rpCodeMsg"></p></div>
+    <div class="rpstep"><span>2</span>여울이 승인 기다리기</div><div class="rpwait" id="rpWait"><i></i><b>여울이가 랩 듣는 중…</b><small>여울이가 승인하면 여기가 바뀌어. 가끔 다시 들어와 봐!</small></div><button class="btn" id="rpCheck" style="background:#3a6fd8">승인됐는지 확인하기</button>
+    <a class="btn rpadmin" id="rpAdmin" hidden target="_blank" rel="noopener">(여울이용) 승인하러 가기</a></div>
     <div id="rpDone" class="rpdone" hidden><div class="rpstamp">APPROVED</div><b>승인 완료!</b><p>여울이가 감사 랩을 승인했어.<br>내일(12월 ${RAP_GATE}일) 칸이 열려!</p></div>
     <button class="btn" id="rpReset" hidden style="background:#8a6a4a">(미리보기용) 승인 초기화</button>`
   case 'farm':return `<div class="fstage" id="fStage"><div id="fScene" class="fscene"></div><div id="fCam" class="fcam" hidden><video id="fVid" playsinline autoplay muted></video><i></i></div><div class="fmsg" id="fMsg"></div><div class="ftalk" id="fTalk" hidden><b>여울 세잎클로버</b><p></p></div></div><button class="btn" id="fBtn" hidden></button><button class="btn" id="fReset" hidden style="background:#8a6a4a">(미리보기용) 농장 초기화</button>`;
@@ -1378,17 +1384,17 @@ const rap=(()=>{
     const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=f.name;document.body.appendChild(a);a.click();a.remove();
     $('rpMsg').textContent='파일로 저장했어. 카톡으로 여울이한테 보내줘!';
   }
-  function check(){
-    const v=$('rpCode').value.replace(/\s/g,'');
-    if(v&&v===RAP_CODE.replace(/\s/g,'')){store.set(K,'1');ui();$('rpDone').classList.add('pop');render()}
-    else{const i=$('rpCode');i.classList.remove('bad');void i.offsetWidth;i.classList.add('bad');$('rpCodeMsg').textContent='땡! 여울이한테 코드 다시 물어봐'}
-  }
+  let poll=0;
+  async function check(manual){const b=$('rpCheck');if(manual){b.disabled=true;b.textContent='확인 중…'}
+    const yes=await checkApprove();if(!$('rpMain'))return;
+    if(yes){ui();$('rpDone').classList.add('pop');render();clearInterval(poll);return}
+    if(manual){b.disabled=false;b.textContent='승인됐는지 확인하기';toast('아직 승인 안 됐어. 여울이 재촉해봐!')}}
   function start(){
-    stop();ui();$('rpRec').onclick=toggle;$('rpSend').onclick=send;$('rpOk').onclick=check;$('rpCode').onkeydown=e=>{if(e.key==='Enter')check()};
+    stop();ui();$('rpRec').onclick=toggle;$('rpSend').onclick=send;$('rpCheck').onclick=()=>check(true);if(!ok()){check();poll=setInterval(()=>check(),20000)}
     $('rpAudio').hidden=true;$('rpSend').hidden=true;$('rpRec').innerHTML='🎤 녹음 시작';$('rpTime').textContent='';$('rpMsg').textContent='';
-    if(preview){$('rpReset').hidden=false;$('rpReset').onclick=()=>{try{localStorage.removeItem(K)}catch(e){}start();render()}}
+    if(preview){$('rpReset').hidden=false;$('rpReset').onclick=()=>{try{localStorage.removeItem(K)}catch(e){}start();render()};const a=$('rpAdmin');a.hidden=false;a.href=RAP_EDIT_URL}
   }
-  function stop(){clearInterval(tick);if(rec&&rec.state==='recording'){rec.onstop=null;try{rec.stop()}catch(e){}}if(stream)stream.getTracks().forEach(t=>t.stop());rec=null;stream=null}
+  function stop(){clearInterval(tick);clearInterval(poll);if(rec&&rec.state==='recording'){rec.onstop=null;try{rec.stop()}catch(e){}}if(stream)stream.getTracks().forEach(t=>t.stop());rec=null;stream=null}
   return{start,stop,ok};
 })();
 
