@@ -345,6 +345,29 @@ body.gaming>*:not(.kart){display:none!important}
 .rpdone.pop{animation:appear .6s cubic-bezier(.3,1.6,.5,1)}
 .rpstamp{display:inline-block;border:5px solid #d63b2f;color:#d63b2f;font:400 34px/1 Jua,sans-serif;padding:10px 18px;border-radius:12px;transform:rotate(-8deg);margin:10px 0 14px;letter-spacing:2px}
 .rpdone b{display:block;font:400 26px/1 Jua,sans-serif;margin-bottom:8px}
+.kjhead{background:#d63b2f;color:#fff;border-radius:16px;padding:12px 14px;text-align:center;margin-bottom:10px;box-shadow:0 4px 0 #a9261f}
+.kjhead b{display:block;font:400 26px/1 Jua,sans-serif;color:#ffe08a;letter-spacing:1px}.kjhead span{font-size:13px}
+.kjboard{display:flex;flex-direction:column;gap:6px}
+.kjp{display:grid;grid-template-columns:48px 30px 1fr auto;align-items:center;gap:6px;background:#fff;border:2px solid var(--c);border-left:10px solid var(--c);border-radius:12px;padding:7px 10px}
+.kjp b{font:400 18px/1 Jua,sans-serif}.kjp em{font-style:normal;font-size:22px}.kjp span{font-size:14px;line-height:1.25}.kjp i{font:400 12px/1 Jua,sans-serif;font-style:normal;color:#7a6650;white-space:nowrap}
+.sheet .kjleft{text-align:center;font-size:15px;margin:14px 0 8px}
+.kjtickets{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.kjt{aspect-ratio:3/4;border:0;border-radius:10px;background:repeating-linear-gradient(45deg,#fff3dc 0 8px,#f3dfbd 8px 16px);box-shadow:0 4px 0 #d9c19a,inset 0 0 0 3px #d63b2f;font:400 26px/1 Jua,sans-serif;color:#d63b2f;position:relative;overflow:hidden;cursor:pointer}
+.kjt s{text-decoration:none}
+.kjt:disabled:not(.open){opacity:.5;cursor:default}
+.kjt.open{background:var(--c);box-shadow:0 4px 0 rgba(0,0,0,.15);color:#2b1a12}
+.kjt.peel{animation:kjpeel .7s ease-in forwards}
+@keyframes kjpeel{40%{transform:rotate(-6deg) scale(1.08)}100%{transform:rotateY(90deg) scale(1.1)}}
+.kjmine{margin-top:14px}
+.kjmine h3{font:400 17px/1 Jua,sans-serif;color:#7a6650;text-align:center;margin:0 0 8px}
+.kjm{display:flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--c);border-radius:12px;padding:10px 12px;margin-bottom:6px}
+.kjm b{font:400 18px/1 Jua,sans-serif}.kjm em{font-style:normal;font-size:24px}
+.kjcard{position:fixed;left:16px;right:16px;top:50%;transform:translateY(-50%);z-index:45;background:#fff;border:6px solid var(--c);border-radius:24px;padding:22px 18px 16px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.4);animation:appear .5s cubic-bezier(.3,1.6,.5,1)}
+.kjcard small{font:400 16px/1 Jua,sans-serif;color:#d63b2f}
+.kjcard b{display:block;font:400 54px/1.1 Jua,sans-serif;margin:6px 0 2px}
+.kjcard em{display:block;font-style:normal;font-size:60px;line-height:1.2}
+.kjcard strong{display:block;font:400 22px/1.3 Jua,sans-serif;margin:4px 0}
+.sheet .kjcard p{font-size:14px;color:#7a6650;margin:6px 0 0}
 .prev{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--gold);color:var(--brown);text-align:center;font-size:14px;padding:6px 16px}
 </style>
 
@@ -427,7 +450,7 @@ const DOORS = [
 {d:8,t:'theater',title:'하유림 인생극장'},
 {d:9,t:'goods',title:'하유림 굿즈 쇼핑몰'},
 {d:10,t:'rap',title:'감사 랩 승인 문'},
-{d:11,t:'letter',title:'너를 음식으로 표현하면',body:['붕어빵. 겉은 바삭하게 툴툴대는데 속은 따뜻하고 달달함.','<mark class="todo">(바꾸고 싶으면 다른 음식으로)</mark>','아무튼 추울 때 생각나는 사람이라는 뜻.']},
+{d:11,t:'kuji',title:'하유림 쿠지'},
 {d:12,t:'gift',title:'편의점 정식',item:'컵라면 + 삼각김밥',shop:'편의점',price:3000,img:null,note:'밤 11시에 먹는 이 조합이 국룰.'},
 {d:13,t:'photo',title:'우리 사진 둘',img:null,caption:'이 표정 뭐냐 ㅋㅋ',body:['<mark class="todo">사진 설명</mark>']},
 {d:14,t:'quiz',title:'먹보 퀴즈 2',q:'내가 제일 좋아하는 음식은?',opts:['<mark class="todo">정답</mark>','<mark class="todo">오답 1</mark>','<mark class="todo">오답 2</mark>','너 (윽)'],a:0,right:'오 나를 좀 아는데?',wrong:'우리 우정 재점검 들어갑니다.'},
@@ -513,6 +536,7 @@ function body(x){
     <a class="btn rpadmin" id="rpAdmin" hidden target="_blank" rel="noopener">(여울이용) 승인하러 가기</a></div>
     <div id="rpDone" class="rpdone" hidden><div class="rpstamp">APPROVED</div><b>승인 완료!</b><p>여울이가 감사 랩을 승인했어.<br>내일(12월 ${RAP_GATE}일) 칸이 열려!</p></div>
     <button class="btn" id="rpReset" hidden style="background:#8a6a4a">(미리보기용) 승인 초기화</button>`
+  case 'kuji':return `<div class="kjhead"><b>하유림 쿠지</b><span>꽝 없음! 전부 진짜 상품</span></div><div class="kjboard" id="kjBoard"></div><p class="kjleft" id="kjLeft"></p><div class="kjtickets" id="kjTickets"></div><div class="kjmine" id="kjMine"></div><div class="kjcard" id="kjCard" hidden></div><button class="btn" id="kjReset" hidden style="background:#8a6a4a">(미리보기용) 쿠지 초기화</button>`
   case 'farm':return `<div class="fstage" id="fStage"><div id="fScene" class="fscene"></div><div id="fCam" class="fcam" hidden><video id="fVid" playsinline autoplay muted></video><i></i></div><div class="fmsg" id="fMsg"></div><div class="ftalk" id="fTalk" hidden><b>여울 세잎클로버</b><p></p></div></div><button class="btn" id="fBtn" hidden></button><button class="btn" id="fReset" hidden style="background:#8a6a4a">(미리보기용) 농장 초기화</button>`;
   case 'animal':return `<p>질문 5개에 솔직하게 답하면 너랑 닮은 동물을 알려줌. 과학적임(아마).</p><div id="aBox"></div>`;
   case 'roulette':return `<p>기회는 딱 3번. 룰렛을 눌러서 돌려!</p><div class="rch" id="rChances"></div><div class="wheel"><div class="pin"></div><div id="rWheel" class="rw"></div></div><div class="rres" id="rResult"></div><button class="btn" id="rBtn">룰렛 돌리기</button><button class="btn" id="rReset" hidden style="background:#8a6a4a">(미리보기용) 룰렛 초기화</button>`;
@@ -1398,6 +1422,48 @@ const rap=(()=>{
   return{start,stop,ok};
 })();
 
+/* ===== 12월 11일: 하유림 쿠지 (제일복권 스타일) ===== */
+const KUJI_PRIZES=[
+  {k:'A',name:'배민 기프티콘 3만원권',icon:'🛵',n:1,color:'#ffd84d'},
+  {k:'B',name:'올리브영 기프티콘 2만원권',icon:'🛍️',n:1,color:'#ff8fae'},
+  {k:'C',name:'밥 한 끼 쏘기',icon:'🍚',n:2,color:'#7fd09a'},
+  {k:'D',name:'여울이가 그려준 그림',icon:'🎨',n:3,color:'#6fb6ff'},
+  {k:'E',name:'여울이의 뽀뽀쪽',icon:'💋',n:1,color:'#c39bff'}
+];
+const KUJI_DRAWS=1; /* 뽑을 수 있는 장수 */
+const kuji=(()=>{
+  const K='adv-kuji';let st;
+  const load=()=>{try{const v=JSON.parse(store.get(K));if(v&&Array.isArray(v.deck))return v}catch(e){}
+    const deck=[];KUJI_PRIZES.forEach((p,i)=>{for(let j=0;j<p.n;j++)deck.push(i)});
+    for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}
+    return{deck,open:[]}};
+  const save=()=>store.set(K,JSON.stringify(st));
+  const left=()=>KUJI_DRAWS-st.open.length;
+  function board(){
+    $('kjBoard').innerHTML=KUJI_PRIZES.map((p,i)=>{const tot=p.n,gone=st.open.filter(t=>st.deck[t]===i).length;
+      return `<div class="kjp" style="--c:${p.color}"><b>${p.k}상</b><em>${p.icon}</em><span>${p.name}</span><i>남은 수 ${tot-gone}/${tot}</i></div>`}).join('');
+    $('kjTickets').innerHTML=st.deck.map((pi,t)=>{const o=st.open.includes(t),p=KUJI_PRIZES[pi];
+      return `<button class="kjt${o?' open':''}" data-t="${t}" ${o||left()<=0?'disabled':''} style="--c:${p.color}">${o?`<b>${p.k}</b>`:'<s>?</s>'}</button>`}).join('');
+    $('kjTickets').querySelectorAll('.kjt:not(.open)').forEach(b=>b.onclick=()=>pull(+b.dataset.t,b));
+    $('kjLeft').innerHTML=left()>0?`뽑을 수 있는 쿠지 <b>${left()}장</b>. 마음에 드는 걸 하나 골라!`:'쿠지를 다 뽑았어!';
+  }
+  function pull(t,b){
+    if(left()<=0||st.open.includes(t))return;st.open.push(t);save();
+    b.classList.add('peel');b.onclick=null;
+    setTimeout(()=>{const p=KUJI_PRIZES[st.deck[t]];board();
+      const c=$('kjCard');c.hidden=false;c.style.setProperty('--c',p.color);
+      c.innerHTML=`<small>축하해!</small><b>${p.k}상</b><em>${p.icon}</em><strong>${p.name}</strong><p>캡처해서 여울이한테 보내면 받을 수 있어!</p><button class="btn" id="kjOk">확인</button>`;
+      $('kjOk').onclick=()=>{c.hidden=true};mine()},700);
+  }
+  function mine(){const got=st.open.map(t=>KUJI_PRIZES[st.deck[t]]);
+    $('kjMine').innerHTML=got.length?`<h3>내가 뽑은 상</h3>${got.map(p=>`<div class="kjm" style="--c:${p.color}"><b>${p.k}상</b><em>${p.icon}</em><span>${p.name}</span></div>`).join('')}`:''}
+  function start(){
+    st=load();save();$('kjCard').hidden=true;board();mine();
+    if(preview){const r=$('kjReset');r.hidden=false;r.onclick=()=>{try{localStorage.removeItem(K)}catch(e){}start()}}
+  }
+  return{start,stop(){}};
+})();
+
 function openDoor(d){
   const x=DOORS.find(o=>o.d===d);
   $('sheetBody').innerHTML=`<div class="date">12월 ${d}일${x.final?' · 마지막 문':''}</div><h2>${x.title}</h2>${body(x)}`;
@@ -1412,6 +1478,7 @@ function openDoor(d){
   if(x.t==='theater')theater.start();
   if(x.t==='goods')goods.start();
   if(x.t==='rap')rap.start();
+  if(x.t==='kuji')kuji.start();
   if(x.t==='quiz')$('sheetBody').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;b.classList.add(i===x.a?'right':'wrong');$('ans').textContent=i===x.a?x.right:x.wrong});
   if(x.t==='fortune')$('draw').onclick=()=>{$('fort').textContent=x.list[Math.floor(Math.random()*x.list.length)]};
   if(x.t==='list'){const k='adv-list-'+d,saved=(store.get(k)||'').split(',');$('sheetBody').querySelectorAll('input').forEach(c=>{c.checked=saved.includes(c.dataset.i);c.onchange=()=>store.set(k,[...$('sheetBody').querySelectorAll('input:checked')].map(e=>e.dataset.i).join(','))})}
