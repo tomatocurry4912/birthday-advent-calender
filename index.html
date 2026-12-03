@@ -514,6 +514,28 @@ body.gaming>*:not(.kart):not(.mus){display:none!important}
 .hkmenu ol{margin:0;padding:10px 14px 12px 34px;font:400 18px/1.9 Jua,sans-serif}.hkmenu li span{margin-right:6px}
 .hktw{text-align:center;font:400 18px/1.45 Jua,sans-serif;color:#d63b2f;margin:14px 0 4px}
 .hkcv{display:block;width:100%;height:auto;border-radius:14px;background:#2a2320}
+.pkq{text-align:center;font:400 20px/1.4 Jua,sans-serif;margin:10px 0 14px}.pkq small{font-size:14px;color:#777}
+.pkpack{position:relative;width:min(72vw,260px);aspect-ratio:3/4.4;margin:0 auto;touch-action:none;user-select:none;-webkit-user-select:none}
+.pktop{position:absolute;left:0;right:0;top:0;height:16%;border-radius:12px 12px 0 0;background:repeating-linear-gradient(90deg,#d9d9e8 0 6px,#f4f4fb 6px 12px);transform-origin:0 100%;transition:transform .15s}
+.pktop.off{transition:transform .6s ease-in,opacity .6s;transform:translate(60px,-90px) rotate(-35deg)!important;opacity:0}
+.pkline{position:absolute;left:0;right:0;top:16%;height:4px;background:rgba(0,0,0,.15);z-index:2}.pkline i{display:block;height:100%;width:0;background:#ff3b30}
+.pkbody{position:absolute;left:0;right:0;top:calc(16% + 4px);bottom:0;border-radius:0 0 12px 12px;background:linear-gradient(135deg,#ff9ac2,#b49cff 50%,#8fd3ff);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.2);box-shadow:0 10px 20px rgba(0,0,0,.2)}
+.pkbody b{font:400 46px/1 Jua,sans-serif}.pkbody span{font:700 20px/1.4 Georgia,serif;letter-spacing:3px}.pkbody small{font-size:12px;margin-top:12px;opacity:.9}
+.pkpack.opened .pkbody{animation:pkshake .5s}@keyframes pkshake{25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+.pkdeck{position:relative;width:min(66vw,240px);aspect-ratio:55/85;margin:0 auto}
+.pkdeck .pkcard{position:absolute;inset:0;transition:transform .45s,opacity .45s}.pkdeck .pkcard.gone{transform:translate(120%,-10%) rotate(18deg);opacity:0;pointer-events:none}
+.pkcard{perspective:900px}.pkin{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}.pkcard.flip .pkin{transform:rotateY(180deg)}
+.pkback,.pkfront{position:absolute;inset:0;border-radius:12px;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 6px 14px rgba(0,0,0,.2)}
+.pkback{background:repeating-linear-gradient(45deg,#2b2b3a 0 10px,#34344a 10px 20px);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center}.pkback b{font:700 28px/1 Georgia,serif;letter-spacing:4px}.pkback small{font-size:11px;letter-spacing:3px;opacity:.7;margin-top:6px}
+.pkfront{transform:rotateY(180deg);background:#fff;padding:8px;display:flex;flex-direction:column}
+.pkpic{flex:1;border-radius:8px;background:var(--c);display:grid;place-items:center;overflow:hidden}.pkpic img{width:100%;height:100%;object-fit:cover}.pkpic span{font-size:72px}
+.pkname{display:flex;justify-content:space-between;align-items:baseline;padding:6px 4px 0}.pkname b{font:400 20px/1 Jua,sans-serif}.pkname small{font-size:11px;color:#999}
+.pkcard.sec .pkfront{background:linear-gradient(120deg,#ffe8a3,#ffd1f0,#c8f1ff,#fff3b0,#ffd1f0);background-size:300% 300%;animation:pkholo 3s linear infinite}
+.pkcard.sec .pkname small{color:#c0392b;font-weight:700}@keyframes pkholo{to{background-position:300% 0}}
+.pkcard.boom .pkin{animation:pkboom .7s}@keyframes pkboom{50%{filter:brightness(1.8) drop-shadow(0 0 24px #ffd36b)}}
+.pkhint{text-align:center;color:#888;font-size:14px;margin:12px 0}
+.pkgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.pkgrid .pkcard{aspect-ratio:55/85}.pkgrid .pkpic span{font-size:38px}.pkgrid .pkname b{font-size:14px}.pkgrid .pkname small{font-size:9px}
+.pkres{text-align:center;font:400 18px/1.4 Jua,sans-serif;color:#d63b2f;margin:14px 0}
 @keyframes mkbob{50%{transform:translateY(-6px) rotate(-6deg)}}
 .prev{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--gold);color:var(--brown);text-align:center;font-size:14px;padding:6px 16px}
 </style>
@@ -603,7 +625,7 @@ const DOORS = [
 {d:16,t:'tletter',title:'감사편지 써줘라'},
 {d:17,t:'mukbang',title:'여울이 먹방 채널'},
 {d:18,t:'hakshik',title:'하유림 학식 먹방'},
-{d:19,t:'letter',title:'요즘 고마웠던 것',body:['<mark class="todo">최근에 고마웠던 일, 짧게</mark>','말로 하면 오글거려서 여기 적음. 읽고 모른 척해.']},
+{d:19,t:'poka',title:'하유림 포카깡'},
 {d:20,t:'gift',title:'아이스크림은 겨울에',item:'싱글레귤러',shop:'배스킨라빈스',price:3900,img:null,note:'겨울 아이스크림이 진짜다. 반박 시 니 말이 맞음.'},
 {d:21,t:'photo',title:'우리 사진 셋',img:null,caption:'역대급 한 장',body:['<mark class="todo">사진 설명</mark>']},
 {d:22,t:'coupon',title:'다이어트 얘기 금지권',item:'같이 밥 먹을 때 "살찐다" 소리 안 하기',fine:'유효기간: 평생. 내가 어기면 디저트 내가 삼.',color:'green'},
@@ -686,6 +708,7 @@ function body(x){
     <button class="btn" id="kjReset" hidden style="background:#8a6a4a">(미리보기용) 쿠지 초기화</button>`
   case 'ftest':return `<div id="ftBox" class="ftbox"></div><button class="btn" id="ftReset" hidden style="background:#8a6a4a">(미리보기용) 테스트 초기화</button>`
   case 'museum':return `<div id="msTicket" hidden></div><div id="msIn" class="msin" hidden><p>입장권 확인 완료! 박물관 안을 돌아다니면서 전시물을 구경해봐.</p><button class="btn" id="msGo">박물관 들어가기</button></div><button class="btn" id="msReset" hidden style="background:#8a6a4a">(미리보기용) 입장 전으로</button>`
+  case 'poka':return `<div id="pkBody"></div><button class="btn" id="pkReset" hidden style="background:#8a6a4a">(미리보기용) 새 팩으로</button>`;
   case 'hakshik':return `<div id="hkBody"></div>`;
   case 'mukbang':return `<div class="mkch"><div class="mkface" id="mkFace"></div><div><b>여울이의 먹방 채널</b><small>구독자 1명 (하유림)</small></div><span class="mksub">구독중</span></div><div id="mkPick"><p class="mkq">구독자님, 오늘 여울이가 뭐 먹을까요?<br><small>메뉴 ${MUKBANG_PICKS}개 고르면 여울이가 바로 먹방 시작</small></p><div class="mkgrid" id="mkGrid"></div><button class="btn" id="mkGo" disabled>이걸로 먹방 시켜!</button></div><div id="mkDone" hidden></div><button class="btn" id="mkReset" hidden style="background:#8a6a4a">(미리보기용) 다시 고르기</button>`;
   case 'tletter':return `<div class="ltnote"><div class="ltring"></div><p class="ltask">${LETTER_ASK}</p><div class="ltpage"><b>To. 여울</b><textarea id="ltText" placeholder="여기에 써줘…" maxlength="2000"></textarea><b class="ltfrom">From. 유림</b></div><small id="ltSaved" class="ltsaved">자동 저장됨</small></div><button class="btn" id="ltSend">다 썼다! 여울이한테 보내기</button><p class="ltmsg" id="ltMsg"></p>`;
@@ -1974,6 +1997,66 @@ const hakshik=(()=>{
   function start(){const id=store.get(K);picks=getPicks();sch=HAK_SCHOOLS.find(x=>x.id===id);sch&&picks?step2():step1()}
   return{start,stop:cleanup};
 })();
+/* ===== 12월 19일: 하유림 포카깡 ===== */
+/* 일반 카드: 친구들 웃긴 사진. img에 사진 파일 이름 넣기 (비어 있으면 임시 그림) */
+const POKA_CARDS=[
+  {who:'여울',emoji:'🐣',img:'',c:'#ffb3c7'},
+  {who:'지유',emoji:'👓',img:'',c:'#b3d4ff'},
+  {who:'예원',emoji:'🍔',img:'',c:'#ffe08a'},
+  {who:'하랑',emoji:'💄',img:'',c:'#c9b3ff'},
+  {who:'삼월',emoji:'🐶',img:'',c:'#b8f0c8'}];
+const POKA_SECRET={who:'하유림',emoji:'👑',img:'',title:'SECRET'};
+const POKA_N=5, POKA_SECRET_P=0.01; /* 한 팩에 시크릿이 나올 확률 1% (진짜 랜덤) */
+const poka=(()=>{
+  const K='adv-poka';let st=null,cur=0;
+  const save=()=>store.set(K,JSON.stringify(st));
+  function roll(){const cards=[];for(let i=0;i<POKA_N;i++)cards.push(Math.floor(Math.random()*POKA_CARDS.length));
+    if(Math.random()<POKA_SECRET_P)cards[Math.floor(Math.random()*POKA_N)]=-1;return cards}
+  const face=x=>x.img?`<img src="${x.img}" alt="">`:`<span>${x.emoji}</span>`;
+  function card(k,i){const sec=k<0,x=sec?POKA_SECRET:POKA_CARDS[k];
+    return `<div class="pkcard${sec?' sec':''}" style="--c:${sec?'#ffd36b':x.c}"><div class="pkin"><div class="pkback"><b>YURIM</b><small>PHOTOCARD</small></div>
+      <div class="pkfront"><div class="pkpic">${face(x)}</div><div class="pkname"><b>${x.who}</b><small>${sec?'★ SECRET ★':'No.'+String(i+1).padStart(2,'0')}</small></div></div></div></div>`}
+  function pack(){
+    const b=$('pkBody');b.innerHTML=`<p class="pkq">하유림 포카깡 한 팩 도착!<br><small>윗부분을 손가락으로 쭉 밀어서 뜯어봐</small></p>
+      <div class="pkpack" id="pkPack"><div class="pktop" id="pkTop"></div><div class="pkline"><i id="pkProg"></i></div><div class="pkbody"><b>하유림</b><span>POCA PACK</span><small>${POKA_N} photocards · 시크릿 카드 랜덤 수록</small></div></div>`;
+    const P=$('pkPack');let x0=null,max=0;
+    P.addEventListener('pointerdown',e=>{const r=P.getBoundingClientRect();if(e.clientY-r.top>r.height*.35)return;x0=e.clientX;P.setPointerCapture(e.pointerId)});
+    P.addEventListener('pointermove',e=>{if(x0==null)return;const r=P.getBoundingClientRect();max=Math.max(max,Math.min(1,Math.abs(e.clientX-x0)/(r.width*.7)));$('pkProg').style.width=max*100+'%';$('pkTop').style.transform=`rotate(${-max*8}deg) translateY(${-max*6}px)`;if(max>=1){x0=null;open()}});
+    P.addEventListener('pointerup',()=>{x0=null;if(max<1){max=0;$('pkProg').style.width='0';$('pkTop').style.transform=''}});
+  }
+  function open(){
+    if(!st){st={cards:roll(),seen:0};save()}
+    $('pkTop').classList.add('off');$('pkPack').classList.add('opened');setTimeout(show,700);
+  }
+  function show(){
+    const b=$('pkBody');cur=Math.min(st.seen,POKA_N-1);
+    b.innerHTML=`<p class="pkq" id="pkQ"></p><div class="pkdeck" id="pkDeck">${st.cards.map(card).join('')}</div><p class="pkhint" id="pkHint"></p><div class="pkall" id="pkAll" hidden></div>`;
+    render();$('pkDeck').onclick=tap;
+  }
+  function render(){
+    const cs=[...$('pkDeck').children];cs.forEach((c,i)=>{c.style.zIndex=POKA_N-i;c.classList.toggle('gone',i<cur);c.classList.toggle('flip',!!(i<st.seen||(i===cur&&st.flipped)))});
+    const done=st.seen>=POKA_N;$('pkQ').innerHTML=done?'다 깠다! 이번 팩 결과':`${cur+1} / ${POKA_N}`;
+    $('pkHint').textContent=done?'':(cs[cur].classList.contains('flip')?'눌러서 다음 카드':'눌러서 카드 뒤집기');
+    if(done)all();
+  }
+  function tap(){
+    if(st.seen>=POKA_N)return;const c=$('pkDeck').children[cur];
+    if(!c.classList.contains('flip')){c.classList.add('flip');st.flipped=1;if(st.cards[cur]<0){c.classList.add('boom');toast('헐 시크릿 카드!!! 1% 뚫었다')}st.seen=Math.max(st.seen,cur);save();render();return}
+    st.flipped=0;st.seen=cur+1;save();cur=Math.min(cur+1,POKA_N-1);if(st.seen>=POKA_N){$('pkDeck').hidden=true}render();
+  }
+  function all(){
+    const a=$('pkAll');a.hidden=false;$('pkDeck').hidden=true;$('pkHint').textContent='';
+    const sec=st.cards.includes(-1);
+    a.innerHTML=`<div class="pkgrid">${st.cards.map((k,i)=>card(k,i).replace('pkcard','pkcard flip')).join('')}</div>
+      <p class="pkres">${sec?'시크릿 하유림 카드 획득!! 이건 가보로 간직해':'시크릿 카드는 안 나왔다… 1%는 역시 어렵지ㅋ'}</p>`;
+  }
+  function start(){
+    try{st=JSON.parse(store.get(K)||'null')}catch(e){st=null}
+    st?show():pack();
+    if(preview){const r=$('pkReset');r.hidden=false;r.onclick=()=>{try{localStorage.removeItem(K)}catch(e){}st=null;pack()}}
+  }
+  return{start,stop(){}};
+})();
 const museum=(()=>{
   const K='adv-museum';
   const B='stroke="#f3ead8" fill="none" stroke-linecap="round" stroke-linejoin="round"';
@@ -2121,6 +2204,7 @@ function openDoor(d){
   if(x.t==='tletter')letter.start();
   if(x.t==='mukbang')mukbang.start();
   if(x.t==='hakshik')hakshik.start();
+  if(x.t==='poka')poka.start();
   if(x.t==='quiz')$('sheetBody').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;b.classList.add(i===x.a?'right':'wrong');$('ans').textContent=i===x.a?x.right:x.wrong});
   if(x.t==='fortune')$('draw').onclick=()=>{$('fort').textContent=x.list[Math.floor(Math.random()*x.list.length)]};
   if(x.t==='list'){const k='adv-list-'+d,saved=(store.get(k)||'').split(',');$('sheetBody').querySelectorAll('input').forEach(c=>{c.checked=saved.includes(c.dataset.i);c.onchange=()=>store.set(k,[...$('sheetBody').querySelectorAll('input:checked')].map(e=>e.dataset.i).join(','))})}
