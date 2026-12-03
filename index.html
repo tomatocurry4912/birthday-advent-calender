@@ -476,6 +476,22 @@ body.gaming>*:not(.kart):not(.mus){display:none!important}
 .ltpage textarea{display:block;width:100%;min-height:calc(var(--lh)*9);border:0;outline:0;resize:none;background:transparent;font:inherit;color:inherit;padding:0;margin:0;line-height:var(--lh)}
 .ltsaved{display:block;text-align:right;font-size:11px;color:#a59a86;margin-top:4px}
 .ltmsg{text-align:center;font:400 16px/1.4 Jua,sans-serif;min-height:1.4em}
+.mkch{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:10px 12px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.mkch b{display:block;font:400 18px/1.2 Jua,sans-serif}.mkch small{font-size:12px;color:#777}.mksub{margin-left:auto;background:#eee;border-radius:99px;padding:6px 12px;font:400 13px/1 Jua,sans-serif;color:#555}
+.mkface{width:46px;height:46px;border-radius:50%;background:#ffd9c2;display:grid;place-items:center;overflow:hidden;flex:none;border:2px solid #ff3b30}.mkface img{width:100%;height:100%;object-fit:cover}.mkface i{font-style:normal;font-size:28px}
+.mkq{text-align:center;font:400 19px/1.35 Jua,sans-serif;margin:16px 0 10px}.mkq small{font-size:13px;color:#888}
+.mkgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mkfood{border:2px solid transparent;background:#fff;border-radius:12px;padding:10px 4px 8px;box-shadow:0 2px 6px rgba(0,0,0,.08);font:inherit;color:#222}
+.mkfood span{display:block;font-size:28px;line-height:1.1}.mkfood b{display:block;font:400 13px/1.25 Jua,sans-serif;margin-top:4px;word-break:keep-all}
+.mkfood.on{border-color:#ff3b30;background:#fff1f0;transform:scale(1.03)}
+#mkGo:disabled{opacity:.45}
+.mkvid{margin-top:14px;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.mkthumb{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,#ffcf6b,#ff6b5a);display:flex;align-items:center;justify-content:center;gap:14px}
+.mkthumb .mkface{width:96px;height:96px;border:4px solid #fff}.mkthumb .mkface i{font-size:58px}.mkdish{font-size:64px;animation:mkbob 1s ease-in-out infinite}
+.mkthumb em{position:absolute;left:10px;top:10px;background:#ff3b30;color:#fff;font:400 12px/1 Jua,sans-serif;font-style:normal;padding:4px 7px;border-radius:5px}
+.mkvid>b{display:block;padding:10px 12px 2px;font:400 16px/1.35 Jua,sans-serif}.mkvid>small{display:block;padding:0 12px 10px;font-size:12px;color:#888}
+.mkok{text-align:center;font:400 17px/1.4 Jua,sans-serif;margin:16px 0 4px}
+@keyframes mkbob{50%{transform:translateY(-6px) rotate(-6deg)}}
 .prev{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--gold);color:var(--brown);text-align:center;font-size:14px;padding:6px 16px}
 </style>
 
@@ -562,7 +578,7 @@ const DOORS = [
 {d:14,t:'ftest',title:'우정테스트'},
 {d:15,t:'museum',title:'지유라식파크'},
 {d:16,t:'tletter',title:'감사편지 써줘라'},
-{d:17,t:'coupon',title:'야식 메이트 소환권',item:'새벽 1시까지 야식 같이 먹어주기',fine:'전화로 소환 가능. 단, 메뉴 공유는 50:50.',color:'red'},
+{d:17,t:'mukbang',title:'여울이 먹방 채널'},
 {d:18,t:'list',title:'12월 먹킷리스트',items:['붕어빵 사 먹기 (5일 쿠폰 쓰기)','어묵 국물 원샷','귤 한 박스 까기','크리스마스 케이크 한 조각','호떡 or 군고구마','<mark class="todo">너랑 같이 가고 싶은 맛집</mark>']},
 {d:19,t:'letter',title:'요즘 고마웠던 것',body:['<mark class="todo">최근에 고마웠던 일, 짧게</mark>','말로 하면 오글거려서 여기 적음. 읽고 모른 척해.']},
 {d:20,t:'gift',title:'아이스크림은 겨울에',item:'싱글레귤러',shop:'배스킨라빈스',price:3900,img:null,note:'겨울 아이스크림이 진짜다. 반박 시 니 말이 맞음.'},
@@ -647,6 +663,7 @@ function body(x){
     <button class="btn" id="kjReset" hidden style="background:#8a6a4a">(미리보기용) 쿠지 초기화</button>`
   case 'ftest':return `<div id="ftBox" class="ftbox"></div><button class="btn" id="ftReset" hidden style="background:#8a6a4a">(미리보기용) 테스트 초기화</button>`
   case 'museum':return `<div id="msTicket" hidden></div><div id="msIn" class="msin" hidden><p>입장권 확인 완료! 박물관 안을 돌아다니면서 전시물을 구경해봐.</p><button class="btn" id="msGo">박물관 들어가기</button></div><button class="btn" id="msReset" hidden style="background:#8a6a4a">(미리보기용) 입장 전으로</button>`
+  case 'mukbang':return `<div class="mkch"><div class="mkface" id="mkFace"></div><div><b>여울이의 먹방 채널</b><small>구독자 1명 (하유림)</small></div><span class="mksub">구독중</span></div><div id="mkPick"><p class="mkq">구독자님, 오늘 여울이가 뭐 먹을까요?<br><small>메뉴 ${MUKBANG_PICKS}개 골라서 먹방 시키기</small></p><div class="mkgrid" id="mkGrid"></div><button class="btn" id="mkGo" disabled>이걸로 먹방 시켜!</button></div><div id="mkDone" hidden></div><button class="btn" id="mkReset" hidden style="background:#8a6a4a">(미리보기용) 다시 고르기</button>`;
   case 'tletter':return `<div class="ltnote"><div class="ltring"></div><p class="ltask">${LETTER_ASK}</p><div class="ltpage"><b>To. 여울</b><textarea id="ltText" placeholder="여기에 써줘…" maxlength="2000"></textarea><b class="ltfrom">From. 유림</b></div><small id="ltSaved" class="ltsaved">자동 저장됨</small></div><button class="btn" id="ltSend">다 썼다! 여울이한테 보내기</button><p class="ltmsg" id="ltMsg"></p>`;
   case 'farm':return `<div class="fstage" id="fStage"><div id="fScene" class="fscene"></div><div id="fCam" class="fcam" hidden><video id="fVid" playsinline autoplay muted></video><i></i></div><div class="fmsg" id="fMsg"></div><div class="ftalk" id="fTalk" hidden><b>여울 세잎클로버</b><p></p></div></div><button class="btn" id="fBtn" hidden></button><button class="btn" id="fReset" hidden style="background:#8a6a4a">(미리보기용) 농장 초기화</button>`;
   case 'animal':return `<p>질문 5개에 솔직하게 답하면 너랑 닮은 동물을 알려줌. 과학적임(아마).</p><div id="aBox"></div>`;
@@ -1705,6 +1722,39 @@ const letter=(()=>{
   function stop(){const ta=$('ltText');if(ta&&ta.value!=null&&$('sheet').classList.contains('on'))store.set(K,ta.value)}
   return{start,stop};
 })();
+/* ===== 12월 17일: 여울이 먹방 채널 (유림이가 메뉴 정해주기) ===== */
+/* 여울이 얼굴 사진이 오면 MUKBANG_FACE에 파일 이름 넣기. 비어 있으면 임시 얼굴 */
+const MUKBANG_FACE='';
+const MUKBANG_PICKS=1;
+const MUKBANG_FOODS=[['엽떡','🌶️'],['허니콤보','🍗'],['뿌링클','🍗'],['대창','🥓'],['곱창','🥓'],['막창','🥓'],['불닭볶음면','🔥'],['마라탕','🍲'],['족발','🐷'],['육회','🥩'],['연어초밥','🍣'],['칼국수','🍜'],['해물파전','🥞'],['취두부','🤢'],['줄넘기 젤리','🍬'],['햄버거','🍔'],['새우깡','🦐'],['디진다돈까스','💀'],['흙','🪨'],['두쫀쿠','🍪'],['한정선','❓'],['두바이소라빵','🥐'],['통삼겹','🥓'],['생새우','🦐'],['애플망고','🥭']];
+const mukbang=(()=>{
+  const K='adv-mukbang';let sel=[];
+  const face=()=>MUKBANG_FACE?`<img src="${MUKBANG_FACE}" alt="">`:'<i>🙂</i>';
+  function pick(){
+    $('mkDone').hidden=true;$('mkPick').hidden=false;sel=[];
+    $('mkGrid').innerHTML=MUKBANG_FOODS.map(([n,e],k)=>`<button class="mkfood" data-k="${k}"><span>${e}</span><b>${n}</b></button>`).join('');
+    $('mkGrid').onclick=e=>{const b=e.target.closest('.mkfood');if(!b)return;const k=+b.dataset.k;
+      if(sel.includes(k))sel=sel.filter(x=>x!==k);else{if(sel.length>=MUKBANG_PICKS)sel.shift();sel.push(k)}
+      $('mkGrid').querySelectorAll('.mkfood').forEach(x=>x.classList.toggle('on',sel.includes(+x.dataset.k)));
+      $('mkGo').disabled=sel.length<MUKBANG_PICKS};
+    $('mkGo').disabled=true;$('mkGo').onclick=()=>{store.set(K,JSON.stringify(sel));done(sel)};
+  }
+  function done(s){
+    $('mkPick').hidden=true;const d=$('mkDone');d.hidden=false;const names=s.map(k=>MUKBANG_FOODS[k][0]).join(' + ');
+    d.innerHTML=`<div class="mkvid"><div class="mkthumb"><div class="mkface">${face()}</div><div class="mkdish">${s.map(k=>MUKBANG_FOODS[k][1]).join('')}</div><em>LIVE</em></div>
+      <b>[먹방] 손여울 ${names} 먹방 | 구독자 하유림님 신청 메뉴</b><small>조회수 1회 · 방금 전 · 유림이 전용 채널</small></div>
+      <p class="mkok">먹방 신청 완료! 이제 여울이한테 보내서 먹게 하자.</p><button class="btn" id="mkSend">여울이한테 신청서 보내기</button><p class="ltmsg" id="mkMsg"></p>`;
+    $('mkSend').onclick=async()=>{const txt=`[먹방 신청서]\n여울아 너 이거 먹방해라: ${names}\n- 구독자 하유림 -`,m=$('mkMsg');
+      try{if(navigator.share){await navigator.share({title:'먹방 신청서',text:txt});m.textContent='보냈다! 여울이 먹방 기다리자';return}}catch(e){if(e&&e.name==='AbortError')return}
+      try{await navigator.clipboard.writeText(txt);m.textContent='신청서 복사했어! 카톡에 붙여넣어서 보내줘'}catch(e){m.textContent='여울이한테 "'+names+' 먹방해라" 라고 보내줘'}};
+  }
+  function start(){
+    $('mkFace').innerHTML=face();let s=null;try{s=JSON.parse(store.get(K)||'null')}catch(e){}
+    Array.isArray(s)&&s.length?done(s):pick();
+    if(preview){const r=$('mkReset');r.hidden=false;r.onclick=()=>{try{localStorage.removeItem(K)}catch(e){}pick()}}
+  }
+  return{start,stop(){}};
+})();
 const museum=(()=>{
   const K='adv-museum';
   const B='stroke="#f3ead8" fill="none" stroke-linecap="round" stroke-linejoin="round"';
@@ -1850,6 +1900,7 @@ function openDoor(d){
   if(x.t==='ftest')ftest.start();
   if(x.t==='museum')museum.start();
   if(x.t==='tletter')letter.start();
+  if(x.t==='mukbang')mukbang.start();
   if(x.t==='quiz')$('sheetBody').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;b.classList.add(i===x.a?'right':'wrong');$('ans').textContent=i===x.a?x.right:x.wrong});
   if(x.t==='fortune')$('draw').onclick=()=>{$('fort').textContent=x.list[Math.floor(Math.random()*x.list.length)]};
   if(x.t==='list'){const k='adv-list-'+d,saved=(store.get(k)||'').split(',');$('sheetBody').querySelectorAll('input').forEach(c=>{c.checked=saved.includes(c.dataset.i);c.onchange=()=>store.set(k,[...$('sheetBody').querySelectorAll('input:checked')].map(e=>e.dataset.i).join(','))})}
