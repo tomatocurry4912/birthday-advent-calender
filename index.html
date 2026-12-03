@@ -506,6 +506,14 @@ body.gaming>*:not(.kart):not(.mus){display:none!important}
 .mkchat{position:absolute;left:10px;right:10px;bottom:8px;font-size:12px;color:#fff}.mkchat p{margin:2px 0;text-shadow:0 1px 2px #000;animation:appear .3s}.mkchat b{color:#ffd36b;font-weight:400}
 .mknyam{position:absolute;left:40%;top:40%;font:400 26px/1 Jua,sans-serif;color:#ffe08a;text-shadow:0 2px 0 #000;opacity:0}.mknyam.on{animation:mkny .9s ease-out}
 @keyframes mkny{0%{opacity:0;transform:translateY(0) scale(.6)}20%{opacity:1;transform:scale(1.15)}100%{opacity:0;transform:translateY(-40px)}}
+.hkq{text-align:center;font:400 20px/1.4 Jua,sans-serif;margin:14px 0}.hkq small{font-size:14px;color:#777}
+.hksch{display:grid;gap:10px}.hksch button{border:0;border-radius:14px;background:var(--c1);color:#fff;padding:16px;text-align:left;box-shadow:inset 0 -6px 0 var(--c2),0 3px 8px rgba(0,0,0,.15)}
+.hksch b{display:block;font:700 28px/1.1 Georgia,'Times New Roman',serif}.hksch small{font-size:13px;opacity:.9}
+.hkmenu{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 3px 10px rgba(0,0,0,.1);margin-top:8px}.hkmh{background:var(--c1);color:#fff;padding:12px 14px;border-bottom:5px solid var(--c2)}
+.hkmh b{display:block;font:700 22px/1.2 Georgia,serif}.hkmh small{font-size:12px;opacity:.9}
+.hkmenu ol{margin:0;padding:10px 14px 12px 34px;font:400 18px/1.9 Jua,sans-serif}.hkmenu li span{margin-right:6px}
+.hktw{text-align:center;font:400 18px/1.45 Jua,sans-serif;color:#d63b2f;margin:14px 0 4px}
+.hkcv{display:block;width:100%;height:auto;border-radius:14px;background:#2a2320}
 @keyframes mkbob{50%{transform:translateY(-6px) rotate(-6deg)}}
 .prev{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--gold);color:var(--brown);text-align:center;font-size:14px;padding:6px 16px}
 </style>
@@ -594,7 +602,7 @@ const DOORS = [
 {d:15,t:'museum',title:'지유라식파크'},
 {d:16,t:'tletter',title:'감사편지 써줘라'},
 {d:17,t:'mukbang',title:'여울이 먹방 채널'},
-{d:18,t:'list',title:'12월 먹킷리스트',items:['붕어빵 사 먹기 (5일 쿠폰 쓰기)','어묵 국물 원샷','귤 한 박스 까기','크리스마스 케이크 한 조각','호떡 or 군고구마','<mark class="todo">너랑 같이 가고 싶은 맛집</mark>']},
+{d:18,t:'hakshik',title:'하유림 학식 먹방'},
 {d:19,t:'letter',title:'요즘 고마웠던 것',body:['<mark class="todo">최근에 고마웠던 일, 짧게</mark>','말로 하면 오글거려서 여기 적음. 읽고 모른 척해.']},
 {d:20,t:'gift',title:'아이스크림은 겨울에',item:'싱글레귤러',shop:'배스킨라빈스',price:3900,img:null,note:'겨울 아이스크림이 진짜다. 반박 시 니 말이 맞음.'},
 {d:21,t:'photo',title:'우리 사진 셋',img:null,caption:'역대급 한 장',body:['<mark class="todo">사진 설명</mark>']},
@@ -678,6 +686,7 @@ function body(x){
     <button class="btn" id="kjReset" hidden style="background:#8a6a4a">(미리보기용) 쿠지 초기화</button>`
   case 'ftest':return `<div id="ftBox" class="ftbox"></div><button class="btn" id="ftReset" hidden style="background:#8a6a4a">(미리보기용) 테스트 초기화</button>`
   case 'museum':return `<div id="msTicket" hidden></div><div id="msIn" class="msin" hidden><p>입장권 확인 완료! 박물관 안을 돌아다니면서 전시물을 구경해봐.</p><button class="btn" id="msGo">박물관 들어가기</button></div><button class="btn" id="msReset" hidden style="background:#8a6a4a">(미리보기용) 입장 전으로</button>`
+  case 'hakshik':return `<div id="hkBody"></div>`;
   case 'mukbang':return `<div class="mkch"><div class="mkface" id="mkFace"></div><div><b>여울이의 먹방 채널</b><small>구독자 1명 (하유림)</small></div><span class="mksub">구독중</span></div><div id="mkPick"><p class="mkq">구독자님, 오늘 여울이가 뭐 먹을까요?<br><small>메뉴 ${MUKBANG_PICKS}개 고르면 여울이가 바로 먹방 시작</small></p><div class="mkgrid" id="mkGrid"></div><button class="btn" id="mkGo" disabled>이걸로 먹방 시켜!</button></div><div id="mkDone" hidden></div><button class="btn" id="mkReset" hidden style="background:#8a6a4a">(미리보기용) 다시 고르기</button>`;
   case 'tletter':return `<div class="ltnote"><div class="ltring"></div><p class="ltask">${LETTER_ASK}</p><div class="ltpage"><b>To. 여울</b><textarea id="ltText" placeholder="여기에 써줘…" maxlength="2000"></textarea><b class="ltfrom">From. 유림</b></div><small id="ltSaved" class="ltsaved">자동 저장됨</small></div><button class="btn" id="ltSend">다 썼다! 여울이한테 보내기</button><p class="ltmsg" id="ltMsg"></p>`;
   case 'farm':return `<div class="fstage" id="fStage"><div id="fScene" class="fscene"></div><div id="fCam" class="fcam" hidden><video id="fVid" playsinline autoplay muted></video><i></i></div><div class="fmsg" id="fMsg"></div><div class="ftalk" id="fTalk" hidden><b>여울 세잎클로버</b><p></p></div></div><button class="btn" id="fBtn" hidden></button><button class="btn" id="fReset" hidden style="background:#8a6a4a">(미리보기용) 농장 초기화</button>`;
@@ -1802,6 +1811,119 @@ const mukbang=(()=>{
   }
   return{start,stop:stopPlay};
 })();
+/* ===== 12월 18일: 하유림 학식 먹방 (17일에 여울이한테 시킨 메뉴를 유림이가 학식으로 먹음) ===== */
+const HAK_SCHOOLS=[
+  {id:'harvard',name:'Harvard',full:'Harvard University',hall:'Harvard Dining Hall',c1:'#a51c30',c2:'#ffffff'},
+  {id:'oxford',name:'Oxford',full:'University of Oxford',hall:'Oxford Dining Hall',c1:'#002147',c2:'#f2e6c9'},
+  {id:'mit',name:'MIT',full:'Massachusetts Institute of Technology',hall:'MIT Dining',c1:'#8a8b8c',c2:'#a31f34'}];
+const HAK_TWIST='어제 여울이한테 먹으라고 골라준 거…<br>오늘의 학식으로 나왔습니다. 이제 니가 먹으셈ㅋ';
+const hakshik=(()=>{
+  const K='adv-hakshik';let sch=null,picks=null,cv,ctx,raf=0,tm=[],ac=null,dest=null,noise=null,stream=null,vid=null,rec=null,chunks=[],run=0,S={};
+  const emo={};
+  function emoji(e){if(emo[e])return emo[e];const c=document.createElement('canvas');c.width=c.height=200;const g=c.getContext('2d');g.font='160px serif';g.textAlign='center';g.textBaseline='middle';g.fillText(e,100,110);return emo[e]=c}
+  const fimg={};function foodPic(k){const f=MUKBANG_FOODS[k];if(f[2]){if(!fimg[k]){const i=new Image();i.src=f[2];fimg[k]=i}if(fimg[k].complete&&fimg[k].naturalWidth)return fimg[k]}return emoji(f[1])}
+  const getPicks=()=>{let s=null;try{s=JSON.parse(store.get('adv-mukbang')||'null')}catch(e){}return Array.isArray(s)&&s.length?s:(preview?[0,1,16,18,24]:null)};
+  function step1(){
+    cleanup();const b=$('hkBody');picks=getPicks();
+    if(!picks){b.innerHTML=`<p class="hkq">어제(17일) 여울이 먹방 메뉴를 먼저 골라야 학식이 나와!</p>`;return}
+    b.innerHTML=`<p class="hkq">축하합니다! 해외 명문대에 합격했습니다 🎓<br><small>어느 학교 학식 먹으러 갈래?</small></p><div class="hksch">${HAK_SCHOOLS.map((x,i)=>`<button data-i="${i}" style="--c1:${x.c1};--c2:${x.c2}"><b>${x.name}</b><small>${x.full}</small></button>`).join('')}</div>`;
+    b.querySelector('.hksch').onclick=e=>{const t=e.target.closest('button');if(!t)return;sch=HAK_SCHOOLS[+t.dataset.i];store.set(K,sch.id);step2()};
+  }
+  function step2(){
+    const b=$('hkBody');
+    b.innerHTML=`<div class="hkmenu" style="--c1:${sch.c1};--c2:${sch.c2}"><div class="hkmh"><b>${sch.hall}</b><small>${sch.full} · Today's Menu</small></div>
+      <ol>${picks.map(k=>`<li><span>${MUKBANG_FOODS[k][1]}</span>${MUKBANG_FOODS[k][0]}</li>`).join('')}</ol></div>
+      <p class="hktw">${HAK_TWIST}</p>
+      <button class="btn" id="hkGo">📸 카메라 켜고 먹방 시작 (녹화됨)</button><p class="ltmsg" id="hkMsg"></p><button class="btn" id="hkBack" style="background:#8a6a4a">학교 다시 고르기</button>`;
+    $('hkGo').onclick=go;$('hkBack').onclick=step1;
+  }
+  async function go(){
+    try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();dest=ac.createMediaStreamDestination()}catch(e){}
+    $('hkGo').disabled=true;$('hkMsg').textContent='카메라 허용 눌러줘!';
+    try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:720},height:{ideal:720}},audio:true})}
+    catch(e){try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'}})}catch(e2){stream=null}}
+    try{if(stream&&stream.getAudioTracks().length&&ac&&dest)ac.createMediaStreamSource(stream).connect(dest)}catch(e){}
+    const b=$('hkBody');b.innerHTML=`<canvas class="hkcv" id="hkCv" width="720" height="960"></canvas><p class="ltmsg" id="hkMsg">${stream?'녹화 중… 실감나게 먹어줘ㅋㅋ':'카메라가 안 켜져서 얼굴 없이 진행할게'}</p>`;
+    cv=$('hkCv');ctx=cv.getContext('2d');
+    if(stream){vid=document.createElement('video');vid.playsInline=true;vid.muted=true;vid.srcObject=stream;try{await vid.play()}catch(e){}}
+    startRec();timeline();loop();
+  }
+  /* ---- 소리 ---- */
+  function snd(crunch){
+    try{if(!noise){const b=ac.createBuffer(1,ac.sampleRate*.4,ac.sampleRate),c=b.getChannelData(0);for(let i=0;i<c.length;i++)c[i]=Math.random()*2-1;noise=b}
+      const t0=ac.currentTime,n=crunch?6:3;
+      for(let i=0;i<n;i++){const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=noise;f.type='bandpass';f.frequency.value=crunch?1800+Math.random()*2500:500+Math.random()*500;f.Q.value=crunch?1.2:2.5;
+        const t=t0+i*(crunch?.045:.11)+Math.random()*.02,l=crunch?.05:.12;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(crunch?.7:.5,t+.005);g.gain.exponentialRampToValueAtTime(.001,t+l);
+        s.connect(f);f.connect(g);g.connect(ac.destination);if(dest)g.connect(dest);s.start(t,Math.random()*.3,l+.02)}}catch(e){}
+  }
+  /* ---- 진행 ---- */
+  const at=(ms,f)=>{const id=run;tm.push(setTimeout(()=>{if(id===run)f()},ms))};
+  function timeline(){
+    S={cap:`${sch.hall}에 오신 걸 환영합니다! 오늘의 학식 먹방 시작~`,food:-1,scale:1,take:0,chew:0,nyam:'',nyamT:0,chat:[],end:false,t0:performance.now()};
+    let T=2600,c=0;const chat=()=>{S.chat.push(`구독자${100+Math.floor(Math.random()*900)}  ${MUKBANG_CHAT[Math.floor(Math.random()*MUKBANG_CHAT.length)]}`);if(S.chat.length>3)S.chat.shift()};
+    picks.forEach((k,n)=>{const f=MUKBANG_FOODS[k],crunch=/새우깡|파전|돈까스|흙|콤보|뿌링클|젤리|소라빵|햄버거/.test(f[0]);
+      at(T,()=>{S.cap=`오늘의 학식 ${n+1}: ${f[0]}`;S.food=k;S.scale=1;S.take=0});T+=1200;
+      for(let b=0;b<MUKBANG_BITES;b++){
+        at(T,()=>{S.take=performance.now()});
+        at(T+350,()=>{S.scale=1-(b+1)/MUKBANG_BITES*.85;S.chew=performance.now();snd(crunch);S.nyam=crunch?['와그작','바삭','우걱'][b%3]:['냠','쩝쩝','후루룩'][b%3];S.nyamT=performance.now();if(++c%2)chat()});
+        at(T+650,()=>snd(crunch));at(T+950,()=>snd(crunch));T+=1500}
+      at(T,()=>{S.food=-1;S.cap=n<picks.length-1?`${f[0]} 클리어! 다음 학식 갑니다`:'다 먹었다…'});T+=1200});
+    at(T,()=>{S.cap=`${sch.name} 학식 완먹! 여울이 마음 이제 알겠지?ㅋㅋ`;S.end=true;chat()});
+    at(T+2500,finish);
+  }
+  function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+  function wrap(t,x,y,w,lh){const ws=t.split(' ');let l='',yy=y;for(const wd of ws){const s=l?l+' '+wd:wd;if(ctx.measureText(s).width>w&&l){ctx.fillText(l,x,yy);l=wd;yy+=lh}else l=s}ctx.fillText(l,x,yy)}
+  function loop(){
+    const now=performance.now(),W=720,H=960;
+    ctx.fillStyle='#2a2320';ctx.fillRect(0,0,W,H);
+    /* 학교 배너 */
+    ctx.fillStyle=sch.c1;ctx.fillRect(0,0,W,110);ctx.fillStyle=sch.c2;ctx.fillRect(0,104,W,6);
+    ctx.textAlign='center';ctx.fillStyle='#fff';ctx.font='44px Jua, sans-serif';ctx.fillText(sch.hall,W/2,58);ctx.font='22px Jua, sans-serif';ctx.globalAlpha=.85;ctx.fillText(sch.full,W/2,92);ctx.globalAlpha=1;
+    /* REC */
+    if(rec&&Math.floor(now/600)%2){ctx.fillStyle='#ff3b30';ctx.beginPath();ctx.arc(36,140,10,0,7);ctx.fill()}ctx.fillStyle='#fff';ctx.font='20px Jua, sans-serif';ctx.textAlign='left';ctx.fillText('LIVE · 하유림 학식 먹방',54,147);
+    /* 자막 */
+    ctx.fillStyle='rgba(255,255,255,.95)';rr(30,170,W-60,96,18);ctx.fill();ctx.fillStyle='#222';ctx.font='30px Jua, sans-serif';ctx.textAlign='center';wrap(S.cap,W/2,210,W-100,38);
+    /* 얼굴 */
+    const cx=250,cy=560,R=190;let sx=1,sy=1;const ce=now-S.chew;if(S.chew&&ce<1250){const p=Math.sin(ce/1250*Math.PI*10);sx=1+.03*Math.abs(p);sy=1-.06*Math.abs(p)}
+    ctx.save();ctx.translate(cx,cy+R);ctx.scale(sx,sy);ctx.translate(-cx,-cy-R);ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.fillStyle='#ffd9c2';ctx.fill();ctx.save();ctx.clip();
+    if(vid&&vid.videoWidth){const vw=vid.videoWidth,vh=vid.videoHeight,m=Math.min(vw,vh);ctx.translate(cx*2,0);ctx.scale(-1,1);ctx.drawImage(vid,(vw-m)/2,(vh-m)/2,m,m,cx-R,cy-R,R*2,R*2)}
+    else{ctx.drawImage(emoji('🙂'),cx-R,cy-R,R*2,R*2)}
+    ctx.restore();ctx.lineWidth=10;ctx.strokeStyle='#fff';ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.stroke();ctx.restore();
+    /* 식판 + 음식 */
+    const px=560,py=640;ctx.fillStyle='#c9ccd1';rr(px-130,py-110,260,220,26);ctx.fill();ctx.fillStyle='#e6e8eb';rr(px-112,py-92,224,184,20);ctx.fill();
+    if(S.food>=0){const te=now-S.take;let fx=px,fy=py,s=S.scale*150;if(S.take&&te<350){const k=Math.sin(te/350*Math.PI);fx=px+(cx+60-px)*k;fy=py+(cy+40-py)*k;s*=1-.2*k}
+      ctx.drawImage(foodPic(S.food),fx-s/2,fy-s/2,s,s);ctx.fillStyle='#fff';ctx.font='26px Jua, sans-serif';ctx.fillText(MUKBANG_FOODS[S.food][0],px,py+150)}
+    else if(S.end){ctx.drawImage(emoji('🤰'),px-75,py-75,150,150)}
+    /* 냠 */
+    const ne=now-S.nyamT;if(S.nyam&&ne<900){ctx.globalAlpha=Math.max(0,1-ne/900);ctx.font='56px Jua, sans-serif';ctx.lineWidth=8;ctx.strokeStyle='#000';ctx.strokeText(S.nyam,cx+120,cy-200-ne*.05);ctx.fillStyle='#ffe08a';ctx.fillText(S.nyam,cx+120,cy-200-ne*.05);ctx.globalAlpha=1}
+    /* 채팅 */
+    ctx.textAlign='left';ctx.font='24px Jua, sans-serif';S.chat.forEach((l,i)=>{const y=840+i*36;ctx.lineWidth=5;ctx.strokeStyle='rgba(0,0,0,.7)';ctx.strokeText(l,30,y);ctx.fillStyle=i===S.chat.length-1?'#ffd36b':'#fff';ctx.fillText(l,30,y)});
+    raf=requestAnimationFrame(loop);
+  }
+  /* ---- 녹화 ---- */
+  function startRec(){
+    try{if(!cv.captureStream||!window.MediaRecorder)return;
+      const tracks=[...cv.captureStream(30).getVideoTracks(),...(dest?dest.stream.getAudioTracks():[])];
+      const type=['video/mp4','video/webm;codecs=vp9,opus','video/webm'].find(m=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(m))||'';
+      rec=new MediaRecorder(new MediaStream(tracks),type?{mimeType:type}:undefined);chunks=[];
+      rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};rec.onstop=saved;rec.start(1000)}catch(e){rec=null}
+  }
+  function finish(){cancelAnimationFrame(raf);if(rec&&rec.state!=='inactive')rec.stop();else saved();if(stream)stream.getTracks().forEach(t=>t.stop());stream=null}
+  function saved(){
+    const b=$('hkBody');if(!b)return;
+    if(!chunks.length){b.insertAdjacentHTML('beforeend',`<p class="hktw">완먹! (이 폰은 녹화가 안 돼서 영상은 없어ㅠ)</p><button class="btn" id="hkRe">다시 찍기</button>`);$('hkRe').onclick=step2;return}
+    const type=(rec&&rec.mimeType)||chunks[0].type||'video/mp4',ext=type.includes('mp4')?'mp4':'webm',blob=new Blob(chunks,{type}),url=URL.createObjectURL(blob),name=`유림이_${sch.name}_학식먹방.${ext}`;
+    b.innerHTML=`<p class="say" style="font-size:28px;color:#d63b2f;margin-top:10px;text-align:center">학식 먹방 녹화 완료!<br>밑에서 보셈ㅋㅋ</p><video src="${url}" controls playsinline style="width:100%;border-radius:14px;background:#000"></video>
+      <button class="btn" id="hkShare">영상 저장하기 / 여울이한테 보내기</button><a class="btn" id="hkDl" href="${url}" download="${name}" style="display:flex;align-items:center;justify-content:center;text-decoration:none" hidden>영상 다운로드</a><button class="btn" id="hkRe" style="background:#8a6a4a">다시 찍기</button>`;
+    const file=new File([blob],name,{type});
+    if(navigator.canShare&&navigator.canShare({files:[file]}))$('hkShare').onclick=()=>navigator.share({files:[file],title:'유림이 학식 먹방'}).catch(()=>{});
+    else{$('hkShare').hidden=true;$('hkDl').hidden=false}
+    $('hkRe').onclick=step2;
+  }
+  function cleanup(){run++;tm.forEach(clearTimeout);tm=[];cancelAnimationFrame(raf);if(rec&&rec.state!=='inactive'){rec.onstop=null;try{rec.stop()}catch(e){}}rec=null;if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;vid=null}
+  function start(){const id=store.get(K);picks=getPicks();sch=HAK_SCHOOLS.find(x=>x.id===id);sch&&picks?step2():step1()}
+  return{start,stop:cleanup};
+})();
 const museum=(()=>{
   const K='adv-museum';
   const B='stroke="#f3ead8" fill="none" stroke-linecap="round" stroke-linejoin="round"';
@@ -1948,11 +2070,12 @@ function openDoor(d){
   if(x.t==='museum')museum.start();
   if(x.t==='tletter')letter.start();
   if(x.t==='mukbang')mukbang.start();
+  if(x.t==='hakshik')hakshik.start();
   if(x.t==='quiz')$('sheetBody').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;b.classList.add(i===x.a?'right':'wrong');$('ans').textContent=i===x.a?x.right:x.wrong});
   if(x.t==='fortune')$('draw').onclick=()=>{$('fort').textContent=x.list[Math.floor(Math.random()*x.list.length)]};
   if(x.t==='list'){const k='adv-list-'+d,saved=(store.get(k)||'').split(',');$('sheetBody').querySelectorAll('input').forEach(c=>{c.checked=saved.includes(c.dataset.i);c.onchange=()=>store.set(k,[...$('sheetBody').querySelectorAll('input:checked')].map(e=>e.dataset.i).join(','))})}
 }
-function closeSheet(){song.stop();roulette.stop();animal.stop();farm.stop();gacha.stop();kart.stop();theater.stop();rap.stop();ftest.stop();museum.stop();letter.stop();mukbang.stop();$('sheet').classList.remove('on');$('veil').classList.remove('on');render()}
+function closeSheet(){song.stop();roulette.stop();animal.stop();farm.stop();gacha.stop();kart.stop();theater.stop();rap.stop();ftest.stop();museum.stop();letter.stop();mukbang.stop();hakshik.stop();$('sheet').classList.remove('on');$('veil').classList.remove('on');render()}
 $('x').onclick=closeSheet;$('veil').onclick=closeSheet;
 
 $('box').addEventListener('click',e=>{
