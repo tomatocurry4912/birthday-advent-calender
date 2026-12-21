@@ -537,6 +537,25 @@ body.gaming>*:not(.kart):not(.mus){display:none!important}
 .pkgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.pkgrid .pkcard{aspect-ratio:55/85}.pkgrid .pkpic span{font-size:38px}.pkgrid .pkname b{font-size:14px}.pkgrid .pkname small{font-size:9px}
 .pkres{text-align:center;font:400 18px/1.4 Jua,sans-serif;color:#d63b2f;margin:14px 0}
 @keyframes mkbob{50%{transform:translateY(-6px) rotate(-6deg)}}
+.trq{text-align:center;font:400 18px/1.45 Jua,sans-serif;margin:6px 0 10px}.trq small{font:13px/1.4 sans-serif;color:#888}
+.trtree{position:relative;width:100%;max-width:330px;margin:0 auto;aspect-ratio:1/1.08}
+.trtree svg{position:absolute;inset:0;width:100%;height:100%}
+.trslot{position:absolute;width:70px;margin-left:-35px;margin-top:-30px;text-align:center;cursor:pointer}
+.trball{width:56px;height:56px;margin:0 auto;border-radius:50%;display:grid;place-items:center;font-size:28px;background:radial-gradient(circle at 35% 30%,#fff8,transparent 45%),var(--c,#fff3);box-shadow:0 3px 8px #0005;position:relative}
+.trball:before{content:'';position:absolute;top:-7px;left:50%;width:12px;height:8px;margin-left:-6px;background:#d9b44a;border-radius:3px 3px 0 0}
+.trslot.empty .trball{background:#ffffff22;border:2px dashed #fff9;box-shadow:none;font:400 15px Jua,sans-serif;color:#fff}.trslot.empty .trball:before{background:#fff9}
+.trslot small{display:block;font:400 11px/1.15 Jua,sans-serif;color:#fff;background:#0007;border-radius:6px;padding:2px 3px;margin-top:3px}
+.trslot.drop .trball{animation:trdrop .55s cubic-bezier(.3,1.6,.5,1)}@keyframes trdrop{0%{transform:translateY(-120px) scale(.6);opacity:0}100%{transform:none;opacity:1}}
+.trslot:not(.empty) .trball{animation:trsway 3s ease-in-out infinite}@keyframes trsway{50%{transform:rotate(6deg)}}
+.trpool{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.trpick{border:0;border-radius:14px;background:#fff;padding:8px 4px;box-shadow:0 2px 6px #0002;cursor:pointer;font:400 13px/1.25 Jua,sans-serif;color:#333}
+.trpick .trball{width:44px;height:44px;font-size:22px;margin-bottom:5px}.trpick.on{opacity:.35}.trpick em{display:block;font:11px/1.2 sans-serif;color:#7a55c7;margin-top:2px}
+.trpick.genie{background:linear-gradient(160deg,#fff6d8,#efe2ff)}
+.trgenie{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%) scale(.3);opacity:0;z-index:60;background:linear-gradient(160deg,#3b1f6e,#6a3fb5);color:#ffe9a8;border-radius:20px;padding:18px 20px;text-align:center;width:78%;max-width:300px;box-shadow:0 0 40px #b38cff;transition:.35s;pointer-events:none}
+.trgenie.on{transform:translate(-50%,-50%) scale(1);opacity:1}.trgenie b{display:block;font-size:44px;line-height:1.1}.trgenie p{font:400 17px/1.45 Jua,sans-serif;margin:6px 0 0}
+.trend{background:#fff;border-radius:16px;padding:14px;margin-top:12px;text-align:center;box-shadow:0 2px 8px #0002}
+.trend h3{font:400 20px/1.4 Jua,sans-serif;color:#d63b2f;margin:0 0 8px}.trend ol{text-align:left;font:400 16px/1.6 Jua,sans-serif;margin:8px 0;padding-left:24px}
+.trlit .trball{box-shadow:0 0 14px #ffe58a,0 3px 8px #0005}
 .prev{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--gold);color:var(--brown);text-align:center;font-size:14px;padding:6px 16px}
 </style>
 
@@ -631,7 +650,7 @@ const DOORS = [
 {d:22,t:'coupon',title:'다이어트 얘기 금지권',item:'같이 밥 먹을 때 "살찐다" 소리 안 하기',fine:'유효기간: 평생. 내가 어기면 디저트 내가 삼.',color:'green'},
 {d:23,t:'gift',title:'오늘은 과자 파티',item:'좋아하는 과자 하나',shop:'편의점',price:1500,img:null,note:'영화 하나 틀고 먹어.'},
 {d:24,t:'letter',title:'크리스마스 이브 편지',body:['<mark class="todo">여기에 진심 편지. 길게 써도 돼요. 문단마다 따옴표로 나눠서 보내주면 내가 넣어줄게요.</mark>','메리 크리스마스 이브. 내일 마지막 문 꼭 열어.']},
-{d:25,t:'gift',title:'메리 크리스마스, 진짜 선물',item:'치킨 한 마리',shop:'<mark class="todo">브랜드</mark>',price:20000,img:null,note:'한 달 늦은 생일 축하해. 그리고 메리 크리스마스. 오늘은 치킨이다.',final:true}
+{d:25,t:'tree',title:'메리 크리스마스! 트리를 채워줘',final:true}
 ];
 const LOCKED_LINES = [
 '욕심쟁이야, 이건 12월 {d}일 거야.',
@@ -708,6 +727,7 @@ function body(x){
     <button class="btn" id="kjReset" hidden style="background:#8a6a4a">(미리보기용) 쿠지 초기화</button>`
   case 'ftest':return `<div id="ftBox" class="ftbox"></div><button class="btn" id="ftReset" hidden style="background:#8a6a4a">(미리보기용) 테스트 초기화</button>`
   case 'museum':return `<div id="msTicket" hidden></div><div id="msIn" class="msin" hidden><p>입장권 확인 완료! 박물관 안을 돌아다니면서 전시물을 구경해봐.</p><button class="btn" id="msGo">박물관 들어가기</button></div><button class="btn" id="msReset" hidden style="background:#8a6a4a">(미리보기용) 입장 전으로</button>`
+  case 'tree':return `<div id="trBody"></div><div class="trgenie" id="trGenie"><b>🪔✨🧞</b><p>펑! 여울지니 등장!<br>"주인님, 소원 하나만 말씀하시면<br>12월 26일에 들어드리겠습니다"</p></div><button class="btn" id="trReset" hidden style="background:#8a6a4a">(미리보기용) 트리 비우기</button>`;
   case 'poka':return `<div id="pkBody"></div><button class="btn" id="pkReset" hidden style="background:#8a6a4a">(미리보기용) 새 팩으로</button>`;
   case 'hakshik':return `<div id="hkBody"></div>`;
   case 'mukbang':return `<div class="mkch"><div class="mkface" id="mkFace"></div><div><b>여울이의 먹방 채널</b><small>구독자 1명 (하유림)</small></div><span class="mksub">구독중</span></div><div id="mkPick"><p class="mkq">구독자님, 오늘 여울이가 뭐 먹을까요?<br><small>메뉴 ${MUKBANG_PICKS}개 고르면 여울이가 바로 먹방 시작</small></p><div class="mkgrid" id="mkGrid"></div><button class="btn" id="mkGo" disabled>이걸로 먹방 시켜!</button></div><div id="mkDone" hidden></div><button class="btn" id="mkReset" hidden style="background:#8a6a4a">(미리보기용) 다시 고르기</button>`;
@@ -2057,6 +2077,66 @@ const poka=(()=>{
   }
   return{start,stop(){}};
 })();
+/* 12/25 크리스마스 트리: 유림이가 갖고 싶은 선물 3개를 오너먼트로 걸면 여울이가 12/26에 줌 */
+const TREE_PICKS=3;
+const TREE_GIFTS=[
+  {e:'🛵',name:'배민 쿠폰',c:'#2ac1bc'},
+  {e:'💄',name:'올리브영 쿠폰',c:'#9bce3a'},
+  {e:'🍨',name:'배스킨라빈스 쿠폰',c:'#ff8fb8'},
+  {e:'🏪',name:'편의점 쿠폰',c:'#5b8be0'},
+  {e:'🐟',name:'붕어빵이나 호떡 사주기 쿠폰',c:'#d39a52'},
+  {e:'🍚',name:'밥 한 끼 사주는 쿠폰',c:'#f0b740'},
+  {e:'🧴',name:'립밤이나 핸드크림 쿠폰',c:'#f0a8c4'},
+  {e:'🙇',name:'여울이 하루 노예권',c:'#a07d58'},
+  {e:'🍜',name:'여울이가 직접 끓인 라면 쿠폰',c:'#ef6a52'},
+  {e:'💌',name:'원하는 날 데이트하기 쿠폰',c:'#e0607e'},
+  {e:'🪔',name:'여울지니 쿠폰',sub:'원하는 소원 하나 들어줌',c:'#7b4fd0',genie:1}
+];
+const TREE_SLOTS=[[50,34],[33,58],[67,72]]; /* 트리 위 오너먼트 자리 (가로%, 세로%) */
+const TREE_END='12월 26일에 여울이가 트리에 걸린 선물 3개 진짜로 줄게!';
+const tree=(()=>{
+  const K='adv-tree';let st=null,sure=0;
+  const save=()=>store.set(K,JSON.stringify(st));
+  const svg=`<svg viewBox="0 0 100 108" preserveAspectRatio="none"><rect x="45" y="92" width="10" height="14" fill="#7a4a2a"/>
+    <polygon points="50,14 22,50 78,50" fill="#1f7a46"/><polygon points="50,30 14,74 86,74" fill="#1a6b3d"/><polygon points="50,48 6,96 94,96" fill="#155c34"/>
+    <polygon points="50,2 53,10 61,10 55,15 57,23 50,18 43,23 45,15 39,10 47,10" fill="#ffd94a"/></svg>`;
+  function treeHtml(lit){return `<div class="trtree${lit?' trlit':''}">${svg}${TREE_SLOTS.map((p,i)=>{const k=st.picks[i],g=TREE_GIFTS[k];
+    return `<div class="trslot${g?'':' empty'}" data-i="${i}" style="left:${p[0]}%;top:${p[1]}%">${g?`<div class="trball" style="--c:${g.c}">${g.e}</div><small>${g.name}</small>`:`<div class="trball">${i+1}</div>`}</div>`}).join('')}</div>`}
+  function draw(dropAt){
+    const b=$('trBody');
+    if(st.done){
+      const list=st.picks.map(k=>TREE_GIFTS[k]);
+      b.innerHTML=`<p class="trq">유림이 트리 완성!</p>${treeHtml(1)}<div class="trend"><h3>${TREE_END}</h3><ol>${list.map(g=>`<li>${g.e} ${g.name}${g.genie?' (소원 하나!)':''}</li>`).join('')}</ol><p style="font-size:13px;color:#888">메리 크리스마스, 그리고 한 달 늦은 생일 축하해!<br>— ${SIGN}</p></div>
+        <button class="btn" id="trSend" style="background:#1a6b3d">여울이한테 골랐다고 알려주기</button><p class="ltmsg" id="trMsg"></p>`;
+      $('trSend').onclick=send;return}
+    const n=st.picks.filter(k=>k!=null).length;
+    b.innerHTML=`<p class="trq">갖고 싶은 선물 <b>${TREE_PICKS}개</b>를 골라서 트리에 걸어줘!<br><small>여울이가 12월 26일에 트리에 걸린 거 진짜로 줌 · 걸린 오너먼트 누르면 다시 빼기</small></p>${treeHtml(0)}
+      <div class="trpool">${TREE_GIFTS.map((g,i)=>`<button class="trpick${st.picks.includes(i)?' on':''}${g.genie?' genie':''}" data-k="${i}"><div class="trball" style="--c:${g.c}">${g.e}</div>${g.name}${g.sub?`<em>${g.sub}</em>`:''}</button>`).join('')}</div>
+      <button class="btn" id="trGo" ${n<TREE_PICKS?'disabled style="opacity:.5"':''}>${n<TREE_PICKS?`${TREE_PICKS-n}개 더 걸어줘`:(sure?'진짜 이걸로? 한 번 더 누르면 확정!':'이 3개로 결정! (확정하면 못 바꿈)')}</button>`;
+    if(dropAt!=null){const sl=b.querySelector(`.trslot[data-i="${dropAt}"]`);sl&&sl.classList.add('drop')}
+    b.querySelectorAll('.trpick').forEach(e=>e.onclick=()=>add(+e.dataset.k));
+    b.querySelectorAll('.trslot').forEach(e=>e.onclick=()=>{const i=+e.dataset.i;if(st.picks[i]==null)return;st.picks[i]=null;sure=0;save();draw()});
+    $('trGo').onclick=()=>{if(n<TREE_PICKS)return;if(!sure){sure=1;draw();return}st.done=1;save();draw();toast('트리 완성! 메리 크리스마스 🎄')};
+  }
+  function add(k){
+    if(st.picks.includes(k)){const i=st.picks.indexOf(k);st.picks[i]=null;sure=0;save();draw();return}
+    const i=st.picks.findIndex(x=>x==null);if(i<0){toast(`${TREE_PICKS}개까지만! 하나 빼고 다시 골라`);return}
+    st.picks[i]=k;sure=0;save();draw(i);
+    if(TREE_GIFTS[k].genie){const g=$('trGenie');g.classList.add('on');setTimeout(()=>g.classList.remove('on'),2600)}
+  }
+  async function send(){
+    const txt=`[유림이 크리스마스 트리]\n여울아 나 이거 3개 골랐다!\n`+st.picks.map((k,i)=>`${i+1}. ${TREE_GIFTS[k].name}`).join('\n')+`\n12월 26일에 꼭 줘라 🎄`;
+    const m=$('trMsg');
+    try{if(navigator.share){await navigator.share({title:'유림이 크리스마스 트리',text:txt});m.textContent='보냈다! 26일만 기다려';return}}catch(e){if(e&&e.name==='AbortError')return}
+    try{await navigator.clipboard.writeText(txt);m.textContent='복사됐어! 카톡에 붙여넣기 해서 여울이한테 보내줘'}catch(e){m.textContent='화면 캡처해서 여울이한테 보내줘!'}
+  }
+  function start(){
+    try{st=JSON.parse(store.get(K)||'null')}catch(e){st=null}
+    if(!st||!Array.isArray(st.picks))st={picks:Array(TREE_PICKS).fill(null),done:0};sure=0;draw();
+    if(preview){const r=$('trReset');r.hidden=false;r.onclick=()=>{try{localStorage.removeItem(K)}catch(e){}start()}}
+  }
+  return{start,stop(){}};
+})();
 const museum=(()=>{
   const K='adv-museum';
   const B='stroke="#f3ead8" fill="none" stroke-linecap="round" stroke-linejoin="round"';
@@ -2205,6 +2285,7 @@ function openDoor(d){
   if(x.t==='mukbang')mukbang.start();
   if(x.t==='hakshik')hakshik.start();
   if(x.t==='poka')poka.start();
+  if(x.t==='tree')tree.start();
   if(x.t==='quiz')$('sheetBody').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;b.classList.add(i===x.a?'right':'wrong');$('ans').textContent=i===x.a?x.right:x.wrong});
   if(x.t==='fortune')$('draw').onclick=()=>{$('fort').textContent=x.list[Math.floor(Math.random()*x.list.length)]};
   if(x.t==='list'){const k='adv-list-'+d,saved=(store.get(k)||'').split(',');$('sheetBody').querySelectorAll('input').forEach(c=>{c.checked=saved.includes(c.dataset.i);c.onchange=()=>store.set(k,[...$('sheetBody').querySelectorAll('input:checked')].map(e=>e.dataset.i).join(','))})}
