@@ -1622,17 +1622,39 @@ const rap=(()=>{
 })();
 
 /* ===== 12월 13일: 하유림 쿠지 (제일복권 스타일) ===== */
-const KUJI_PRIZES=[
-  {k:'A',name:'배민 기프티콘 3만원권',icon:'🛵',n:1,color:'#ffd84d',img:''},
-  {k:'B',name:'올리브영 기프티콘 2만원권',icon:'🛍️',n:1,color:'#ff8fae',img:''},
-  {k:'C',name:'밥 한 끼 쏘기',icon:'🍚',n:2,color:'#7fd09a',img:''},
-  {k:'D',name:'여울이가 그려준 그림',icon:'🎨',n:3,color:'#6fb6ff',img:''},
-  {k:'E',name:'여울이의 뽀뽀쪽',icon:'💋',n:1,color:'#c39bff',img:''}  /* img: 상품 사진 파일 (비어 있으면 아이콘) */
-];
-const KUJI_DRAWS=3; /* 뽑을 수 있는 장수 */
+/* 선물 목록: 23일 우정테스트·24일 쿠지에서 모은 것 중에 25일 트리에서 3개 고름 */
+const GIFTS={
+  bab:{e:'🍚',name:'밥 한 끼 사주는 쿠폰',c:'#f0b740'},
+  slave:{e:'🙇',name:'여울이 하루 노예권',c:'#a07d58'},
+  date:{e:'💌',name:'하루 데이트하기 쿠폰',c:'#e0607e'},
+  baemin:{e:'🛵',name:'배민 쿠폰',c:'#2ac1bc'},
+  olive:{e:'💄',name:'올리브영 쿠폰',c:'#9bce3a'},
+  genie:{e:'🪔',name:'여울지니 쿠폰',sub:'원하는 소원 하나 들어줌',c:'#7b4fd0',genie:1},
+  br:{e:'🍨',name:'배스킨라빈스 쿠폰',c:'#ff8fb8'},
+  cvs:{e:'🏪',name:'편의점 쿠폰',c:'#5b8be0'},
+  lip:{e:'💋',name:'립밤 쿠폰',c:'#f07890'},
+  hand:{e:'🧴',name:'핸드크림 쿠폰',c:'#f0a8c4'},
+  ramen:{e:'🍜',name:'여울이가 직접 끓인 라면 쿠폰',c:'#ef6a52'},
+  sorry:{e:'🙏',name:'싸우면 여울이가 먼저 무조건 사과하기권',c:'#6fb6ff'},
+  praise:{e:'👏',name:'유림이 칭찬 10개 해주기권',c:'#ffd84d'}
+};
+const KUJI_PRIZES=[  /* g: 선물 목록 이름, n: 장수 (총 20장) */
+  {k:'A',g:'baemin',n:1,color:'#ffd84d'},
+  {k:'B',g:'olive',n:1,color:'#ff8fae'},
+  {k:'C',g:'genie',n:1,color:'#c39bff'},
+  {k:'D',g:'br',n:1,color:'#ffb3cf'},
+  {k:'E',g:'cvs',n:1,color:'#9fc4ff'},
+  {k:'F',g:'lip',n:1,color:'#ff9aa8'},
+  {k:'G',g:'hand',n:1,color:'#ffd0e0'},
+  {k:'H',g:'ramen',n:1,color:'#ffb08a'},
+  {k:'I',g:'sorry',n:1,color:'#8fd0ff'},
+  {k:'J',g:'praise',n:1,color:'#fff08a'},
+  {k:'꽝',name:'여울이의 뽀뽀쪽',icon:'💋',n:10,color:'#ddd'}
+].map(p=>p.g?{...p,name:GIFTS[p.g].name,icon:GIFTS[p.g].e,img:''}:{...p,img:''});
+const KUJI_DRAWS=10; /* 뽑을 수 있는 장수 */
 const kuji=(()=>{
   const K='adv-kuji';let st,pos=[],ov=null,ac=null;
-  const load=()=>{try{const v=JSON.parse(store.get(K));if(v&&Array.isArray(v.deck))return v}catch(e){}
+  const load=()=>{try{const v=JSON.parse(store.get(K));if(v&&Array.isArray(v.deck)&&v.deck.length===KUJI_PRIZES.reduce((a,p)=>a+p.n,0))return v}catch(e){}
     const deck=[];KUJI_PRIZES.forEach((p,i)=>{for(let j=0;j<p.n;j++)deck.push(i)});
     for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}
     return{deck,open:[]}};
@@ -1643,7 +1665,7 @@ const kuji=(()=>{
     $('kjBoard').innerHTML=KUJI_PRIZES.map((p,i)=>{const tot=p.n,mine=st.open.filter(t=>st.deck[t]===i).length,end=mine>=tot;
       const slots=Array.from({length:tot},(_,j)=>j<mine?`<i class="on"><b>${p.k}</b><b>${p.k}</b><small>하유림쿠지</small></i>`:`<i><em>${j+1}</em></i>`).join('');
       return `<div class="kjc${end?' end':''}"><div class="kjpic">${p.img?`<img src="${p.img}" alt="">`:`<em>${p.icon}</em>`}${end?'<s class="kjstk">끝</s>':''}</div>
-        <div class="kjslots">${slots}<u>${tot}장</u></div><div class="kjname"><b>${p.k}</b><span>상</span><small>${p.name}</small></div></div>`}).join('');
+        <div class="kjslots">${slots}<u>${tot}장</u></div><div class="kjname"><b>${p.k}</b>${p.g?'<span>상</span>':''}<small>${p.name}</small></div></div>`}).join('');
   }
   /* ---------- 상자 ---------- */
   function initPos(){pos=st.deck.map((_,t)=>{const r=n=>((Math.sin((t+1)*n)*10000)%1+1)%1;return{x:6+r(12.9)*58,y:4+r(78.2)*52,r:r(37.7)*80-40,z:t}})}
@@ -1678,7 +1700,7 @@ const kuji=(()=>{
     audio();const r=el.getBoundingClientRect();
     if(!ov){ov=document.createElement('div');ov.className='kjov';document.body.appendChild(ov)}
     const p=KUJI_PRIZES[st.deck[t]];
-    ov.innerHTML=`<div class="kjbig" id="kjBig"><div class="kjin2"><small>축하합니다!</small><b>${p.k}<span>상</span></b><strong>${p.name}</strong><em>여울이한테 보여주면 교환해줌</em></div>
+    ov.innerHTML=`<div class="kjbig" id="kjBig"><div class="kjin2"><small>${p.g?'축하합니다!':'아쉽…'}</small><b>${p.k}${p.g?'<span>상</span>':''}</b><strong>${p.name}</strong><em>${p.g?'25일 트리에 걸 수 있는 선물 획득!':'꽝이지만 뽀뽀는 해줌'}</em></div>
       <div class="kjcov" id="kjCov"><div class="kjcf"><span>하유림 쿠지</span><p>-Mission Christmas!-</p><i>◀◀ 옆으로 밀어서 뜯어주세요</i></div><div class="kjperf"></div></div></div>`;
     ov.hidden=false;el.style.visibility='hidden';
     const big=$('kjBig'),B=big.getBoundingClientRect();
@@ -1724,7 +1746,8 @@ const FT_Q=[
   {q:'손여울 vs 발여울',o:['손여울','발여울'],a:0},
   {q:'사랑 vs 우정',o:['사랑','우정'],a:1}
 ];
-const FT_PRIZE='원하는 거 하나 들어주기 쿠폰';   /* 다 맞히면 주는 상품 (비어 있으면 '상품 준비 중') */
+const FT_WIN=['bab','slave'];  /* 다 맞히면 둘 중 하나 고름 */
+const FT_LOSE='date';         /* 하나라도 틀리면 (나가서 탈락해도) */
 const ftest=(()=>{
   const K='adv-ftest';let st,i=0,right=0,on=false;
   const load=()=>{try{return JSON.parse(store.get(K))||{}}catch(e){return{}}};
@@ -1747,9 +1770,14 @@ const ftest=(()=>{
   function end(){on=false;disarm();const all=right===FT_Q.length;st={st:all?'win':'lose',right,ans:st.ans};save();show()}
   function out(){if(!on)return;on=false;disarm();st={st:'out',right,ans:st.ans};save()}
   function show(){
-    if(st.st==='win')view(`<div class="ftres win"><div class="ftbig">💯</div><h3>10문제 전부 정답!</h3><p>역시 찐친 인정.</p><div class="ftprize"><small>상품</small><b>${FT_PRIZE||'상품 준비 중'}</b></div></div>`);
-    else if(st.st==='lose')view(`<div class="ftres"><div class="ftbig">❌</div><h3>탈락!</h3><p>10문제 중 <b>${st.right}문제</b> 맞혔어.<br>기회는 한 번뿐이라 끝!</p></div>`);
-    else view(`<div class="ftres"><div class="ftbig">🚪</div><h3>탈락! 기회 없음</h3><p>테스트 중에 화면 나갔지?<br>나가면 바로 탈락이라고 했다.</p></div>`);
+    const prize=g=>`<div class="ftprize"><small>상품 (25일 트리에 걸 수 있음)</small><b>${GIFTS[g].e} ${GIFTS[g].name}</b></div>`;
+    if(st.st==='win'){
+      if(!st.reward){view(`<div class="ftres win"><div class="ftbig">💯</div><h3>10문제 전부 정답!</h3><p>역시 찐친 인정.<br>상품 둘 중에 하나 골라!</p>${FT_WIN.map(g=>`<button class="btn ftwin" data-g="${g}">${GIFTS[g].e} ${GIFTS[g].name}</button>`).join('')}</div>`);
+        $('ftBox').querySelectorAll('.ftwin').forEach(b=>b.onclick=()=>{st.reward=b.dataset.g;save();show()});return}
+      view(`<div class="ftres win"><div class="ftbig">💯</div><h3>10문제 전부 정답!</h3><p>역시 찐친 인정.</p>${prize(st.reward)}</div>`);
+    }
+    else if(st.st==='lose')view(`<div class="ftres"><div class="ftbig">❌</div><h3>탈락!</h3><p>10문제 중 <b>${st.right}문제</b> 맞혔어.<br>기회는 한 번뿐이라 끝!<br>그래도 위로 선물은 줌</p>${prize(FT_LOSE)}</div>`);
+    else view(`<div class="ftres"><div class="ftbig">🚪</div><h3>탈락! 기회 없음</h3><p>테스트 중에 화면 나갔지?<br>나가면 바로 탈락이라고 했다.<br>그래도 위로 선물은 줌</p>${prize(FT_LOSE)}</div>`);
   }
   const onHide=()=>{if(document.visibilityState==='hidden')out()};
   function arm(){document.addEventListener('visibilitychange',onHide);addEventListener('pagehide',out);addEventListener('blur',blurOut)}
@@ -2083,60 +2111,56 @@ const poka=(()=>{
 })();
 /* 12/25 크리스마스 트리: 유림이가 갖고 싶은 선물 3개를 오너먼트로 걸면 여울이가 12/26에 줌 */
 const TREE_PICKS=3;
-const TREE_GIFTS=[
-  {e:'🛵',name:'배민 쿠폰',c:'#2ac1bc'},
-  {e:'💄',name:'올리브영 쿠폰',c:'#9bce3a'},
-  {e:'🍨',name:'배스킨라빈스 쿠폰',c:'#ff8fb8'},
-  {e:'🏪',name:'편의점 쿠폰',c:'#5b8be0'},
-  {e:'🐟',name:'붕어빵이나 호떡 사주기 쿠폰',c:'#d39a52'},
-  {e:'🍚',name:'밥 한 끼 사주는 쿠폰',c:'#f0b740'},
-  {e:'🧴',name:'립밤이나 핸드크림 쿠폰',c:'#f0a8c4'},
-  {e:'🙇',name:'여울이 하루 노예권',c:'#a07d58'},
-  {e:'🍜',name:'여울이가 직접 끓인 라면 쿠폰',c:'#ef6a52'},
-  {e:'💌',name:'원하는 날 데이트하기 쿠폰',c:'#e0607e'},
-  {e:'🪔',name:'여울지니 쿠폰',sub:'원하는 소원 하나 들어줌',c:'#7b4fd0',genie:1}
-];
+/* 23일 우정테스트 + 24일 쿠지에서 모은 선물 */
+function collectedGifts(){
+  const out=[];let f={},k=null;try{f=JSON.parse(store.get('adv-ftest'))||{}}catch(e){}try{k=JSON.parse(store.get('adv-kuji'))}catch(e){}
+  if(f.st==='win'&&f.reward)out.push(f.reward);else if(f.st==='lose'||f.st==='out')out.push(FT_LOSE);
+  if(k&&Array.isArray(k.deck)&&Array.isArray(k.open))k.open.forEach(t=>{const p=KUJI_PRIZES[k.deck[t]];if(p&&p.g)out.push(p.g)});
+  return [...new Set(out)];
+}
 const TREE_SLOTS=[[50,34],[33,58],[67,72]]; /* 트리 위 오너먼트 자리 (가로%, 세로%) */
-const TREE_END='12월 26일에 여울이가 트리에 걸린 선물 3개 진짜로 줄게!';
+const TREE_END='12월 26일에 여울이가 트리에 걸린 선물 진짜로 줄게!';
 const tree=(()=>{
-  const K='adv-tree';let st=null,sure=0;
+  const K='adv-tree';let st=null,sure=0,avail=[],need=TREE_PICKS,demo=false;
   const save=()=>store.set(K,JSON.stringify(st));
   const svg=`<svg viewBox="0 0 100 108" preserveAspectRatio="none"><rect x="45" y="92" width="10" height="14" fill="#7a4a2a"/>
     <polygon points="50,14 22,50 78,50" fill="#1f7a46"/><polygon points="50,30 14,74 86,74" fill="#1a6b3d"/><polygon points="50,48 6,96 94,96" fill="#155c34"/>
     <polygon points="50,2 53,10 61,10 55,15 57,23 50,18 43,23 45,15 39,10 47,10" fill="#ffd94a"/></svg>`;
-  function treeHtml(lit){return `<div class="trtree${lit?' trlit':''}">${svg}${TREE_SLOTS.map((p,i)=>{const k=st.picks[i],g=TREE_GIFTS[k];
+  function treeHtml(lit){return `<div class="trtree${lit?' trlit':''}">${svg}${TREE_SLOTS.slice(0,need).map((p,i)=>{const k=st.picks[i],g=GIFTS[k];
     return `<div class="trslot${g?'':' empty'}" data-i="${i}" style="left:${p[0]}%;top:${p[1]}%">${g?`<div class="trball" style="--c:${g.c}">${g.e}</div><small>${g.name}</small>`:`<div class="trball">${i+1}</div>`}</div>`}).join('')}</div>`}
   function draw(dropAt){
     const b=$('trBody');
     if(st.done){
-      const list=st.picks.map(k=>TREE_GIFTS[k]);
+      const list=st.picks.map(k=>GIFTS[k]);
       b.innerHTML=`<p class="trq">유림이 트리 완성!</p>${treeHtml(1)}<div class="trend"><h3>${TREE_END}</h3><ol>${list.map(g=>`<li>${g.e} ${g.name}${g.genie?' (소원 하나!)':''}</li>`).join('')}</ol><p style="font-size:13px;color:#888">메리 크리스마스, 그리고 한 달 늦은 생일 축하해!<br>— ${SIGN}</p></div>
         <button class="btn" id="trSend" style="background:#1a6b3d">여울이한테 골랐다고 알려주기</button><p class="ltmsg" id="trMsg"></p>`;
       $('trSend').onclick=send;return}
-    const n=st.picks.filter(k=>k!=null).length;
-    b.innerHTML=`<p class="trq">갖고 싶은 선물 <b>${TREE_PICKS}개</b>를 골라서 트리에 걸어줘!<br><small>여울이가 12월 26일에 트리에 걸린 거 진짜로 줌 · 걸린 오너먼트 누르면 다시 빼기</small></p>${treeHtml(0)}
-      <div class="trpool">${TREE_GIFTS.map((g,i)=>`<button class="trpick${st.picks.includes(i)?' on':''}${g.genie?' genie':''}" data-k="${i}"><div class="trball" style="--c:${g.c}">${g.e}</div>${g.name}${g.sub?`<em>${g.sub}</em>`:''}</button>`).join('')}</div>
-      <button class="btn" id="trGo" ${n<TREE_PICKS?'disabled style="opacity:.5"':''}>${n<TREE_PICKS?`${TREE_PICKS-n}개 더 걸어줘`:(sure?'진짜 이걸로? 한 번 더 누르면 확정!':'이 3개로 결정! (확정하면 못 바꿈)')}</button>`;
+    const n=st.picks.filter(k=>k!=null).length;const N=need;
+    if(!avail.length){b.innerHTML=`<p class="trq">아직 모은 선물이 없어!<br><small>23일 우정테스트, 24일 쿠지에서 선물 먼저 모아와</small></p>`;return}
+    b.innerHTML=`<p class="trq">23·24일에 모은 선물 중에 갖고 싶은 거 <b>${need}개</b>를 골라서 트리에 걸어줘!<br><small>여울이가 12월 26일에 트리에 걸린 거 진짜로 줌 · 걸린 오너먼트 누르면 다시 빼기</small>${demo?'<br><small>(미리보기: 모은 선물이 없어서 전부 보여주는 중)</small>':''}</p>${treeHtml(0)}
+      <div class="trpool">${avail.map(i=>{const g=GIFTS[i];return `<button class="trpick${st.picks.includes(i)?' on':''}${g.genie?' genie':''}" data-k="${i}"><div class="trball" style="--c:${g.c}">${g.e}</div>${g.name}${g.sub?`<em>${g.sub}</em>`:''}</button>`}).join('')}</div>
+      <button class="btn" id="trGo" ${n<N?'disabled style="opacity:.5"':''}>${n<N?`${N-n}개 더 걸어줘`:(sure?'진짜 이걸로? 한 번 더 누르면 확정!':`이 ${N}개로 결정! (확정하면 못 바꿈)`)}</button>`;
     if(dropAt!=null){const sl=b.querySelector(`.trslot[data-i="${dropAt}"]`);sl&&sl.classList.add('drop')}
-    b.querySelectorAll('.trpick').forEach(e=>e.onclick=()=>add(+e.dataset.k));
+    b.querySelectorAll('.trpick').forEach(e=>e.onclick=()=>add(e.dataset.k));
     b.querySelectorAll('.trslot').forEach(e=>e.onclick=()=>{const i=+e.dataset.i;if(st.picks[i]==null)return;st.picks[i]=null;sure=0;save();draw()});
-    $('trGo').onclick=()=>{if(n<TREE_PICKS)return;if(!sure){sure=1;draw();return}st.done=1;save();draw();toast('트리 완성! 메리 크리스마스 🎄')};
+    $('trGo').onclick=()=>{if(n<N)return;if(!sure){sure=1;draw();return}st.done=1;save();draw();toast('트리 완성! 메리 크리스마스 🎄')};
   }
   function add(k){
     if(st.picks.includes(k)){const i=st.picks.indexOf(k);st.picks[i]=null;sure=0;save();draw();return}
-    const i=st.picks.findIndex(x=>x==null);if(i<0){toast(`${TREE_PICKS}개까지만! 하나 빼고 다시 골라`);return}
+    const i=st.picks.findIndex(x=>x==null);if(i<0){toast(`${need}개까지만! 하나 빼고 다시 골라`);return}
     st.picks[i]=k;sure=0;save();draw(i);
-    if(TREE_GIFTS[k].genie){const g=$('trGenie');g.classList.add('on');setTimeout(()=>g.classList.remove('on'),2600)}
+    if(GIFTS[k].genie){const g=$('trGenie');g.classList.add('on');setTimeout(()=>g.classList.remove('on'),2600)}
   }
   async function send(){
-    const txt=`[유림이 크리스마스 트리]\n여울아 나 이거 3개 골랐다!\n`+st.picks.map((k,i)=>`${i+1}. ${TREE_GIFTS[k].name}`).join('\n')+`\n12월 26일에 꼭 줘라 🎄`;
+    const txt=`[유림이 크리스마스 트리]\n여울아 나 이거 골랐다!\n`+st.picks.map((k,i)=>`${i+1}. ${GIFTS[k].name}`).join('\n')+`\n12월 26일에 꼭 줘라 🎄`;
     const m=$('trMsg');
     try{if(navigator.share){await navigator.share({title:'유림이 크리스마스 트리',text:txt});m.textContent='보냈다! 26일만 기다려';return}}catch(e){if(e&&e.name==='AbortError')return}
     try{await navigator.clipboard.writeText(txt);m.textContent='복사됐어! 카톡에 붙여넣기 해서 여울이한테 보내줘'}catch(e){m.textContent='화면 캡처해서 여울이한테 보내줘!'}
   }
   function start(){
     try{st=JSON.parse(store.get(K)||'null')}catch(e){st=null}
-    if(!st||!Array.isArray(st.picks))st={picks:Array(TREE_PICKS).fill(null),done:0};sure=0;draw();
+    avail=collectedGifts();demo=false;if(!avail.length&&preview){avail=Object.keys(GIFTS);demo=true}need=Math.min(TREE_PICKS,avail.length);
+    if(!st||!Array.isArray(st.picks)||st.picks.some(k=>k!=null&&!GIFTS[k])||(!st.done&&st.picks.length!==need))st={picks:Array(need).fill(null),done:0};sure=0;draw();
     if(preview){const r=$('trReset');r.hidden=false;r.onclick=()=>{try{localStorage.removeItem(K)}catch(e){}start()}}
   }
   return{start,stop(){}};
