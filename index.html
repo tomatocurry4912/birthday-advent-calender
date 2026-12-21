@@ -1037,6 +1037,7 @@ const animal=(()=>{
 })();
 
 /* ===== 12월 7일: 하유림 네잎클로버 농장 ===== */
+const CLOVER_FACE='yeoul-face.png'; /* 여울 세잎클로버 가운데 얼굴 */
 const CLOVER3_SRC=''; /* 여울이가 만든 세잎클로버 그림 파일 이름 (예: 'clover3.png'). 비어 있으면 기본 그림 */
 const CLOVER_INTRO=['안녕 유림아 나는 여울 세잎클로버야','네잎클로버가 아니어서 실망한 거 아니지??','여울이가 너를 위해 짧은 편지를 준비했대'];
 const CLOVER_LINE=['"네잎클로버는 행운이지만 세잎클로버는 행복이야.','나는 네가 행복했으면 좋겠다."'];
@@ -1048,7 +1049,7 @@ const farm=(()=>{
   const clover3=()=>CLOVER3_SRC?`<image href="${CLOVER3_SRC}" x="${PX-55}" y="70" width="110" height="140" preserveAspectRatio="xMidYMax meet"/>`:
     `<g transform="translate(${PX} 132)"><path d="M0 22q-4 36 6 74" stroke="#2f7a52" stroke-width="7" fill="none" stroke-linecap="round"/>
     ${[-90,30,150].map(a=>`<path transform="rotate(${a+90})" d="M0 0C-26-12-30-44-12-48-4-50 0-42 0-36 0-42 4-50 12-48 30-44 26-12 0 0Z" fill="#55b878" stroke="#2f7a52" stroke-width="3"/>`).join('')}
-    <circle r="22" fill="#7fd09a"/><circle cx="-8" cy="-3" r="3.4" fill="#2b1a12"/><circle cx="8" cy="-3" r="3.4" fill="#2b1a12"/><circle cx="-14" cy="6" r="4" fill="#ff8fae" opacity=".6"/><circle cx="14" cy="6" r="4" fill="#ff8fae" opacity=".6"/><path d="M-6 7q6 6 12 0" stroke="#2b1a12" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    ${CLOVER_FACE?`<clipPath id="c3f"><ellipse rx="24" ry="29"/></clipPath><ellipse rx="26" ry="31" fill="#7fd09a" stroke="#2f7a52" stroke-width="3"/><image href="${CLOVER_FACE}" x="-24" y="-29" width="48" height="58" clip-path="url(#c3f)" preserveAspectRatio="xMidYMid slice"/>`:`<circle r="22" fill="#7fd09a"/><circle cx="-8" cy="-3" r="3.4" fill="#2b1a12"/><circle cx="8" cy="-3" r="3.4" fill="#2b1a12"/><circle cx="-14" cy="6" r="4" fill="#ff8fae" opacity=".6"/><circle cx="14" cy="6" r="4" fill="#ff8fae" opacity=".6"/><path d="M-6 7q6 6 12 0" stroke="#2b1a12" stroke-width="2.4" fill="none" stroke-linecap="round"/>`}
     <rect x="-22" y="32" width="44" height="20" rx="10" fill="#fff3dc" stroke="#2f7a52" stroke-width="2"/><text y="47" text-anchor="middle" font-family="Jua,sans-serif" font-size="14" fill="#2f7a52">여울</text></g>`;
   /* 농부: 밀짚모자 + 멜빵바지, 얼굴 자리에 셀카 */
   const farmer=()=>`<g id="fFarmer" transform="translate(84 168)">
