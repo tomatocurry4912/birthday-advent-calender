@@ -652,6 +652,10 @@ const DOORS = [
 {d:24,t:'letter',title:'크리스마스 이브 편지',body:['<mark class="todo">여기에 진심 편지. 길게 써도 돼요. 문단마다 따옴표로 나눠서 보내주면 내가 넣어줄게요.</mark>','메리 크리스마스 이브. 내일 마지막 문 꼭 열어.']},
 {d:25,t:'tree',title:'메리 크리스마스! 트리를 채워줘',final:true}
 ];
+/* 2026-12-21: 달력을 5칸으로 줄임 (나머지 문은 코드만 남겨둠). 종류:날짜 */
+const SHOW={song:21,farm:22,ftest:23,kuji:24,tree:25};
+DOORS.splice(0,DOORS.length,...DOORS.filter(x=>SHOW[x.t]).map(x=>({...x,d:SHOW[x.t]})).sort((a,b)=>a.d-b.d));
+const FIRST_DAY=DOORS[0].d;
 const LOCKED_LINES = [
 '욕심쟁이야, 이건 12월 {d}일 거야.',
 '냉장고 문 아니라서 막 열면 안 돼. {d}일에 와.',
@@ -672,7 +676,7 @@ function kst(){const k=new Date(Date.now()+offset+9*3600e3);return{y:k.getUTCFul
 /* 승인: 여울이가 GitHub에서 approve.json 의 "rap": false 를 true 로 바꾸면 유림이 폰에서 열림 */
 const RAP_EDIT_URL='https://github.com/tomatocurry4912/birthday-advent-calender/edit/main/approve.json';
 async function checkApprove(){try{const r=await fetch('approve.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return false;const j=await r.json();if(j&&j.rap===true){store.set('adv-rap-ok','1');return true}}catch(e){}return false}
-const RAP_GATE=13;          /* 승인 받아야 열리는 날 */
+const RAP_GATE=0;  /* 5칸 버전: 승인 게이트 없음 (원래 13) */          /* 승인 받아야 열리는 날 */
 function isOpen(d){if(preview)return true;const t=kst();return (t.y>YEAR||(t.y===YEAR&&t.m===12&&t.d>=d))&&!(d===RAP_GATE&&store.get('adv-rap-ok')!=='1')}
 function daysUntil(d){const t=kst();const a=Date.UTC(t.y,t.m-1,t.d),b=Date.UTC(YEAR,11,d);return Math.round((b-a)/864e5)}
 
@@ -697,8 +701,8 @@ function render(){
   }).join('');
   const st=$('status');
   if(!ready){st.innerHTML='<b>…</b><span>시간 확인 중</span>';return}
-  const first=daysUntil(4), last=daysUntil(25);
-  if(first>0) st.innerHTML=`<b>D-${first}</b><span>12월 4일에 첫 번째 문이 열려. 조금만 기다려.</span>`;
+  const first=daysUntil(FIRST_DAY), last=daysUntil(25);
+  if(first>0) st.innerHTML=`<b>D-${first}</b><span>12월 ${FIRST_DAY}일에 첫 번째 문이 열려. 조금만 기다려.</span>`;
   else if(last>0){const n=DOORS.filter(x=>isOpen(x.d)&&!opened.has(x.d)).length;st.innerHTML=`<b>${t.m===12?t.d+'일':''}</b><span>${n?`안 연 문이 ${n}개 있어. 반짝이는 게 오늘 거.`:'오늘 거 열었네. 내일 또 와.'} 크리스마스까지 ${last}일.</span>`}
   else st.innerHTML='<b>메리 크리스마스</b><span>모든 문이 열렸어. 다시 봐도 돼.</span>';
 }
